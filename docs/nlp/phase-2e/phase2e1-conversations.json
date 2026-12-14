@@ -1,0 +1,3456 @@
+{
+  "metadata": {
+    "suite": "Phase 2E.1 Complex Multi-Turn Conversational Dialogue Audit",
+    "generatedAt": "2026-10-26T05:37:43.374Z",
+    "frozenBusinessDate": "2026-10-24T12:00:00.000Z",
+    "nodeVersion": "v26.7.0",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "metrics": {
+    "totalConversations": 14,
+    "passedConversations": 14,
+    "failedConversations": 0,
+    "conversationPassRate": 100,
+    "totalTurns": 189,
+    "passedTurns": 189,
+    "failedTurns": 0,
+    "turnPassRate": 100,
+    "categories": {
+      "pronoun_resolution": {
+        "total": 5,
+        "passed": 5,
+        "turns": 64,
+        "passedTurns": 64,
+        "latenciesMs": {
+          "min": 0.1069,
+          "mean": 0.2521,
+          "median": 0.1987,
+          "p95": 0.3716,
+          "max": 1.8143
+        }
+      },
+      "date_comparison_chaining": {
+        "total": 2,
+        "passed": 2,
+        "turns": 29,
+        "passedTurns": 29,
+        "latenciesMs": {
+          "min": 0.1466,
+          "mean": 0.1859,
+          "median": 0.1775,
+          "p95": 0.2492,
+          "max": 0.2732
+        }
+      },
+      "entity_persistence": {
+        "total": 2,
+        "passed": 2,
+        "turns": 25,
+        "passedTurns": 25,
+        "latenciesMs": {
+          "min": 0.1334,
+          "mean": 0.2783,
+          "median": 0.255,
+          "p95": 0.4683,
+          "max": 0.8018
+        }
+      },
+      "topic_interruptions": {
+        "total": 2,
+        "passed": 2,
+        "turns": 29,
+        "passedTurns": 29,
+        "latenciesMs": {
+          "min": 0.1389,
+          "mean": 0.1838,
+          "median": 0.1825,
+          "p95": 0.2501,
+          "max": 0.2564
+        }
+      },
+      "pagination": {
+        "total": 2,
+        "passed": 2,
+        "turns": 28,
+        "passedTurns": 28,
+        "latenciesMs": {
+          "min": 0.062,
+          "mean": 0.2293,
+          "median": 0.2172,
+          "p95": 0.527,
+          "max": 0.9684
+        }
+      },
+      "context_resets": {
+        "total": 1,
+        "passed": 1,
+        "turns": 14,
+        "passedTurns": 14,
+        "latenciesMs": {
+          "min": 0.0209,
+          "mean": 0.1651,
+          "median": 0.1867,
+          "p95": 0.307,
+          "max": 0.307
+        }
+      }
+    },
+    "allTurnsLatenciesMs": {
+      "min": 0.0209,
+      "mean": 0.2251,
+      "median": 0.1931,
+      "p95": 0.3652,
+      "max": 1.8143
+    },
+    "steadyStateLatenciesMs": {
+      "min": 0.0209,
+      "mean": 0.2185,
+      "median": 0.1905,
+      "p95": 0.3389,
+      "max": 1.8143
+    }
+  },
+  "failures": [],
+  "conversations": [
+    {
+      "id": "CONV_P2E1_01",
+      "category": "pronoun_resolution",
+      "title": "English male customer pronoun resolution chain (he, his, him) with Juan Cruz",
+      "turnsCount": 12,
+      "passed": true,
+      "turns": [
+        {
+          "turnIndex": 1,
+          "user": "How much does Juan Cruz owe?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.4386,
+          "totalTurnMs": 0.5565,
+          "responseSnippet": "Period: 2026-10-24 Current outstanding utang: ₱20.00 (1) — Current, not historical Juan Cruz: ₱20.00",
+          "timings": {
+            "parseMs": 0.2518000000000029,
+            "retrievalMs": 0.12659999999999627,
+            "formatMs": 0.06020000000000891
+          }
+        },
+        {
+          "turnIndex": 2,
+          "user": "How much does he owe?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.3122,
+          "totalTurnMs": 0.339,
+          "responseSnippet": "Period: 2026-10-24 Current outstanding utang: ₱20.00 (1) — Current, not historical Juan Cruz: ₱20.00",
+          "timings": {
+            "parseMs": 0.21829999999999927,
+            "retrievalMs": 0.03819999999996071,
+            "formatMs": 0.05570000000000164
+          }
+        },
+        {
+          "turnIndex": 3,
+          "user": "When did he last pay?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.3021,
+          "totalTurnMs": 0.3249,
+          "responseSnippet": "Period: 2026-10-24 Last recorded payment for Juan Cruz: 2026-10-24 (₱20.00)",
+          "timings": {
+            "parseMs": 0.14869999999996253,
+            "retrievalMs": 0.11579999999997881,
+            "formatMs": 0.037599999999997635
+          }
+        },
+        {
+          "turnIndex": 4,
+          "user": "How much did he pay?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.2816,
+          "totalTurnMs": 0.3036,
+          "responseSnippet": "Period: 2026-10-24 Last recorded payment for Juan Cruz: 2026-10-24 (₱20.00)",
+          "timings": {
+            "parseMs": 0.17549999999999955,
+            "retrievalMs": 0.06150000000002365,
+            "formatMs": 0.04460000000000264
+          }
+        },
+        {
+          "turnIndex": 5,
+          "user": "When did he pay?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.2378,
+          "totalTurnMs": 0.2588,
+          "responseSnippet": "Period: 2026-10-24 Last recorded payment for Juan Cruz: 2026-10-24 (₱20.00)",
+          "timings": {
+            "parseMs": 0.12770000000000437,
+            "retrievalMs": 0.06499999999999773,
+            "formatMs": 0.045099999999990814
+          }
+        },
+        {
+          "turnIndex": 6,
+          "user": "How much did he pay?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.219,
+          "totalTurnMs": 0.2438,
+          "responseSnippet": "Period: 2026-10-24 Last recorded payment for Juan Cruz: 2026-10-24 (₱20.00)",
+          "timings": {
+            "parseMs": 0.13260000000002492,
+            "retrievalMs": 0.05660000000000309,
+            "formatMs": 0.02980000000002292
+          }
+        },
+        {
+          "turnIndex": 7,
+          "user": "How much does Juan Cruz owe?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.3533,
+          "totalTurnMs": 0.3864,
+          "responseSnippet": "Period: 2026-10-24 Current outstanding utang: ₱20.00 (1) — Current, not historical Juan Cruz: ₱20.00",
+          "timings": {
+            "parseMs": 0.17670000000003938,
+            "retrievalMs": 0.12329999999997199,
+            "formatMs": 0.05330000000003565
+          }
+        },
+        {
+          "turnIndex": 8,
+          "user": "When did he last pay?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.2117,
+          "totalTurnMs": 0.232,
+          "responseSnippet": "Period: 2026-10-24 Last recorded payment for Juan Cruz: 2026-10-24 (₱20.00)",
+          "timings": {
+            "parseMs": 0.12779999999997926,
+            "retrievalMs": 0.056300000000021555,
+            "formatMs": 0.02760000000000673
+          }
+        },
+        {
+          "turnIndex": 9,
+          "user": "How much did he pay?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1855,
+          "totalTurnMs": 0.2037,
+          "responseSnippet": "Period: 2026-10-24 Last recorded payment for Juan Cruz: 2026-10-24 (₱20.00)",
+          "timings": {
+            "parseMs": 0.10929999999996198,
+            "retrievalMs": 0.05000000000001137,
+            "formatMs": 0.0262000000000171
+          }
+        },
+        {
+          "turnIndex": 10,
+          "user": "How much does he owe?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1921,
+          "totalTurnMs": 0.2091,
+          "responseSnippet": "Period: 2026-10-24 Current outstanding utang: ₱20.00 (1) — Current, not historical Juan Cruz: ₱20.00",
+          "timings": {
+            "parseMs": 0.12020000000001119,
+            "retrievalMs": 0.033799999999985175,
+            "formatMs": 0.03809999999998581
+          }
+        },
+        {
+          "turnIndex": 11,
+          "user": "When did he last pay?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.2046,
+          "totalTurnMs": 0.2211,
+          "responseSnippet": "Period: 2026-10-24 Last recorded payment for Juan Cruz: 2026-10-24 (₱20.00)",
+          "timings": {
+            "parseMs": 0.11920000000003483,
+            "retrievalMs": 0.052300000000002456,
+            "formatMs": 0.03309999999999036
+          }
+        },
+        {
+          "turnIndex": 12,
+          "user": "How much did he pay?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1865,
+          "totalTurnMs": 0.2026,
+          "responseSnippet": "Period: 2026-10-24 Last recorded payment for Juan Cruz: 2026-10-24 (₱20.00)",
+          "timings": {
+            "parseMs": 0.10529999999999973,
+            "retrievalMs": 0.04990000000003647,
+            "formatMs": 0.03129999999998745
+          }
+        }
+      ]
+    },
+    {
+      "id": "CONV_P2E1_02",
+      "category": "pronoun_resolution",
+      "title": "English female customer pronoun resolution chain (she, her) with Juana Cruz",
+      "turnsCount": 12,
+      "passed": true,
+      "turns": [
+        {
+          "turnIndex": 1,
+          "user": "How much does Juana Cruz owe?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.2883,
+          "totalTurnMs": 0.3068,
+          "responseSnippet": "Period: 2026-10-24 Current outstanding utang: ₱90.00 (1) — Current, not historical Juana Cruz: ₱90.00",
+          "timings": {
+            "parseMs": 0.13510000000002265,
+            "retrievalMs": 0.11419999999998254,
+            "formatMs": 0.03899999999998727
+          }
+        },
+        {
+          "turnIndex": 2,
+          "user": "How much does she owe?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1827,
+          "totalTurnMs": 0.2,
+          "responseSnippet": "Period: 2026-10-24 Current outstanding utang: ₱90.00 (1) — Current, not historical Juana Cruz: ₱90.00",
+          "timings": {
+            "parseMs": 0.11789999999996326,
+            "retrievalMs": 0.030100000000004457,
+            "formatMs": 0.03469999999998663
+          }
+        },
+        {
+          "turnIndex": 3,
+          "user": "When did she last pay?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1786,
+          "totalTurnMs": 0.1955,
+          "responseSnippet": "Period: 2026-10-24 Last recorded payment for Juana Cruz: 2026-10-23 (₱10.00)",
+          "timings": {
+            "parseMs": 0.105700000000013,
+            "retrievalMs": 0.05000000000001137,
+            "formatMs": 0.02290000000004966
+          }
+        },
+        {
+          "turnIndex": 4,
+          "user": "How much did she pay?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1935,
+          "totalTurnMs": 0.2098,
+          "responseSnippet": "Period: 2026-10-24 Last recorded payment for Juana Cruz: 2026-10-23 (₱10.00)",
+          "timings": {
+            "parseMs": 0.11629999999996699,
+            "retrievalMs": 0.05310000000002901,
+            "formatMs": 0.024099999999975807
+          }
+        },
+        {
+          "turnIndex": 5,
+          "user": "When did she pay?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1759,
+          "totalTurnMs": 0.1927,
+          "responseSnippet": "Period: 2026-10-24 Last recorded payment for Juana Cruz: 2026-10-23 (₱10.00)",
+          "timings": {
+            "parseMs": 0.10649999999998272,
+            "retrievalMs": 0.04539999999997235,
+            "formatMs": 0.02400000000000091
+          }
+        },
+        {
+          "turnIndex": 6,
+          "user": "How much did she pay?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1687,
+          "totalTurnMs": 0.1868,
+          "responseSnippet": "Period: 2026-10-24 Last recorded payment for Juana Cruz: 2026-10-23 (₱10.00)",
+          "timings": {
+            "parseMs": 0.1017999999999688,
+            "retrievalMs": 0.04199999999997317,
+            "formatMs": 0.024900000000002365
+          }
+        },
+        {
+          "turnIndex": 7,
+          "user": "How much does Juana Cruz owe?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.3123,
+          "totalTurnMs": 0.3312,
+          "responseSnippet": "Period: 2026-10-24 Current outstanding utang: ₱90.00 (1) — Current, not historical Juana Cruz: ₱90.00",
+          "timings": {
+            "parseMs": 0.14479999999997517,
+            "retrievalMs": 0.129099999999994,
+            "formatMs": 0.03840000000002419
+          }
+        },
+        {
+          "turnIndex": 8,
+          "user": "When did she last pay?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1822,
+          "totalTurnMs": 0.2053,
+          "responseSnippet": "Period: 2026-10-24 Last recorded payment for Juana Cruz: 2026-10-23 (₱10.00)",
+          "timings": {
+            "parseMs": 0.11059999999997672,
+            "retrievalMs": 0.04769999999996344,
+            "formatMs": 0.02390000000002601
+          }
+        },
+        {
+          "turnIndex": 9,
+          "user": "How much did she pay?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1733,
+          "totalTurnMs": 0.193,
+          "responseSnippet": "Period: 2026-10-24 Last recorded payment for Juana Cruz: 2026-10-23 (₱10.00)",
+          "timings": {
+            "parseMs": 0.10150000000004411,
+            "retrievalMs": 0.048800000000028376,
+            "formatMs": 0.022999999999967713
+          }
+        },
+        {
+          "turnIndex": 10,
+          "user": "How much does she owe?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1826,
+          "totalTurnMs": 0.1992,
+          "responseSnippet": "Period: 2026-10-24 Current outstanding utang: ₱90.00 (1) — Current, not historical Juana Cruz: ₱90.00",
+          "timings": {
+            "parseMs": 0.1098999999999819,
+            "retrievalMs": 0.03260000000000218,
+            "formatMs": 0.04009999999999536
+          }
+        },
+        {
+          "turnIndex": 11,
+          "user": "When did she last pay?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.2115,
+          "totalTurnMs": 0.2289,
+          "responseSnippet": "Period: 2026-10-24 Last recorded payment for Juana Cruz: 2026-10-23 (₱10.00)",
+          "timings": {
+            "parseMs": 0.13519999999999754,
+            "retrievalMs": 0.04959999999999809,
+            "formatMs": 0.026700000000005275
+          }
+        },
+        {
+          "turnIndex": 12,
+          "user": "How much did she pay?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.192,
+          "totalTurnMs": 0.2224,
+          "responseSnippet": "Period: 2026-10-24 Last recorded payment for Juana Cruz: 2026-10-23 (₱10.00)",
+          "timings": {
+            "parseMs": 0.11930000000000973,
+            "retrievalMs": 0.04699999999996862,
+            "formatMs": 0.02569999999997208
+          }
+        }
+      ]
+    },
+    {
+      "id": "CONV_P2E1_03",
+      "category": "pronoun_resolution",
+      "title": "Cebuano customer pronoun memory chain (siya, iyang, niya) with alternating entities",
+      "turnsCount": 15,
+      "passed": true,
+      "turns": [
+        {
+          "turnIndex": 1,
+          "user": "Pila pa utang ni Juan Cruz?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.6129,
+          "totalTurnMs": 0.6293,
+          "responseSnippet": "Panahon: 2026-10-24 Karon nga nahibiling utang: ₱20.00 (1) — Karon, dili karaang snapshot Juan Cruz: ₱20.00",
+          "timings": {
+            "parseMs": 0.43659999999999854,
+            "retrievalMs": 0.12620000000003984,
+            "formatMs": 0.05009999999998627
+          }
+        },
+        {
+          "turnIndex": 2,
+          "user": "Pila pa iyang balanse?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.2063,
+          "totalTurnMs": 0.2194,
+          "responseSnippet": "Panahon: 2026-10-24 Karon nga nahibiling utang: ₱20.00 (1) — Karon, dili karaang snapshot Juan Cruz: ₱20.00",
+          "timings": {
+            "parseMs": 0.13370000000003301,
+            "retrievalMs": 0.033699999999953434,
+            "formatMs": 0.038899999999955526
+          }
+        },
+        {
+          "turnIndex": 3,
+          "user": "Kanus-a siya last nibayad?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.2132,
+          "totalTurnMs": 0.2253,
+          "responseSnippet": "Period: 2026-10-24 Last recorded payment for Juan Cruz: 2026-10-24 (₱20.00)",
+          "timings": {
+            "parseMs": 0.13569999999998572,
+            "retrievalMs": 0.05099999999998772,
+            "formatMs": 0.026499999999998636
+          }
+        },
+        {
+          "turnIndex": 4,
+          "user": "Pila iyang gibayad?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1694,
+          "totalTurnMs": 0.1796,
+          "responseSnippet": "Panahon: 2026-10-24 Last recorded payment for Juan Cruz: 2026-10-24 (₱20.00)",
+          "timings": {
+            "parseMs": 0.10379999999997835,
+            "retrievalMs": 0.04189999999999827,
+            "formatMs": 0.023700000000019372
+          }
+        },
+        {
+          "turnIndex": 5,
+          "user": "Kanus-a siya nibayad?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.211,
+          "totalTurnMs": 0.2213,
+          "responseSnippet": "Period: 2026-10-24 Last recorded payment for Juan Cruz: 2026-10-24 (₱20.00)",
+          "timings": {
+            "parseMs": 0.13800000000003365,
+            "retrievalMs": 0.04770000000002028,
+            "formatMs": 0.025300000000015643
+          }
+        },
+        {
+          "turnIndex": 6,
+          "user": "Pila pa iyang utang?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1774,
+          "totalTurnMs": 0.1883,
+          "responseSnippet": "Panahon: 2026-10-24 Karon nga nahibiling utang: ₱20.00 (1) — Karon, dili karaang snapshot Juan Cruz: ₱20.00",
+          "timings": {
+            "parseMs": 0.1079000000000292,
+            "retrievalMs": 0.030299999999954252,
+            "formatMs": 0.039199999999993906
+          }
+        },
+        {
+          "turnIndex": 7,
+          "user": "Pila pa utang ni Juana Cruz?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.3539,
+          "totalTurnMs": 0.3668,
+          "responseSnippet": "Panahon: 2026-10-24 Karon nga nahibiling utang: ₱90.00 (1) — Karon, dili karaang snapshot Juana Cruz: ₱90.00",
+          "timings": {
+            "parseMs": 0.1963999999999828,
+            "retrievalMs": 0.12069999999999936,
+            "formatMs": 0.03679999999997108
+          }
+        },
+        {
+          "turnIndex": 8,
+          "user": "Pila pa iyang balanse?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.178,
+          "totalTurnMs": 0.188,
+          "responseSnippet": "Panahon: 2026-10-24 Karon nga nahibiling utang: ₱90.00 (1) — Karon, dili karaang snapshot Juana Cruz: ₱90.00",
+          "timings": {
+            "parseMs": 0.11779999999998836,
+            "retrievalMs": 0.026900000000011914,
+            "formatMs": 0.033299999999997
+          }
+        },
+        {
+          "turnIndex": 9,
+          "user": "Kanus-a siya last nibayad?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1871,
+          "totalTurnMs": 0.1991,
+          "responseSnippet": "Period: 2026-10-24 Last recorded payment for Juana Cruz: 2026-10-23 (₱10.00)",
+          "timings": {
+            "parseMs": 0.10819999999995389,
+            "retrievalMs": 0.048699999999996635,
+            "formatMs": 0.030199999999979354
+          }
+        },
+        {
+          "turnIndex": 10,
+          "user": "Pila iyang gibayad?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1922,
+          "totalTurnMs": 0.2034,
+          "responseSnippet": "Panahon: 2026-10-24 Last recorded payment for Juana Cruz: 2026-10-23 (₱10.00)",
+          "timings": {
+            "parseMs": 0.12150000000002592,
+            "retrievalMs": 0.043400000000019645,
+            "formatMs": 0.027300000000025193
+          }
+        },
+        {
+          "turnIndex": 11,
+          "user": "Kanus-a siya nibayad?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.2488,
+          "totalTurnMs": 0.2607,
+          "responseSnippet": "Period: 2026-10-24 Last recorded payment for Juana Cruz: 2026-10-23 (₱10.00)",
+          "timings": {
+            "parseMs": 0.15489999999999782,
+            "retrievalMs": 0.06670000000002574,
+            "formatMs": 0.027200000000050295
+          }
+        },
+        {
+          "turnIndex": 12,
+          "user": "Pila pa iyang utang?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1776,
+          "totalTurnMs": 0.1871,
+          "responseSnippet": "Panahon: 2026-10-24 Karon nga nahibiling utang: ₱90.00 (1) — Karon, dili karaang snapshot Juana Cruz: ₱90.00",
+          "timings": {
+            "parseMs": 0.11639999999999873,
+            "retrievalMs": 0.026499999999998636,
+            "formatMs": 0.03469999999998663
+          }
+        },
+        {
+          "turnIndex": 13,
+          "user": "Pila pa utang ni Juan Cruz?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.3303,
+          "totalTurnMs": 0.3433,
+          "responseSnippet": "Panahon: 2026-10-24 Karon nga nahibiling utang: ₱20.00 (1) — Karon, dili karaang snapshot Juan Cruz: ₱20.00",
+          "timings": {
+            "parseMs": 0.15790000000004056,
+            "retrievalMs": 0.12789999999995416,
+            "formatMs": 0.04450000000002774
+          }
+        },
+        {
+          "turnIndex": 14,
+          "user": "Kanus-a siya last nibayad?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.2586,
+          "totalTurnMs": 0.2735,
+          "responseSnippet": "Period: 2026-10-24 Last recorded payment for Juan Cruz: 2026-10-24 (₱20.00)",
+          "timings": {
+            "parseMs": 0.12959999999998217,
+            "retrievalMs": 0.10219999999998208,
+            "formatMs": 0.026800000000037016
+          }
+        },
+        {
+          "turnIndex": 15,
+          "user": "Pila iyang gibayad?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1971,
+          "totalTurnMs": 0.209,
+          "responseSnippet": "Panahon: 2026-10-24 Last recorded payment for Juan Cruz: 2026-10-24 (₱20.00)",
+          "timings": {
+            "parseMs": 0.09159999999997126,
+            "retrievalMs": 0.06430000000000291,
+            "formatMs": 0.041200000000003456
+          }
+        }
+      ]
+    },
+    {
+      "id": "CONV_P2E1_04",
+      "category": "pronoun_resolution",
+      "title": "Tagalog customer pronoun memory chain (siya, kanyang, niya) with Juana & Juan Cruz",
+      "turnsCount": 14,
+      "passed": true,
+      "turns": [
+        {
+          "turnIndex": 1,
+          "user": "Magkano utang ni Juana Cruz?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.2713,
+          "totalTurnMs": 0.3197,
+          "responseSnippet": "Panahon: 2026-10-24 Kasalukuyang natitirang utang: ₱90.00 (1) — Kasalukuyan, hindi dating snapshot Juana Cruz: ₱90.00",
+          "timings": {
+            "parseMs": 0.12460000000004356,
+            "retrievalMs": 0.10239999999998872,
+            "formatMs": 0.04429999999996426
+          }
+        },
+        {
+          "turnIndex": 2,
+          "user": "Magkano pa ang kanyang balanse?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.2099,
+          "totalTurnMs": 0.2207,
+          "responseSnippet": "Panahon: 2026-10-24 Kasalukuyang natitirang utang: ₱90.00 (1) — Kasalukuyan, hindi dating snapshot Juana Cruz: ₱90.00",
+          "timings": {
+            "parseMs": 0.1238999999999919,
+            "retrievalMs": 0.028799999999989723,
+            "formatMs": 0.05719999999996617
+          }
+        },
+        {
+          "turnIndex": 3,
+          "user": "Kailan siya huling nagbayad?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.2309,
+          "totalTurnMs": 0.2472,
+          "responseSnippet": "Period: 2026-10-24 Last recorded payment for Juana Cruz: 2026-10-23 (₱10.00)",
+          "timings": {
+            "parseMs": 0.14369999999996708,
+            "retrievalMs": 0.059399999999982356,
+            "formatMs": 0.02780000000001337
+          }
+        },
+        {
+          "turnIndex": 4,
+          "user": "Magkano ang kanyang ibinayad?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1943,
+          "totalTurnMs": 0.2057,
+          "responseSnippet": "Panahon: 2026-10-24 Last recorded payment for Juana Cruz: 2026-10-23 (₱10.00)",
+          "timings": {
+            "parseMs": 0.11579999999997881,
+            "retrievalMs": 0.04899999999997817,
+            "formatMs": 0.029500000000041382
+          }
+        },
+        {
+          "turnIndex": 5,
+          "user": "Kailan siya nagbayad?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1994,
+          "totalTurnMs": 0.2251,
+          "responseSnippet": "Period: 2026-10-24 Last recorded payment for Juana Cruz: 2026-10-23 (₱10.00)",
+          "timings": {
+            "parseMs": 0.11360000000001946,
+            "retrievalMs": 0.056400000000053296,
+            "formatMs": 0.02940000000000964
+          }
+        },
+        {
+          "turnIndex": 6,
+          "user": "Magkano ang ibinayad niya?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1886,
+          "totalTurnMs": 0.1994,
+          "responseSnippet": "Panahon: 2026-10-24 Last recorded payment for Juana Cruz: 2026-10-23 (₱10.00)",
+          "timings": {
+            "parseMs": 0.11959999999999127,
+            "retrievalMs": 0.04229999999995471,
+            "formatMs": 0.026700000000005275
+          }
+        },
+        {
+          "turnIndex": 7,
+          "user": "Magkano pa ang kanyang utang?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1625,
+          "totalTurnMs": 0.1716,
+          "responseSnippet": "Panahon: 2026-10-24 Kasalukuyang natitirang utang: ₱90.00 (1) — Kasalukuyan, hindi dating snapshot Juana Cruz: ₱90.00",
+          "timings": {
+            "parseMs": 0.10320000000001528,
+            "retrievalMs": 0.024900000000002365,
+            "formatMs": 0.03440000000000509
+          }
+        },
+        {
+          "turnIndex": 8,
+          "user": "Magkano utang ni Juan Cruz?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.2625,
+          "totalTurnMs": 0.2809,
+          "responseSnippet": "Panahon: 2026-10-24 Kasalukuyang natitirang utang: ₱20.00 (1) — Kasalukuyan, hindi dating snapshot Juan Cruz: ₱20.00",
+          "timings": {
+            "parseMs": 0.11770000000001346,
+            "retrievalMs": 0.1039000000000101,
+            "formatMs": 0.04090000000002192
+          }
+        },
+        {
+          "turnIndex": 9,
+          "user": "Kailan siya huling nagbayad?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1735,
+          "totalTurnMs": 0.1841,
+          "responseSnippet": "Period: 2026-10-24 Last recorded payment for Juan Cruz: 2026-10-24 (₱20.00)",
+          "timings": {
+            "parseMs": 0.10059999999998581,
+            "retrievalMs": 0.0483000000000402,
+            "formatMs": 0.024600000000020827
+          }
+        },
+        {
+          "turnIndex": 10,
+          "user": "Magkano ang ibinayad niya?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1579,
+          "totalTurnMs": 0.1674,
+          "responseSnippet": "Panahon: 2026-10-24 Last recorded payment for Juan Cruz: 2026-10-24 (₱20.00)",
+          "timings": {
+            "parseMs": 0.09679999999997335,
+            "retrievalMs": 0.037900000000036016,
+            "formatMs": 0.023200000000031196
+          }
+        },
+        {
+          "turnIndex": 11,
+          "user": "Magkano pa ang kanyang utang?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1767,
+          "totalTurnMs": 0.1863,
+          "responseSnippet": "Panahon: 2026-10-24 Kasalukuyang natitirang utang: ₱20.00 (1) — Kasalukuyan, hindi dating snapshot Juan Cruz: ₱20.00",
+          "timings": {
+            "parseMs": 0.10860000000002401,
+            "retrievalMs": 0.03460000000001173,
+            "formatMs": 0.03350000000000364
+          }
+        },
+        {
+          "turnIndex": 12,
+          "user": "Kailan siya nagbayad?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 1.8105,
+          "totalTurnMs": 1.8239,
+          "responseSnippet": "Period: 2026-10-24 Last recorded payment for Juan Cruz: 2026-10-24 (₱20.00)",
+          "timings": {
+            "parseMs": 1.707400000000007,
+            "retrievalMs": 0.06150000000002365,
+            "formatMs": 0.041600000000016735
+          }
+        },
+        {
+          "turnIndex": 13,
+          "user": "Magkano ang kanyang ibinayad?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1695,
+          "totalTurnMs": 0.18,
+          "responseSnippet": "Panahon: 2026-10-24 Last recorded payment for Juan Cruz: 2026-10-24 (₱20.00)",
+          "timings": {
+            "parseMs": 0.1017999999999688,
+            "retrievalMs": 0.038000000000010914,
+            "formatMs": 0.029699999999991178
+          }
+        },
+        {
+          "turnIndex": 14,
+          "user": "Magkano pa ang kanyang balanse?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1856,
+          "totalTurnMs": 0.1959,
+          "responseSnippet": "Panahon: 2026-10-24 Kasalukuyang natitirang utang: ₱20.00 (1) — Kasalukuyan, hindi dating snapshot Juan Cruz: ₱20.00",
+          "timings": {
+            "parseMs": 0.10259999999999536,
+            "retrievalMs": 0.043200000000013006,
+            "formatMs": 0.03979999999995698
+          }
+        }
+      ]
+    },
+    {
+      "id": "CONV_P2E1_05",
+      "category": "pronoun_resolution",
+      "title": "Superlative debtor discovery and subsequent pronoun resolution chain",
+      "turnsCount": 11,
+      "passed": true,
+      "turns": [
+        {
+          "turnIndex": 1,
+          "user": "Who owes the most debt?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.303,
+          "totalTurnMs": 0.3731,
+          "responseSnippet": "Period: 2026-10-24 Current outstanding utang: ₱890.00 (14) — Current, not historical Showing 1–10 of 14 (Page 1 of 2) Debtor Customer 15: ₱1",
+          "timings": {
+            "parseMs": 0.09340000000003101,
+            "retrievalMs": 0.09039999999998827,
+            "formatMs": 0.11920000000003483
+          }
+        },
+        {
+          "turnIndex": 2,
+          "user": "How much does he owe?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1513,
+          "totalTurnMs": 0.1616,
+          "responseSnippet": "Period: 2026-10-24 Current outstanding utang: ₱120.00 (1) — Current, not historical Debtor Customer 15: ₱120.00",
+          "timings": {
+            "parseMs": 0.09350000000000591,
+            "retrievalMs": 0.02600000000001046,
+            "formatMs": 0.031799999999975626
+          }
+        },
+        {
+          "turnIndex": 3,
+          "user": "When did he last pay?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1273,
+          "totalTurnMs": 0.1503,
+          "responseSnippet": "Period: 2026-10-24 No recorded payment for Debtor Customer 15. (Absence of record is not proof customer never paid.)",
+          "timings": {
+            "parseMs": 0.08289999999999509,
+            "retrievalMs": 0.04149999999998499,
+            "formatMs": 0.002900000000011005
+          }
+        },
+        {
+          "turnIndex": 4,
+          "user": "How much did he pay?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.123,
+          "totalTurnMs": 0.146,
+          "responseSnippet": "Period: 2026-10-24 No recorded payment for Debtor Customer 15. (Absence of record is not proof customer never paid.)",
+          "timings": {
+            "parseMs": 0.08559999999999945,
+            "retrievalMs": 0.03489999999999327,
+            "formatMs": 0.0024999999999977263
+          }
+        },
+        {
+          "turnIndex": 5,
+          "user": "Who owes money?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.2733,
+          "totalTurnMs": 0.3095,
+          "responseSnippet": "Period: 2026-10-24 Current outstanding utang: ₱890.00 (14) — Current, not historical Showing 1–10 of 14 (Page 1 of 2) Debtor Customer 15: ₱1",
+          "timings": {
+            "parseMs": 0.0905999999999949,
+            "retrievalMs": 0.06330000000002656,
+            "formatMs": 0.11939999999998463
+          }
+        },
+        {
+          "turnIndex": 6,
+          "user": "Kinsa ang pinakadako og utang?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.2925,
+          "totalTurnMs": 0.3057,
+          "responseSnippet": "Panahon: 2026-10-24 Karon nga nahibiling utang: ₱890.00 (14) — Karon, dili karaang snapshot Gipakita 1–10 of 14 (Page 1 of 2) Debtor Custome",
+          "timings": {
+            "parseMs": 0.11329999999998108,
+            "retrievalMs": 0.06829999999996517,
+            "formatMs": 0.11089999999995825
+          }
+        },
+        {
+          "turnIndex": 7,
+          "user": "Pila pa iyang utang?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1447,
+          "totalTurnMs": 0.1543,
+          "responseSnippet": "Panahon: 2026-10-24 Karon nga nahibiling utang: ₱120.00 (1) — Karon, dili karaang snapshot Debtor Customer 15: ₱120.00",
+          "timings": {
+            "parseMs": 0.09370000000001255,
+            "retrievalMs": 0.02270000000004302,
+            "formatMs": 0.028300000000001546
+          }
+        },
+        {
+          "turnIndex": 8,
+          "user": "Kanus-a siya last nibayad?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1257,
+          "totalTurnMs": 0.1334,
+          "responseSnippet": "Period: 2026-10-24 No recorded payment for Debtor Customer 15. (Absence of record is not proof customer never paid.)",
+          "timings": {
+            "parseMs": 0.08650000000000091,
+            "retrievalMs": 0.03649999999998954,
+            "formatMs": 0.0027000000000043656
+          }
+        },
+        {
+          "turnIndex": 9,
+          "user": "Pila iyang gibayad?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1047,
+          "totalTurnMs": 0.1114,
+          "responseSnippet": "Panahon: 2026-10-24 No recorded payment for Debtor Customer 15. (Absence of record is not proof customer never paid.)",
+          "timings": {
+            "parseMs": 0.07599999999996498,
+            "retrievalMs": 0.026700000000005275,
+            "formatMs": 0.0020000000000095497
+          }
+        },
+        {
+          "turnIndex": 10,
+          "user": "Who owes the most?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.2374,
+          "totalTurnMs": 0.247,
+          "responseSnippet": "Period: 2026-10-24 Current outstanding utang: ₱890.00 (14) — Current, not historical Showing 1–10 of 14 (Page 1 of 2) Debtor Customer 15: ₱1",
+          "timings": {
+            "parseMs": 0.0765999999999849,
+            "retrievalMs": 0.053999999999973625,
+            "formatMs": 0.10679999999996426
+          }
+        },
+        {
+          "turnIndex": 11,
+          "user": "How much does he owe?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1348,
+          "totalTurnMs": 0.1431,
+          "responseSnippet": "Period: 2026-10-24 Current outstanding utang: ₱120.00 (1) — Current, not historical Debtor Customer 15: ₱120.00",
+          "timings": {
+            "parseMs": 0.08589999999998099,
+            "retrievalMs": 0.022299999999972897,
+            "formatMs": 0.026599999999973534
+          }
+        }
+      ]
+    },
+    {
+      "id": "CONV_P2E1_06",
+      "category": "date_comparison_chaining",
+      "title": "English deep date comparison chaining across 4 distinct business dates with payment shifts",
+      "turnsCount": 15,
+      "passed": true,
+      "turns": [
+        {
+          "turnIndex": 1,
+          "user": "Total sales today",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.2182,
+          "totalTurnMs": 0.2561,
+          "responseSnippet": "Period: 2026-10-24 Completed sales: ₱155.00 (3 receipts) CASH ₱65.00 · CASHLESS ₱40.00 · UTANG ₱50.00 Sales are not profit. UTANG sales are ",
+          "timings": {
+            "parseMs": 0.1109000000000151,
+            "retrievalMs": 0.055599999999969896,
+            "formatMs": 0.05169999999998254
+          }
+        },
+        {
+          "turnIndex": 2,
+          "user": "And yesterday?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.2492,
+          "totalTurnMs": 0.2964,
+          "responseSnippet": "Period: 2026-10-23 Completed sales: ₱80.00 (1 receipts) CASH ₱80.00 · CASHLESS ₱0.00 · UTANG ₱0.00 Sales are not profit. UTANG sales are not",
+          "timings": {
+            "parseMs": 0.14270000000004757,
+            "retrievalMs": 0.04950000000002319,
+            "formatMs": 0.05700000000001637
+          }
+        },
+        {
+          "turnIndex": 3,
+          "user": "Which is higher?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.2419,
+          "totalTurnMs": 0.2692,
+          "responseSnippet": "Period: 2026-10-24 Higher sales in 2026-10-24 (₱155.00, 3 receipts) kaysa 2026-10-23 (₱80.00, 1 receipts). Difference: +₱75.00 (+93.8%).",
+          "timings": {
+            "parseMs": 0.09809999999998809,
+            "retrievalMs": 0.0847999999999729,
+            "formatMs": 0.05899999999996908
+          }
+        },
+        {
+          "turnIndex": 4,
+          "user": "What is the difference?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.2455,
+          "totalTurnMs": 0.2559,
+          "responseSnippet": "Period: 2026-10-24 Difference: +₱75.00 (2026-10-24: ₱155.00 vs 2026-10-23: ₱80.00).",
+          "timings": {
+            "parseMs": 0.12380000000001701,
+            "retrievalMs": 0.07170000000002119,
+            "formatMs": 0.049999999999954525
+          }
+        },
+        {
+          "turnIndex": 5,
+          "user": "What percentage?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1562,
+          "totalTurnMs": 0.1653,
+          "responseSnippet": "Period: 2026-10-24 +93.8% increase (2026-10-23: ₱80.00 → 2026-10-24: ₱155.00).",
+          "timings": {
+            "parseMs": 0.06369999999998299,
+            "retrievalMs": 0.06120000000004211,
+            "formatMs": 0.03129999999998745
+          }
+        },
+        {
+          "turnIndex": 6,
+          "user": "And 2026-10-22?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1644,
+          "totalTurnMs": 0.186,
+          "responseSnippet": "Period: 2026-10-22 Completed sales: ₱120.00 (1 receipts) CASH ₱120.00 · CASHLESS ₱0.00 · UTANG ₱0.00 Sales are not profit. UTANG sales are n",
+          "timings": {
+            "parseMs": 0.07749999999998636,
+            "retrievalMs": 0.04079999999999018,
+            "formatMs": 0.04609999999996717
+          }
+        },
+        {
+          "turnIndex": 7,
+          "user": "Which is higher?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1846,
+          "totalTurnMs": 0.2043,
+          "responseSnippet": "Period: 2026-10-24 Higher sales in 2026-10-24 (₱155.00, 3 receipts) kaysa 2026-10-22 (₱120.00, 1 receipts). Difference: +₱35.00 (+29.2%).",
+          "timings": {
+            "parseMs": 0.0654999999999859,
+            "retrievalMs": 0.06150000000002365,
+            "formatMs": 0.057599999999979445
+          }
+        },
+        {
+          "turnIndex": 8,
+          "user": "What is the difference?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1876,
+          "totalTurnMs": 0.1967,
+          "responseSnippet": "Period: 2026-10-24 Difference: +₱35.00 (2026-10-24: ₱155.00 vs 2026-10-22: ₱120.00).",
+          "timings": {
+            "parseMs": 0.08819999999997208,
+            "retrievalMs": 0.05960000000004584,
+            "formatMs": 0.039800000000013824
+          }
+        },
+        {
+          "turnIndex": 9,
+          "user": "And 2026-10-20?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1442,
+          "totalTurnMs": 0.1549,
+          "responseSnippet": "Period: 2026-10-20 Completed sales: ₱100.00 (1 receipts) CASH ₱100.00 · CASHLESS ₱0.00 · UTANG ₱0.00 Sales are not profit. UTANG sales are n",
+          "timings": {
+            "parseMs": 0.06450000000000955,
+            "retrievalMs": 0.03480000000001837,
+            "formatMs": 0.044899999999984175
+          }
+        },
+        {
+          "turnIndex": 10,
+          "user": "Which is higher?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1489,
+          "totalTurnMs": 0.1574,
+          "responseSnippet": "Period: 2026-10-24 Higher sales in 2026-10-24 (₱155.00, 3 receipts) kaysa 2026-10-20 (₱100.00, 1 receipts). Difference: +₱55.00 (+55%).",
+          "timings": {
+            "parseMs": 0.058100000000024465,
+            "retrievalMs": 0.05509999999998172,
+            "formatMs": 0.03570000000001983
+          }
+        },
+        {
+          "turnIndex": 11,
+          "user": "What is the difference?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1661,
+          "totalTurnMs": 0.174,
+          "responseSnippet": "Period: 2026-10-24 Difference: +₱55.00 (2026-10-24: ₱155.00 vs 2026-10-20: ₱100.00).",
+          "timings": {
+            "parseMs": 0.06310000000001992,
+            "retrievalMs": 0.05920000000003256,
+            "formatMs": 0.04379999999997608
+          }
+        },
+        {
+          "turnIndex": 12,
+          "user": "How much cash sales today?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.2082,
+          "totalTurnMs": 0.2318,
+          "responseSnippet": "Period: 2026-10-24 Completed sales [CASH]: ₱65.00 (1 receipts) CASH ₱65.00 · CASHLESS ₱0.00 · UTANG ₱0.00 Sales are not profit. UTANG sales ",
+          "timings": {
+            "parseMs": 0.10710000000000264,
+            "retrievalMs": 0.04410000000001446,
+            "formatMs": 0.05700000000001637
+          }
+        },
+        {
+          "turnIndex": 13,
+          "user": "How about cashless sales today?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.2094,
+          "totalTurnMs": 0.2306,
+          "responseSnippet": "Period: 2026-10-24 Completed sales [CASHLESS]: ₱40.00 (1 receipts) CASH ₱0.00 · CASHLESS ₱40.00 · UTANG ₱0.00 Sales are not profit. UTANG sa",
+          "timings": {
+            "parseMs": 0.11540000000002237,
+            "retrievalMs": 0.04379999999997608,
+            "formatMs": 0.05020000000001801
+          }
+        },
+        {
+          "turnIndex": 14,
+          "user": "How about credit sales today?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1816,
+          "totalTurnMs": 0.2001,
+          "responseSnippet": "Period: 2026-10-24 Completed sales [UTANG]: ₱50.00 (1 receipts) CASH ₱0.00 · CASHLESS ₱0.00 · UTANG ₱50.00 Sales are not profit. UTANG sales",
+          "timings": {
+            "parseMs": 0.0958999999999719,
+            "retrievalMs": 0.040300000000002,
+            "formatMs": 0.04539999999997235
+          }
+        },
+        {
+          "turnIndex": 15,
+          "user": "What total sales today?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1736,
+          "totalTurnMs": 0.193,
+          "responseSnippet": "Period: 2026-10-24 Completed sales: ₱155.00 (3 receipts) CASH ₱65.00 · CASHLESS ₱40.00 · UTANG ₱50.00 Sales are not profit. UTANG sales are ",
+          "timings": {
+            "parseMs": 0.08910000000003038,
+            "retrievalMs": 0.04090000000002192,
+            "formatMs": 0.043600000000026284
+          }
+        }
+      ]
+    },
+    {
+      "id": "CONV_P2E1_07",
+      "category": "date_comparison_chaining",
+      "title": "Cebuano sales date chain with algebraic deltas and payment breakdown shifts",
+      "turnsCount": 14,
+      "passed": true,
+      "turns": [
+        {
+          "turnIndex": 1,
+          "user": "Total sales karon",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1996,
+          "totalTurnMs": 0.223,
+          "responseSnippet": "Panahon: 2026-10-24 Completed sales (nahuman nga sales): ₱155.00 (3 resibo) CASH ₱65.00 · CASHLESS ₱40.00 · UTANG ₱50.00 Dili ginansya ang s",
+          "timings": {
+            "parseMs": 0.08379999999999654,
+            "retrievalMs": 0.0614999999999668,
+            "formatMs": 0.05429999999995516
+          }
+        },
+        {
+          "turnIndex": 2,
+          "user": "Unya gahapon?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1577,
+          "totalTurnMs": 0.1784,
+          "responseSnippet": "Panahon: 2026-10-23 Completed sales (nahuman nga sales): ₱80.00 (1 resibo) CASH ₱80.00 · CASHLESS ₱0.00 · UTANG ₱0.00 Dili ginansya ang sale",
+          "timings": {
+            "parseMs": 0.06430000000000291,
+            "retrievalMs": 0.044899999999984175,
+            "formatMs": 0.04850000000004684
+          }
+        },
+        {
+          "turnIndex": 3,
+          "user": "Asa mas dako?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1528,
+          "totalTurnMs": 0.1798,
+          "responseSnippet": "Panahon: 2026-10-24 Mas dako nga halin sa 2026-10-24 (₱155.00, 3 resibo) kaysa 2026-10-23 (₱80.00, 1 resibo). Diperensya: +₱75.00 (+93.8%).",
+          "timings": {
+            "parseMs": 0.05760000000003629,
+            "retrievalMs": 0.057900000000017826,
+            "formatMs": 0.0373000000000161
+          }
+        },
+        {
+          "turnIndex": 4,
+          "user": "Pila ang diperensya?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1715,
+          "totalTurnMs": 0.1805,
+          "responseSnippet": "Panahon: 2026-10-24 Diperensya: +₱75.00 (2026-10-24: ₱155.00 vs 2026-10-23: ₱80.00).",
+          "timings": {
+            "parseMs": 0.06819999999999027,
+            "retrievalMs": 0.05860000000001264,
+            "formatMs": 0.044699999999977535
+          }
+        },
+        {
+          "turnIndex": 5,
+          "user": "Pila ka percent?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1445,
+          "totalTurnMs": 0.1524,
+          "responseSnippet": "Panahon: 2026-10-24 +93.8% pagsaka (2026-10-23: ₱80.00 → 2026-10-24: ₱155.00).",
+          "timings": {
+            "parseMs": 0.06349999999997635,
+            "retrievalMs": 0.05189999999998918,
+            "formatMs": 0.02909999999997126
+          }
+        },
+        {
+          "turnIndex": 6,
+          "user": "Unya adtong 2026-10-22?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1453,
+          "totalTurnMs": 0.1657,
+          "responseSnippet": "Panahon: 2026-10-22 Completed sales (nahuman nga sales): ₱120.00 (1 resibo) CASH ₱120.00 · CASHLESS ₱0.00 · UTANG ₱0.00 Dili ginansya ang sa",
+          "timings": {
+            "parseMs": 0.06740000000002055,
+            "retrievalMs": 0.033299999999997,
+            "formatMs": 0.04460000000000264
+          }
+        },
+        {
+          "turnIndex": 7,
+          "user": "Asa mas dako?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1535,
+          "totalTurnMs": 0.1723,
+          "responseSnippet": "Panahon: 2026-10-24 Mas dako nga halin sa 2026-10-24 (₱155.00, 3 resibo) kaysa 2026-10-22 (₱120.00, 1 resibo). Diperensya: +₱35.00 (+29.2%).",
+          "timings": {
+            "parseMs": 0.0554000000000201,
+            "retrievalMs": 0.0554000000000201,
+            "formatMs": 0.042699999999967986
+          }
+        },
+        {
+          "turnIndex": 8,
+          "user": "Pila ang diperensya?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1823,
+          "totalTurnMs": 0.1919,
+          "responseSnippet": "Panahon: 2026-10-24 Diperensya: +₱35.00 (2026-10-24: ₱155.00 vs 2026-10-22: ₱120.00).",
+          "timings": {
+            "parseMs": 0.06719999999995707,
+            "retrievalMs": 0.06510000000002947,
+            "formatMs": 0.049999999999954525
+          }
+        },
+        {
+          "turnIndex": 9,
+          "user": "Unya adtong 2026-10-20?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1561,
+          "totalTurnMs": 0.1699,
+          "responseSnippet": "Panahon: 2026-10-20 Completed sales (nahuman nga sales): ₱100.00 (1 resibo) CASH ₱100.00 · CASHLESS ₱0.00 · UTANG ₱0.00 Dili ginansya ang sa",
+          "timings": {
+            "parseMs": 0.0746000000000322,
+            "retrievalMs": 0.0362999999999829,
+            "formatMs": 0.045200000000022555
+          }
+        },
+        {
+          "turnIndex": 10,
+          "user": "Asa mas dako?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1438,
+          "totalTurnMs": 0.1523,
+          "responseSnippet": "Panahon: 2026-10-24 Mas dako nga halin sa 2026-10-24 (₱155.00, 3 resibo) kaysa 2026-10-20 (₱100.00, 1 resibo). Diperensya: +₱55.00 (+55%).",
+          "timings": {
+            "parseMs": 0.05459999999999354,
+            "retrievalMs": 0.05369999999999209,
+            "formatMs": 0.035499999999956344
+          }
+        },
+        {
+          "turnIndex": 11,
+          "user": "Pila cash sales karon?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.2,
+          "totalTurnMs": 0.2258,
+          "responseSnippet": "Panahon: 2026-10-24 Completed sales (nahuman nga sales) [CASH]: ₱65.00 (1 resibo) CASH ₱65.00 · CASHLESS ₱0.00 · UTANG ₱0.00 Dili ginansya a",
+          "timings": {
+            "parseMs": 0.10110000000003083,
+            "retrievalMs": 0.04250000000001819,
+            "formatMs": 0.05639999999999645
+          }
+        },
+        {
+          "turnIndex": 12,
+          "user": "Unya cashless sales karon?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.2105,
+          "totalTurnMs": 0.2302,
+          "responseSnippet": "Panahon: 2026-10-24 Completed sales (nahuman nga sales) [CASHLESS]: ₱40.00 (1 resibo) CASH ₱0.00 · CASHLESS ₱40.00 · UTANG ₱0.00 Dili ginans",
+          "timings": {
+            "parseMs": 0.11079999999998336,
+            "retrievalMs": 0.04789999999997008,
+            "formatMs": 0.05180000000001428
+          }
+        },
+        {
+          "turnIndex": 13,
+          "user": "Pila credit sales karon?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.184,
+          "totalTurnMs": 0.2021,
+          "responseSnippet": "Panahon: 2026-10-24 Completed sales (nahuman nga sales) [UTANG]: ₱50.00 (1 resibo) CASH ₱0.00 · CASHLESS ₱0.00 · UTANG ₱50.00 Dili ginansya ",
+          "timings": {
+            "parseMs": 0.09620000000001028,
+            "retrievalMs": 0.04019999999997026,
+            "formatMs": 0.04759999999998854
+          }
+        },
+        {
+          "turnIndex": 14,
+          "user": "Total sales karon",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1716,
+          "totalTurnMs": 0.1889,
+          "responseSnippet": "Panahon: 2026-10-24 Completed sales (nahuman nga sales): ₱155.00 (3 resibo) CASH ₱65.00 · CASHLESS ₱40.00 · UTANG ₱50.00 Dili ginansya ang s",
+          "timings": {
+            "parseMs": 0.08899999999999864,
+            "retrievalMs": 0.03809999999998581,
+            "formatMs": 0.04450000000002774
+          }
+        }
+      ]
+    },
+    {
+      "id": "CONV_P2E1_08",
+      "category": "entity_persistence",
+      "title": "Product entity persistence across multiple items, low-stock sets, and disambiguation",
+      "turnsCount": 13,
+      "passed": true,
+      "turns": [
+        {
+          "turnIndex": 1,
+          "user": "Do we have Coke 1.5L in stock?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.4638,
+          "totalTurnMs": 0.4912,
+          "responseSnippet": "Period: 2026-10-24 Current active products: 1 (5 units) — Current, not historical Coke 1.5L: 5 pc",
+          "timings": {
+            "parseMs": 0.3120000000000118,
+            "retrievalMs": 0.13999999999998636,
+            "formatMs": 0.011799999999993815
+          }
+        },
+        {
+          "turnIndex": 2,
+          "user": "What is its stock?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.2512,
+          "totalTurnMs": 0.2728,
+          "responseSnippet": "Period: 2026-10-24 Current active products: 1 (5 units) — Current, not historical Coke 1.5L: 5 pc",
+          "timings": {
+            "parseMs": 0.20410000000003947,
+            "retrievalMs": 0.04219999999997981,
+            "formatMs": 0.004899999999963711
+          }
+        },
+        {
+          "turnIndex": 3,
+          "user": "Do we have Lucky Me Pancit Canton in stock?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.2766,
+          "totalTurnMs": 0.3018,
+          "responseSnippet": "Period: 2026-10-24 Current active products: 1 (2 units) — Current, not historical Lucky Me Pancit Canton: 2 pc",
+          "timings": {
+            "parseMs": 0.13189999999997326,
+            "retrievalMs": 0.13939999999996644,
+            "formatMs": 0.00529999999997699
+          }
+        },
+        {
+          "turnIndex": 4,
+          "user": "What is its stock?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1613,
+          "totalTurnMs": 0.1789,
+          "responseSnippet": "Period: 2026-10-24 Current active products: 1 (2 units) — Current, not historical Lucky Me Pancit Canton: 2 pc",
+          "timings": {
+            "parseMs": 0.12049999999999272,
+            "retrievalMs": 0.035799999999994725,
+            "formatMs": 0.0049999999999954525
+          }
+        },
+        {
+          "turnIndex": 5,
+          "user": "Do we have Sardinas 555 in stock?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.2418,
+          "totalTurnMs": 0.2658,
+          "responseSnippet": "Period: 2026-10-24 Current active products: 1 (20 units) — Current, not historical Sardinas 555: 20 pc",
+          "timings": {
+            "parseMs": 0.10629999999997608,
+            "retrievalMs": 0.12999999999999545,
+            "formatMs": 0.005499999999983629
+          }
+        },
+        {
+          "turnIndex": 6,
+          "user": "What is its stock?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1306,
+          "totalTurnMs": 0.1479,
+          "responseSnippet": "Period: 2026-10-24 Current active products: 1 (20 units) — Current, not historical Sardinas 555: 20 pc",
+          "timings": {
+            "parseMs": 0.08640000000002601,
+            "retrievalMs": 0.0403999999999769,
+            "formatMs": 0.00380000000001246
+          }
+        },
+        {
+          "turnIndex": 7,
+          "user": "What products are low in stock?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1906,
+          "totalTurnMs": 0.2143,
+          "responseSnippet": "Period: 2026-10-24 Current low/out-of-stock products: 2 (7 units) — Current, not historical Coke 1.5L: 5 pc Lucky Me Pancit Canton: 2 pc",
+          "timings": {
+            "parseMs": 0.09439999999995052,
+            "retrievalMs": 0.09020000000003847,
+            "formatMs": 0.006000000000028649
+          }
+        },
+        {
+          "turnIndex": 8,
+          "user": "Which of those is the best seller?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.2812,
+          "totalTurnMs": 0.3173,
+          "responseSnippet": "Period: 2026-10-24 Top sellers by remaining sold quantity (refund-adjusted; units differ) Coke 1.5L: 3 pc Lucky Me Pancit Canton: 2 pc",
+          "timings": {
+            "parseMs": 0.15770000000003392,
+            "retrievalMs": 0.1150000000000091,
+            "formatMs": 0.008500000000026375
+          }
+        },
+        {
+          "turnIndex": 9,
+          "user": "How many units left of those?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.2563,
+          "totalTurnMs": 0.2689,
+          "responseSnippet": "Period: 2026-10-24 Current active products: 2 (7 units) — Current, not historical Coke 1.5L: 5 pc Lucky Me Pancit Canton: 2 pc",
+          "timings": {
+            "parseMs": 0.11320000000000618,
+            "retrievalMs": 0.13760000000002037,
+            "formatMs": 0.005499999999983629
+          }
+        },
+        {
+          "turnIndex": 10,
+          "user": "What should I restock first?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.3758,
+          "totalTurnMs": 0.4124,
+          "responseSnippet": "Period: 2026-10-24 Fast-selling low-stock products to restock: • Coke 1.5L: stock 5 pc (reorder: 10), recorded sales: 3 • Lucky Me Pancit Ca",
+          "timings": {
+            "parseMs": 0.10730000000000928,
+            "retrievalMs": 0.2577999999999747,
+            "formatMs": 0.010700000000042564
+          }
+        },
+        {
+          "turnIndex": 11,
+          "user": "May Coke pa ba?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "clarification",
+          "actualKind": "clarification",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.4201,
+          "totalTurnMs": 0.8343,
+          "responseSnippet": "Aling eksaktong rekord? Isagot ang buong pangalan o ipinakitang #ID. Kailangang kumpirmahin ang mungkahing baybay. #1 Coke 1.5L #2 Coke Mism",
+          "timings": {
+            "parseMs": 0.11290000000002465,
+            "retrievalMs": 0.2507999999999697,
+            "formatMs": 0.05639999999999645
+          }
+        },
+        {
+          "turnIndex": 12,
+          "user": "1",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.3292,
+          "totalTurnMs": 0.3482,
+          "responseSnippet": "Panahon: 2026-10-24 Aktibong produkto ngayon: 1 (5 units) — Kasalukuyan, hindi dating snapshot Coke 1.5L: 5 pc",
+          "timings": {
+            "parseMs": 0.16779999999999973,
+            "retrievalMs": 0.15579999999999927,
+            "formatMs": 0.0056000000000153705
+          }
+        },
+        {
+          "turnIndex": 13,
+          "user": "What is its stock?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1708,
+          "totalTurnMs": 0.1838,
+          "responseSnippet": "Period: 2026-10-24 Current active products: 1 (5 units) — Current, not historical Coke 1.5L: 5 pc",
+          "timings": {
+            "parseMs": 0.11849999999998317,
+            "retrievalMs": 0.04769999999996344,
+            "formatMs": 0.004599999999982174
+          }
+        }
+      ]
+    },
+    {
+      "id": "CONV_P2E1_09",
+      "category": "entity_persistence",
+      "title": "Cebuano product entity persistence and pronoun referent chain (ana, nila)",
+      "turnsCount": 12,
+      "passed": true,
+      "turns": [
+        {
+          "turnIndex": 1,
+          "user": "Naa pay Coke 1.5L?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.2717,
+          "totalTurnMs": 0.2831,
+          "responseSnippet": "Panahon: 2026-10-24 Aktibong produkto karon: 1 (5 units) — Karon, dili karaang snapshot Coke 1.5L: 5 pc",
+          "timings": {
+            "parseMs": 0.10099999999999909,
+            "retrievalMs": 0.16589999999996508,
+            "formatMs": 0.004799999999988813
+          }
+        },
+        {
+          "turnIndex": 2,
+          "user": "Pila pa kabuok ana?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1805,
+          "totalTurnMs": 0.1917,
+          "responseSnippet": "Panahon: 2026-10-24 Aktibong produkto karon: 1 (5 units) — Karon, dili karaang snapshot Coke 1.5L: 5 pc",
+          "timings": {
+            "parseMs": 0.10500000000001819,
+            "retrievalMs": 0.07150000000001455,
+            "formatMs": 0.003999999999962256
+          }
+        },
+        {
+          "turnIndex": 3,
+          "user": "Naa pay Lucky Me Pancit Canton?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.2747,
+          "totalTurnMs": 0.2883,
+          "responseSnippet": "Panahon: 2026-10-24 Aktibong produkto karon: 1 (2 units) — Karon, dili karaang snapshot Lucky Me Pancit Canton: 2 pc",
+          "timings": {
+            "parseMs": 0.11199999999996635,
+            "retrievalMs": 0.15859999999997854,
+            "formatMs": 0.004099999999993997
+          }
+        },
+        {
+          "turnIndex": 4,
+          "user": "Pila pa kabuok ana?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.176,
+          "totalTurnMs": 0.1874,
+          "responseSnippet": "Panahon: 2026-10-24 Aktibong produkto karon: 1 (2 units) — Karon, dili karaang snapshot Lucky Me Pancit Canton: 2 pc",
+          "timings": {
+            "parseMs": 0.09739999999999327,
+            "retrievalMs": 0.07420000000001892,
+            "formatMs": 0.004399999999975535
+          }
+        },
+        {
+          "turnIndex": 5,
+          "user": "Unsa atong low stock?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.3339,
+          "totalTurnMs": 0.3653,
+          "responseSnippet": "Panahon: 2026-10-24 Mga produktong hapit mahurot/nahurot karon: 2 (7 units) — Karon, dili karaang snapshot Coke 1.5L: 5 pc Lucky Me Pancit C",
+          "timings": {
+            "parseMs": 0.20199999999999818,
+            "retrievalMs": 0.12459999999998672,
+            "formatMs": 0.0072999999999865395
+          }
+        },
+        {
+          "turnIndex": 6,
+          "user": "Kinsa ana ang pinakahalin?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.2692,
+          "totalTurnMs": 0.2906,
+          "responseSnippet": "Panahon: 2026-10-24 Pinakahalin sumala sa nahibiling gidaghanon human sa refund (lainlain ang unit) Coke 1.5L: 3 pc Lucky Me Pancit Canton: ",
+          "timings": {
+            "parseMs": 0.1745999999999981,
+            "retrievalMs": 0.0886000000000422,
+            "formatMs": 0.005999999999971806
+          }
+        },
+        {
+          "turnIndex": 7,
+          "user": "Pila nahabilin nila?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.2203,
+          "totalTurnMs": 0.2322,
+          "responseSnippet": "Panahon: 2026-10-24 Aktibong produkto karon: 2 (7 units) — Karon, dili karaang snapshot Coke 1.5L: 5 pc Lucky Me Pancit Canton: 2 pc",
+          "timings": {
+            "parseMs": 0.10859999999996717,
+            "retrievalMs": 0.10630000000003292,
+            "formatMs": 0.005400000000008731
+          }
+        },
+        {
+          "turnIndex": 8,
+          "user": "Unsa akong unahon og kompra?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.2329,
+          "totalTurnMs": 0.2438,
+          "responseSnippet": "Panahon: 2026-10-24 Mga kusog mahalin nga paubos na nga angay unahon og kompra: • Coke 1.5L: stock 5 pc (reorder: 10), recorded sales: 3 • L",
+          "timings": {
+            "parseMs": 0.10800000000000409,
+            "retrievalMs": 0.11750000000000682,
+            "formatMs": 0.007400000000018281
+          }
+        },
+        {
+          "turnIndex": 9,
+          "user": "Naa pay Sardinas 555?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.3209,
+          "totalTurnMs": 0.3337,
+          "responseSnippet": "Panahon: 2026-10-24 Aktibong produkto karon: 1 (20 units) — Karon, dili karaang snapshot Sardinas 555: 20 pc",
+          "timings": {
+            "parseMs": 0.14759999999995443,
+            "retrievalMs": 0.16890000000000782,
+            "formatMs": 0.004399999999975535
+          }
+        },
+        {
+          "turnIndex": 10,
+          "user": "Pila pa kabuok ana?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.2112,
+          "totalTurnMs": 0.2227,
+          "responseSnippet": "Panahon: 2026-10-24 Aktibong produkto karon: 1 (20 units) — Karon, dili karaang snapshot Sardinas 555: 20 pc",
+          "timings": {
+            "parseMs": 0.11800000000005184,
+            "retrievalMs": 0.08899999999999864,
+            "formatMs": 0.004200000000025739
+          }
+        },
+        {
+          "turnIndex": 11,
+          "user": "Naa pay Coke Mismo?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.2475,
+          "totalTurnMs": 0.2723,
+          "responseSnippet": "Panahon: 2026-10-24 Aktibong produkto karon: 1 (15 units) — Karon, dili karaang snapshot Coke Mismo: 15 pc",
+          "timings": {
+            "parseMs": 0.10529999999999973,
+            "retrievalMs": 0.13850000000002183,
+            "formatMs": 0.003700000000037562
+          }
+        },
+        {
+          "turnIndex": 12,
+          "user": "Pila pa kabuok ana?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1479,
+          "totalTurnMs": 0.1701,
+          "responseSnippet": "Panahon: 2026-10-24 Aktibong produkto karon: 1 (15 units) — Karon, dili karaang snapshot Coke Mismo: 15 pc",
+          "timings": {
+            "parseMs": 0.0876999999999839,
+            "retrievalMs": 0.05669999999997799,
+            "formatMs": 0.0034999999999740794
+          }
+        }
+      ]
+    },
+    {
+      "id": "CONV_P2E1_10",
+      "category": "topic_interruptions",
+      "title": "English 15-turn cross-domain marathon: Sales -> Stock -> Debt -> Expenses -> Purchases -> Sales",
+      "turnsCount": 15,
+      "passed": true,
+      "turns": [
+        {
+          "turnIndex": 1,
+          "user": "Total sales today",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1945,
+          "totalTurnMs": 0.2056,
+          "responseSnippet": "Period: 2026-10-24 Completed sales: ₱155.00 (3 receipts) CASH ₱65.00 · CASHLESS ₱40.00 · UTANG ₱50.00 Sales are not profit. UTANG sales are ",
+          "timings": {
+            "parseMs": 0.08439999999995962,
+            "retrievalMs": 0.04219999999997981,
+            "formatMs": 0.06790000000000873
+          }
+        },
+        {
+          "turnIndex": 2,
+          "user": "And yesterday?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.177,
+          "totalTurnMs": 0.1888,
+          "responseSnippet": "Period: 2026-10-23 Completed sales: ₱80.00 (1 receipts) CASH ₱80.00 · CASHLESS ₱0.00 · UTANG ₱0.00 Sales are not profit. UTANG sales are not",
+          "timings": {
+            "parseMs": 0.08609999999998763,
+            "retrievalMs": 0.043299999999987904,
+            "formatMs": 0.04759999999998854
+          }
+        },
+        {
+          "turnIndex": 3,
+          "user": "Which is higher?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.171,
+          "totalTurnMs": 0.1799,
+          "responseSnippet": "Period: 2026-10-24 Higher sales in 2026-10-24 (₱155.00, 3 receipts) kaysa 2026-10-23 (₱80.00, 1 receipts). Difference: +₱75.00 (+93.8%).",
+          "timings": {
+            "parseMs": 0.07630000000000337,
+            "retrievalMs": 0.05740000000002965,
+            "formatMs": 0.0373000000000161
+          }
+        },
+        {
+          "turnIndex": 4,
+          "user": "What products are low in stock?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1873,
+          "totalTurnMs": 0.197,
+          "responseSnippet": "Period: 2026-10-24 Current low/out-of-stock products: 2 (7 units) — Current, not historical Coke 1.5L: 5 pc Lucky Me Pancit Canton: 2 pc",
+          "timings": {
+            "parseMs": 0.10779999999999745,
+            "retrievalMs": 0.07519999999999527,
+            "formatMs": 0.004300000000000637
+          }
+        },
+        {
+          "turnIndex": 5,
+          "user": "Which of those is the best seller?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1832,
+          "totalTurnMs": 0.1919,
+          "responseSnippet": "Period: 2026-10-24 Top sellers by remaining sold quantity (refund-adjusted; units differ) Coke 1.5L: 3 pc Lucky Me Pancit Canton: 2 pc",
+          "timings": {
+            "parseMs": 0.10469999999997981,
+            "retrievalMs": 0.07319999999998572,
+            "formatMs": 0.005300000000033833
+          }
+        },
+        {
+          "turnIndex": 6,
+          "user": "How much does Juan Cruz owe?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.2476,
+          "totalTurnMs": 0.2605,
+          "responseSnippet": "Period: 2026-10-24 Current outstanding utang: ₱20.00 (1) — Current, not historical Juan Cruz: ₱20.00",
+          "timings": {
+            "parseMs": 0.12149999999996908,
+            "retrievalMs": 0.08140000000003056,
+            "formatMs": 0.044699999999977535
+          }
+        },
+        {
+          "turnIndex": 7,
+          "user": "When did he last pay?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1532,
+          "totalTurnMs": 0.1618,
+          "responseSnippet": "Period: 2026-10-24 Last recorded payment for Juan Cruz: 2026-10-24 (₱20.00)",
+          "timings": {
+            "parseMs": 0.08600000000001273,
+            "retrievalMs": 0.043299999999987904,
+            "formatMs": 0.023899999999969168
+          }
+        },
+        {
+          "turnIndex": 8,
+          "user": "How much did he pay?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.161,
+          "totalTurnMs": 0.1715,
+          "responseSnippet": "Period: 2026-10-24 Last recorded payment for Juan Cruz: 2026-10-24 (₱20.00)",
+          "timings": {
+            "parseMs": 0.09020000000003847,
+            "retrievalMs": 0.04579999999998563,
+            "formatMs": 0.024999999999977263
+          }
+        },
+        {
+          "turnIndex": 9,
+          "user": "Total expenses today",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1897,
+          "totalTurnMs": 0.1988,
+          "responseSnippet": "Period: 2026-10-24 Recorded operating expenses: ₱150.00",
+          "timings": {
+            "parseMs": 0.10109999999997399,
+            "retrievalMs": 0.06229999999999336,
+            "formatMs": 0.026299999999991996
+          }
+        },
+        {
+          "turnIndex": 10,
+          "user": "And yesterday expenses?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1476,
+          "totalTurnMs": 0.1558,
+          "responseSnippet": "Period: 2026-10-23 Recorded operating expenses: ₱50.00",
+          "timings": {
+            "parseMs": 0.10099999999999909,
+            "retrievalMs": 0.024900000000002365,
+            "formatMs": 0.021700000000009823
+          }
+        },
+        {
+          "turnIndex": 11,
+          "user": "Total purchases today",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1363,
+          "totalTurnMs": 0.1442,
+          "responseSnippet": "Period: 2026-10-24 Inventory purchases (kompra): ₱500.00",
+          "timings": {
+            "parseMs": 0.08559999999999945,
+            "retrievalMs": 0.028600000000039927,
+            "formatMs": 0.0221000000000231
+          }
+        },
+        {
+          "turnIndex": 12,
+          "user": "And yesterday purchases?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1475,
+          "totalTurnMs": 0.1566,
+          "responseSnippet": "Period: 2026-10-23 Inventory purchases (kompra): ₱350.00",
+          "timings": {
+            "parseMs": 0.10219999999998208,
+            "retrievalMs": 0.02400000000000091,
+            "formatMs": 0.021299999999996544
+          }
+        },
+        {
+          "turnIndex": 13,
+          "user": "Total sales today",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1754,
+          "totalTurnMs": 0.1859,
+          "responseSnippet": "Period: 2026-10-24 Completed sales: ₱155.00 (3 receipts) CASH ₱65.00 · CASHLESS ₱40.00 · UTANG ₱50.00 Sales are not profit. UTANG sales are ",
+          "timings": {
+            "parseMs": 0.0835999999999899,
+            "retrievalMs": 0.04290000000003147,
+            "formatMs": 0.048900000000003274
+          }
+        },
+        {
+          "turnIndex": 14,
+          "user": "How much cash sales today?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1856,
+          "totalTurnMs": 0.1952,
+          "responseSnippet": "Period: 2026-10-24 Completed sales [CASH]: ₱65.00 (1 receipts) CASH ₱65.00 · CASHLESS ₱0.00 · UTANG ₱0.00 Sales are not profit. UTANG sales ",
+          "timings": {
+            "parseMs": 0.09929999999997108,
+            "retrievalMs": 0.041299999999978354,
+            "formatMs": 0.045000000000015916
+          }
+        },
+        {
+          "turnIndex": 15,
+          "user": "How about cashless sales today?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1795,
+          "totalTurnMs": 0.1887,
+          "responseSnippet": "Period: 2026-10-24 Completed sales [CASHLESS]: ₱40.00 (1 receipts) CASH ₱0.00 · CASHLESS ₱40.00 · UTANG ₱0.00 Sales are not profit. UTANG sa",
+          "timings": {
+            "parseMs": 0.09819999999996298,
+            "retrievalMs": 0.03769999999997253,
+            "formatMs": 0.04359999999996944
+          }
+        }
+      ]
+    },
+    {
+      "id": "CONV_P2E1_11",
+      "category": "topic_interruptions",
+      "title": "Cebuano 14-turn cross-domain operations cycle: Halin -> Stock -> Utang -> Gasto -> Kompra -> Halin",
+      "turnsCount": 14,
+      "passed": true,
+      "turns": [
+        {
+          "turnIndex": 1,
+          "user": "Total sales karon",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1871,
+          "totalTurnMs": 0.1957,
+          "responseSnippet": "Panahon: 2026-10-24 Completed sales (nahuman nga sales): ₱155.00 (3 resibo) CASH ₱65.00 · CASHLESS ₱40.00 · UTANG ₱50.00 Dili ginansya ang s",
+          "timings": {
+            "parseMs": 0.10409999999995989,
+            "retrievalMs": 0.039499999999975444,
+            "formatMs": 0.04349999999999454
+          }
+        },
+        {
+          "turnIndex": 2,
+          "user": "Unya gahapon?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1361,
+          "totalTurnMs": 0.1479,
+          "responseSnippet": "Panahon: 2026-10-23 Completed sales (nahuman nga sales): ₱80.00 (1 resibo) CASH ₱80.00 · CASHLESS ₱0.00 · UTANG ₱0.00 Dili ginansya ang sale",
+          "timings": {
+            "parseMs": 0.059799999999995634,
+            "retrievalMs": 0.03519999999997481,
+            "formatMs": 0.041099999999971715
+          }
+        },
+        {
+          "turnIndex": 3,
+          "user": "Asa mas dako?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1645,
+          "totalTurnMs": 0.1911,
+          "responseSnippet": "Panahon: 2026-10-24 Mas dako nga halin sa 2026-10-24 (₱155.00, 3 resibo) kaysa 2026-10-23 (₱80.00, 1 resibo). Diperensya: +₱75.00 (+93.8%).",
+          "timings": {
+            "parseMs": 0.06069999999999709,
+            "retrievalMs": 0.05760000000003629,
+            "formatMs": 0.04619999999999891
+          }
+        },
+        {
+          "turnIndex": 4,
+          "user": "Unsa atong low stock karon?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.2255,
+          "totalTurnMs": 0.2367,
+          "responseSnippet": "Panahon: 2026-10-24 Mga produktong hapit mahurot/nahurot karon: 2 (7 units) — Karon, dili karaang snapshot Coke 1.5L: 5 pc Lucky Me Pancit C",
+          "timings": {
+            "parseMs": 0.11360000000001946,
+            "retrievalMs": 0.10659999999995762,
+            "formatMs": 0.00529999999997699
+          }
+        },
+        {
+          "turnIndex": 5,
+          "user": "Kinsa ana ang pinakahalin?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1999,
+          "totalTurnMs": 0.2097,
+          "responseSnippet": "Panahon: 2026-10-24 Pinakahalin sumala sa nahibiling gidaghanon human sa refund (lainlain ang unit) Coke 1.5L: 3 pc Lucky Me Pancit Canton: ",
+          "timings": {
+            "parseMs": 0.12220000000002074,
+            "retrievalMs": 0.07299999999997908,
+            "formatMs": 0.004700000000013915
+          }
+        },
+        {
+          "turnIndex": 6,
+          "user": "Pila pa utang ni Juan Cruz?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.2536,
+          "totalTurnMs": 0.2642,
+          "responseSnippet": "Panahon: 2026-10-24 Karon nga nahibiling utang: ₱20.00 (1) — Karon, dili karaang snapshot Juan Cruz: ₱20.00",
+          "timings": {
+            "parseMs": 0.11619999999999209,
+            "retrievalMs": 0.0877999999999588,
+            "formatMs": 0.04959999999999809
+          }
+        },
+        {
+          "turnIndex": 7,
+          "user": "Kanus-a siya last nibayad?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1857,
+          "totalTurnMs": 0.1963,
+          "responseSnippet": "Period: 2026-10-24 Last recorded payment for Juan Cruz: 2026-10-24 (₱20.00)",
+          "timings": {
+            "parseMs": 0.11449999999996407,
+            "retrievalMs": 0.044899999999984175,
+            "formatMs": 0.026299999999991996
+          }
+        },
+        {
+          "turnIndex": 8,
+          "user": "Pila atong gasto karon?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1722,
+          "totalTurnMs": 0.1829,
+          "responseSnippet": "Panahon: 2026-10-24 Narekord nga gasto sa operasyon: ₱150.00",
+          "timings": {
+            "parseMs": 0.11240000000003647,
+            "retrievalMs": 0.028799999999989723,
+            "formatMs": 0.03100000000000591
+          }
+        },
+        {
+          "turnIndex": 9,
+          "user": "Unya gasto gahapon?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1555,
+          "totalTurnMs": 0.1645,
+          "responseSnippet": "Panahon: 2026-10-23 Narekord nga gasto sa operasyon: ₱50.00",
+          "timings": {
+            "parseMs": 0.10779999999999745,
+            "retrievalMs": 0.023500000000012733,
+            "formatMs": 0.02420000000000755
+          }
+        },
+        {
+          "turnIndex": 10,
+          "user": "Total purchases today",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1449,
+          "totalTurnMs": 0.1534,
+          "responseSnippet": "Period: 2026-10-24 Inventory purchases (kompra): ₱500.00",
+          "timings": {
+            "parseMs": 0.09370000000001255,
+            "retrievalMs": 0.026700000000005275,
+            "formatMs": 0.024499999999989086
+          }
+        },
+        {
+          "turnIndex": 11,
+          "user": "And yesterday purchases?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1681,
+          "totalTurnMs": 0.1769,
+          "responseSnippet": "Period: 2026-10-23 Inventory purchases (kompra): ₱350.00",
+          "timings": {
+            "parseMs": 0.117999999999995,
+            "retrievalMs": 0.02539999999999054,
+            "formatMs": 0.024699999999995725
+          }
+        },
+        {
+          "turnIndex": 12,
+          "user": "Total sales karon",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1934,
+          "totalTurnMs": 0.2032,
+          "responseSnippet": "Panahon: 2026-10-24 Completed sales (nahuman nga sales): ₱155.00 (3 resibo) CASH ₱65.00 · CASHLESS ₱40.00 · UTANG ₱50.00 Dili ginansya ang s",
+          "timings": {
+            "parseMs": 0.09399999999999409,
+            "retrievalMs": 0.046599999999955344,
+            "formatMs": 0.05279999999999063
+          }
+        },
+        {
+          "turnIndex": 13,
+          "user": "Pila cash sales?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.2022,
+          "totalTurnMs": 0.2134,
+          "responseSnippet": "Panahon: 2026-10-24 Completed sales (nahuman nga sales) [CASH]: ₱65.00 (1 resibo) CASH ₱65.00 · CASHLESS ₱0.00 · UTANG ₱0.00 Dili ginansya a",
+          "timings": {
+            "parseMs": 0.09640000000001692,
+            "retrievalMs": 0.04980000000000473,
+            "formatMs": 0.055999999999983174
+          }
+        },
+        {
+          "turnIndex": 14,
+          "user": "Pila cashless sales?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.2057,
+          "totalTurnMs": 0.2234,
+          "responseSnippet": "Panahon: 2026-10-24 Completed sales (nahuman nga sales) [CASHLESS]: ₱40.00 (1 resibo) CASH ₱0.00 · CASHLESS ₱40.00 · UTANG ₱0.00 Dili ginans",
+          "timings": {
+            "parseMs": 0.09309999999999263,
+            "retrievalMs": 0.05220000000002756,
+            "formatMs": 0.06040000000001555
+          }
+        }
+      ]
+    },
+    {
+      "id": "CONV_P2E1_12",
+      "category": "pagination",
+      "title": "Multi-turn product catalog and debtor list pagination with boundary guards and topic reset",
+      "turnsCount": 15,
+      "passed": true,
+      "turns": [
+        {
+          "turnIndex": 1,
+          "user": "Show all products",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.2126,
+          "totalTurnMs": 0.2377,
+          "responseSnippet": "Period: 2026-10-24 Current active products: 25 (342 units) — Current, not historical Showing 1–10 of 25 (Page 1 of 3) Coke 1.5L: 5 pc Coke M",
+          "timings": {
+            "parseMs": 0.1068000000000211,
+            "retrievalMs": 0.09459999999995716,
+            "formatMs": 0.011200000000030741
+          }
+        },
+        {
+          "turnIndex": 2,
+          "user": "Next",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1749,
+          "totalTurnMs": 0.1963,
+          "responseSnippet": "Period: 2026-10-24 Current active products: 25 (342 units) — Current, not historical Showing 11–20 of 25 (Page 2 of 3) Pantry Item 17: 15 pc",
+          "timings": {
+            "parseMs": 0.08420000000000982,
+            "retrievalMs": 0.08230000000003201,
+            "formatMs": 0.008399999999994634
+          }
+        },
+        {
+          "turnIndex": 3,
+          "user": "Next page",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1458,
+          "totalTurnMs": 0.1747,
+          "responseSnippet": "Period: 2026-10-24 Current active products: 25 (342 units) — Current, not historical Showing 21–25 of 25 (Page 3 of 3) Pantry Item 7: 15 pc ",
+          "timings": {
+            "parseMs": 0.07679999999999154,
+            "retrievalMs": 0.061800000000005184,
+            "formatMs": 0.0072000000000116415
+          }
+        },
+        {
+          "turnIndex": 4,
+          "user": "Next",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1303,
+          "totalTurnMs": 0.1766,
+          "responseSnippet": "Period: 2026-10-24 Current active products: 25 (342 units) — Current, not historical Showing 21–25 of 25 (Page 3 of 3) Pantry Item 7: 15 pc ",
+          "timings": {
+            "parseMs": 0.05889999999999418,
+            "retrievalMs": 0.0625,
+            "formatMs": 0.00889999999998281
+          }
+        },
+        {
+          "turnIndex": 5,
+          "user": "Previous",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1222,
+          "totalTurnMs": 0.1417,
+          "responseSnippet": "Period: 2026-10-24 Current active products: 25 (342 units) — Current, not historical Showing 11–20 of 25 (Page 2 of 3) Pantry Item 17: 15 pc",
+          "timings": {
+            "parseMs": 0.05079999999998108,
+            "retrievalMs": 0.0644999999999527,
+            "formatMs": 0.006899999999973261
+          }
+        },
+        {
+          "turnIndex": 6,
+          "user": "Prev",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1089,
+          "totalTurnMs": 0.1239,
+          "responseSnippet": "Period: 2026-10-24 Current active products: 25 (342 units) — Current, not historical Showing 1–10 of 25 (Page 1 of 3) Coke 1.5L: 5 pc Coke M",
+          "timings": {
+            "parseMs": 0.042699999999967986,
+            "retrievalMs": 0.05920000000003256,
+            "formatMs": 0.007000000000005002
+          }
+        },
+        {
+          "turnIndex": 7,
+          "user": "Previous",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1278,
+          "totalTurnMs": 0.1358,
+          "responseSnippet": "Period: 2026-10-24 Current active products: 25 (342 units) — Current, not historical Showing 1–10 of 25 (Page 1 of 3) Coke 1.5L: 5 pc Coke M",
+          "timings": {
+            "parseMs": 0.05690000000004147,
+            "retrievalMs": 0.06290000000001328,
+            "formatMs": 0.007999999999981355
+          }
+        },
+        {
+          "turnIndex": 8,
+          "user": "Previous",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1034,
+          "totalTurnMs": 0.111,
+          "responseSnippet": "Period: 2026-10-24 Current active products: 25 (342 units) — Current, not historical Showing 1–10 of 25 (Page 1 of 3) Coke 1.5L: 5 pc Coke M",
+          "timings": {
+            "parseMs": 0.043600000000026284,
+            "retrievalMs": 0.05330000000003565,
+            "formatMs": 0.006500000000016826
+          }
+        },
+        {
+          "turnIndex": 9,
+          "user": "Who owes money?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.2835,
+          "totalTurnMs": 0.3067,
+          "responseSnippet": "Period: 2026-10-24 Current outstanding utang: ₱890.00 (14) — Current, not historical Showing 1–10 of 14 (Page 1 of 2) Debtor Customer 15: ₱1",
+          "timings": {
+            "parseMs": 0.09329999999999927,
+            "retrievalMs": 0.0625,
+            "formatMs": 0.12770000000000437
+          }
+        },
+        {
+          "turnIndex": 10,
+          "user": "Next",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.19,
+          "totalTurnMs": 0.2128,
+          "responseSnippet": "Period: 2026-10-24 Current outstanding utang: ₱890.00 (14) — Current, not historical Showing 11–14 of 14 (Page 2 of 2) Debtor Customer 6: ₱3",
+          "timings": {
+            "parseMs": 0.066599999999994,
+            "retrievalMs": 0.061900000000036925,
+            "formatMs": 0.06150000000002365
+          }
+        },
+        {
+          "turnIndex": 11,
+          "user": "Next",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.2003,
+          "totalTurnMs": 0.2464,
+          "responseSnippet": "Period: 2026-10-24 Current outstanding utang: ₱890.00 (14) — Current, not historical Showing 11–14 of 14 (Page 2 of 2) Debtor Customer 6: ₱3",
+          "timings": {
+            "parseMs": 0.06049999999999045,
+            "retrievalMs": 0.06040000000001555,
+            "formatMs": 0.07939999999996417
+          }
+        },
+        {
+          "turnIndex": 12,
+          "user": "Previous",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.2351,
+          "totalTurnMs": 0.254,
+          "responseSnippet": "Period: 2026-10-24 Current outstanding utang: ₱890.00 (14) — Current, not historical Showing 1–10 of 14 (Page 1 of 2) Debtor Customer 15: ₱1",
+          "timings": {
+            "parseMs": 0.05989999999997053,
+            "retrievalMs": 0.06439999999997781,
+            "formatMs": 0.11079999999998336
+          }
+        },
+        {
+          "turnIndex": 13,
+          "user": "Prev",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.2183,
+          "totalTurnMs": 0.2272,
+          "responseSnippet": "Period: 2026-10-24 Current outstanding utang: ₱890.00 (14) — Current, not historical Showing 1–10 of 14 (Page 1 of 2) Debtor Customer 15: ₱1",
+          "timings": {
+            "parseMs": 0.052900000000022374,
+            "retrievalMs": 0.05910000000000082,
+            "formatMs": 0.10629999999997608
+          }
+        },
+        {
+          "turnIndex": 14,
+          "user": "Total sales today",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.2282,
+          "totalTurnMs": 0.2408,
+          "responseSnippet": "Period: 2026-10-24 Completed sales: ₱155.00 (3 receipts) CASH ₱65.00 · CASHLESS ₱40.00 · UTANG ₱50.00 Sales are not profit. UTANG sales are ",
+          "timings": {
+            "parseMs": 0.11520000000001573,
+            "retrievalMs": 0.05129999999996926,
+            "formatMs": 0.06169999999997344
+          }
+        },
+        {
+          "turnIndex": 15,
+          "user": "Next",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "clarification",
+          "actualKind": "clarification",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.0598,
+          "totalTurnMs": 0.0948,
+          "responseSnippet": "Which topic? Previous context is missing or expired. Please include the metric and period.",
+          "timings": {
+            "parseMs": 0.05829999999997426,
+            "retrievalMs": 0,
+            "formatMs": 0.0015000000000213731
+          }
+        }
+      ]
+    },
+    {
+      "id": "CONV_P2E1_13",
+      "category": "pagination",
+      "title": "Multilingual customer debt and stale debt pagination stepping (Tagalog / Cebuano / English)",
+      "turnsCount": 13,
+      "passed": true,
+      "turns": [
+        {
+          "turnIndex": 1,
+          "user": "Ipakita tanan naay utang",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.2867,
+          "totalTurnMs": 0.2975,
+          "responseSnippet": "Panahon: 2026-10-24 Kasalukuyang natitirang utang: ₱890.00 (14) — Kasalukuyan, hindi dating snapshot Ipinapakita 1–10 of 14 (Page 1 of 2) De",
+          "timings": {
+            "parseMs": 0.09759999999999991,
+            "retrievalMs": 0.07280000000002929,
+            "formatMs": 0.11630000000002383
+          }
+        },
+        {
+          "turnIndex": 2,
+          "user": "Next",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1649,
+          "totalTurnMs": 0.174,
+          "responseSnippet": "Panahon: 2026-10-24 Kasalukuyang natitirang utang: ₱890.00 (14) — Kasalukuyan, hindi dating snapshot Ipinapakita 11–14 of 14 (Page 2 of 2) D",
+          "timings": {
+            "parseMs": 0.05389999999999873,
+            "retrievalMs": 0.05489999999997508,
+            "formatMs": 0.05609999999995807
+          }
+        },
+        {
+          "turnIndex": 3,
+          "user": "Next",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1884,
+          "totalTurnMs": 0.2259,
+          "responseSnippet": "Panahon: 2026-10-24 Kasalukuyang natitirang utang: ₱890.00 (14) — Kasalukuyan, hindi dating snapshot Ipinapakita 11–14 of 14 (Page 2 of 2) D",
+          "timings": {
+            "parseMs": 0.06889999999998508,
+            "retrievalMs": 0.05669999999997799,
+            "formatMs": 0.06279999999998154
+          }
+        },
+        {
+          "turnIndex": 4,
+          "user": "Previous",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.2275,
+          "totalTurnMs": 0.2416,
+          "responseSnippet": "Panahon: 2026-10-24 Kasalukuyang natitirang utang: ₱890.00 (14) — Kasalukuyan, hindi dating snapshot Ipinapakita 1–10 of 14 (Page 1 of 2) De",
+          "timings": {
+            "parseMs": 0.059199999999975716,
+            "retrievalMs": 0.060000000000002274,
+            "formatMs": 0.10829999999998563
+          }
+        },
+        {
+          "turnIndex": 5,
+          "user": "Prev",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.2211,
+          "totalTurnMs": 0.2309,
+          "responseSnippet": "Panahon: 2026-10-24 Kasalukuyang natitirang utang: ₱890.00 (14) — Kasalukuyan, hindi dating snapshot Ipinapakita 1–10 of 14 (Page 1 of 2) De",
+          "timings": {
+            "parseMs": 0.04980000000000473,
+            "retrievalMs": 0.05720000000002301,
+            "formatMs": 0.11410000000000764
+          }
+        },
+        {
+          "turnIndex": 6,
+          "user": "Next page",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.2079,
+          "totalTurnMs": 0.2192,
+          "responseSnippet": "Panahon: 2026-10-24 Kasalukuyang natitirang utang: ₱890.00 (14) — Kasalukuyan, hindi dating snapshot Ipinapakita 11–14 of 14 (Page 2 of 2) D",
+          "timings": {
+            "parseMs": 0.06720000000001392,
+            "retrievalMs": 0.06649999999996226,
+            "formatMs": 0.07419999999996207
+          }
+        },
+        {
+          "turnIndex": 7,
+          "user": "Susunod na pahina",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.2165,
+          "totalTurnMs": 0.2439,
+          "responseSnippet": "Panahon: 2026-10-24 Kasalukuyang natitirang utang: ₱890.00 (14) — Kasalukuyan, hindi dating snapshot Ipinapakita 11–14 of 14 (Page 2 of 2) D",
+          "timings": {
+            "parseMs": 0.08220000000000027,
+            "retrievalMs": 0.07490000000001373,
+            "formatMs": 0.059399999999982356
+          }
+        },
+        {
+          "turnIndex": 8,
+          "user": "Nakaraan",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.2286,
+          "totalTurnMs": 0.2408,
+          "responseSnippet": "Panahon: 2026-10-24 Kasalukuyang natitirang utang: ₱890.00 (14) — Kasalukuyan, hindi dating snapshot Ipinapakita 1–10 of 14 (Page 1 of 2) De",
+          "timings": {
+            "parseMs": 0.05500000000000682,
+            "retrievalMs": 0.0666999999999689,
+            "formatMs": 0.106899999999996
+          }
+        },
+        {
+          "turnIndex": 9,
+          "user": "Kinsa dugay na wala kabayad?",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.5233,
+          "totalTurnMs": 0.5564,
+          "responseSnippet": "Panahon: 2026-10-24 Mga customer nga dugay na wala kabayad: ₱780.00 (12 customers) Gipakita 1–10 of 12 (Page 1 of 2) • Debtor Customer 15: ₱",
+          "timings": {
+            "parseMs": 0.11519999999995889,
+            "retrievalMs": 0.2685999999999922,
+            "formatMs": 0.13949999999999818
+          }
+        },
+        {
+          "turnIndex": 10,
+          "user": "Sunod",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.2739,
+          "totalTurnMs": 0.2881,
+          "responseSnippet": "Panahon: 2026-10-24 Mga customer nga dugay na wala kabayad: ₱780.00 (12 customers) Gipakita 11–12 of 12 (Page 2 of 2) • Debtor Customer 5: ₱",
+          "timings": {
+            "parseMs": 0.07730000000003656,
+            "retrievalMs": 0.14220000000000255,
+            "formatMs": 0.0543999999999869
+          }
+        },
+        {
+          "turnIndex": 11,
+          "user": "Miagi",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.9601,
+          "totalTurnMs": 0.9879,
+          "responseSnippet": "Panahon: 2026-10-24 Mga customer nga dugay na wala kabayad: ₱780.00 (12 customers) Gipakita 1–10 of 12 (Page 1 of 2) • Debtor Customer 15: ₱",
+          "timings": {
+            "parseMs": 0.2814000000000192,
+            "retrievalMs": 0.38290000000000646,
+            "formatMs": 0.2958000000000425
+          }
+        },
+        {
+          "turnIndex": 12,
+          "user": "Total sales karon",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.2199,
+          "totalTurnMs": 0.2334,
+          "responseSnippet": "Panahon: 2026-10-24 Completed sales (nahuman nga sales): ₱155.00 (3 resibo) CASH ₱65.00 · CASHLESS ₱40.00 · UTANG ₱50.00 Dili ginansya ang s",
+          "timings": {
+            "parseMs": 0.11919999999997799,
+            "retrievalMs": 0.050299999999992906,
+            "formatMs": 0.05040000000002465
+          }
+        },
+        {
+          "turnIndex": 13,
+          "user": "Sunod",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "clarification",
+          "actualKind": "clarification",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.0561,
+          "totalTurnMs": 0.0816,
+          "responseSnippet": "Which topic? Previous context is missing or expired. Please include the metric and period.",
+          "timings": {
+            "parseMs": 0.054500000000018645,
+            "retrievalMs": 0,
+            "formatMs": 0.001599999999996271
+          }
+        }
+      ]
+    },
+    {
+      "id": "CONV_P2E1_14",
+      "category": "context_resets",
+      "title": "Temporal inactivity timeout (300,000ms) and explicit multilingual context reset validation",
+      "turnsCount": 14,
+      "passed": true,
+      "turns": [
+        {
+          "turnIndex": 1,
+          "user": "Total sales karon",
+          "timestamp": "2026-10-24T12:00:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.2036,
+          "totalTurnMs": 0.2171,
+          "responseSnippet": "Panahon: 2026-10-24 Completed sales (nahuman nga sales): ₱155.00 (3 resibo) CASH ₱65.00 · CASHLESS ₱40.00 · UTANG ₱50.00 Dili ginansya ang s",
+          "timings": {
+            "parseMs": 0.10239999999998872,
+            "retrievalMs": 0.048399999999958254,
+            "formatMs": 0.05279999999999063
+          }
+        },
+        {
+          "turnIndex": 2,
+          "user": "Unya gahapon?",
+          "timestamp": "2026-10-24T12:00:30.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1711,
+          "totalTurnMs": 0.1824,
+          "responseSnippet": "Panahon: 2026-10-23 Completed sales (nahuman nga sales): ₱80.00 (1 resibo) CASH ₱80.00 · CASHLESS ₱0.00 · UTANG ₱0.00 Dili ginansya ang sale",
+          "timings": {
+            "parseMs": 0.07339999999999236,
+            "retrievalMs": 0.043299999999987904,
+            "formatMs": 0.0543999999999869
+          }
+        },
+        {
+          "turnIndex": 3,
+          "user": "Asa mas dako?",
+          "timestamp": "2026-10-24T12:01:00.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1719,
+          "totalTurnMs": 0.1957,
+          "responseSnippet": "Panahon: 2026-10-24 Mas dako nga halin sa 2026-10-24 (₱155.00, 3 resibo) kaysa 2026-10-23 (₱80.00, 1 resibo). Diperensya: +₱75.00 (+93.8%).",
+          "timings": {
+            "parseMs": 0.06620000000003756,
+            "retrievalMs": 0.06499999999999773,
+            "formatMs": 0.04070000000001528
+          }
+        },
+        {
+          "turnIndex": 4,
+          "user": "Pila ang difference?",
+          "timestamp": "2026-10-24T12:07:00.000Z",
+          "expectedKind": "clarification",
+          "actualKind": "clarification",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1618,
+          "totalTurnMs": 0.2214,
+          "responseSnippet": "Unsang hilisgutan? Wala na o napaso na ang unang konteksto. Iapil ang sukdanan ug panahon.",
+          "timings": {
+            "parseMs": 0.15989999999999327,
+            "retrievalMs": 0,
+            "formatMs": 0.0019000000000346517
+          }
+        },
+        {
+          "turnIndex": 5,
+          "user": "Pila pa utang ni Juan Cruz?",
+          "timestamp": "2026-10-24T12:07:10.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.303,
+          "totalTurnMs": 0.3167,
+          "responseSnippet": "Panahon: 2026-10-24 Karon nga nahibiling utang: ₱20.00 (1) — Karon, dili karaang snapshot Juan Cruz: ₱20.00",
+          "timings": {
+            "parseMs": 0.14330000000001064,
+            "retrievalMs": 0.10960000000000036,
+            "formatMs": 0.05010000000004311
+          }
+        },
+        {
+          "turnIndex": 6,
+          "user": "Kanus-a siya last nibayad?",
+          "timestamp": "2026-10-24T12:07:20.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.1974,
+          "totalTurnMs": 0.2083,
+          "responseSnippet": "Period: 2026-10-24 Last recorded payment for Juan Cruz: 2026-10-24 (₱20.00)",
+          "timings": {
+            "parseMs": 0.11009999999998854,
+            "retrievalMs": 0.056700000000034834,
+            "formatMs": 0.030599999999992633
+          }
+        },
+        {
+          "turnIndex": 7,
+          "user": "new topic",
+          "timestamp": "2026-10-24T12:07:30.000Z",
+          "expectedKind": "clarification",
+          "actualKind": "clarification",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.0185,
+          "totalTurnMs": 0.0243,
+          "responseSnippet": "Which topic? Previous context is missing or expired. Please include the metric and period.",
+          "timings": {
+            "parseMs": 0.017400000000009186,
+            "retrievalMs": 0,
+            "formatMs": 0.0011000000000080945
+          }
+        },
+        {
+          "turnIndex": 8,
+          "user": "Unya gahapon?",
+          "timestamp": "2026-10-24T12:07:40.000Z",
+          "expectedKind": "clarification",
+          "actualKind": "clarification",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.0621,
+          "totalTurnMs": 0.0669,
+          "responseSnippet": "Unsang hilisgutan? Wala na o napaso na ang unang konteksto. Iapil ang sukdanan ug panahon.",
+          "timings": {
+            "parseMs": 0.0614999999999668,
+            "retrievalMs": 0,
+            "formatMs": 0.0006000000000199179
+          }
+        },
+        {
+          "turnIndex": 9,
+          "user": "Total sales karon",
+          "timestamp": "2026-10-24T12:07:50.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.2351,
+          "totalTurnMs": 0.2525,
+          "responseSnippet": "Panahon: 2026-10-24 Completed sales (nahuman nga sales): ₱155.00 (3 resibo) CASH ₱65.00 · CASHLESS ₱40.00 · UTANG ₱50.00 Dili ginansya ang s",
+          "timings": {
+            "parseMs": 0.09359999999998081,
+            "retrievalMs": 0.051400000000001,
+            "formatMs": 0.09010000000000673
+          }
+        },
+        {
+          "turnIndex": 10,
+          "user": "bag-ong hilisgutan",
+          "timestamp": "2026-10-24T12:08:00.000Z",
+          "expectedKind": "clarification",
+          "actualKind": "clarification",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.0334,
+          "totalTurnMs": 0.0432,
+          "responseSnippet": "Which topic? Previous context is missing or expired. Please include the metric and period.",
+          "timings": {
+            "parseMs": 0.03170000000000073,
+            "retrievalMs": 0,
+            "formatMs": 0.0017000000000280124
+          }
+        },
+        {
+          "turnIndex": 11,
+          "user": "Next",
+          "timestamp": "2026-10-24T12:08:10.000Z",
+          "expectedKind": "clarification",
+          "actualKind": "clarification",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.084,
+          "totalTurnMs": 0.0909,
+          "responseSnippet": "Which topic? Previous context is missing or expired. Please include the metric and period.",
+          "timings": {
+            "parseMs": 0.08310000000000173,
+            "retrievalMs": 0,
+            "formatMs": 0.0009000000000014552
+          }
+        },
+        {
+          "turnIndex": 12,
+          "user": "Show all products",
+          "timestamp": "2026-10-24T12:08:20.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.2979,
+          "totalTurnMs": 0.3171,
+          "responseSnippet": "Period: 2026-10-24 Current active products: 25 (342 units) — Current, not historical Showing 1–10 of 25 (Page 1 of 3) Coke 1.5L: 5 pc Coke M",
+          "timings": {
+            "parseMs": 0.13229999999998654,
+            "retrievalMs": 0.14390000000003056,
+            "formatMs": 0.02169999999995298
+          }
+        },
+        {
+          "turnIndex": 13,
+          "user": "Next",
+          "timestamp": "2026-10-24T12:08:30.000Z",
+          "expectedKind": "answer",
+          "actualKind": "answer",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.2062,
+          "totalTurnMs": 0.2239,
+          "responseSnippet": "Period: 2026-10-24 Current active products: 25 (342 units) — Current, not historical Showing 11–20 of 25 (Page 2 of 3) Pantry Item 17: 15 pc",
+          "timings": {
+            "parseMs": 0.08229999999997517,
+            "retrievalMs": 0.11140000000000327,
+            "formatMs": 0.012500000000045475
+          }
+        },
+        {
+          "turnIndex": 14,
+          "user": "Next",
+          "timestamp": "2026-10-24T12:14:30.000Z",
+          "expectedKind": "clarification",
+          "actualKind": "clarification",
+          "passed": true,
+          "failureReason": null,
+          "latencyMs": 0.0909,
+          "totalTurnMs": 0.1011,
+          "responseSnippet": "Which topic? Previous context is missing or expired. Please include the metric and period.",
+          "timings": {
+            "parseMs": 0.08729999999997062,
+            "retrievalMs": 0,
+            "formatMs": 0.0036000000000058208
+          }
+        }
+      ]
+    }
+  ]
+}

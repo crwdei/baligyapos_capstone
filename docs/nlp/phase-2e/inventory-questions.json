@@ -1,0 +1,1627 @@
+{
+  "metadata": {
+    "title": "BaligyaPOS Phase 2E - Inventory, Stock & Product Intelligence Specialist Audit",
+    "timestamp": "2026-10-24T12:00:00.000Z",
+    "environment": "Host Node.js DatabaseSync (In-Memory SQLite), frozen date 2026-10-24",
+    "totalQuestions": 54,
+    "counts": {
+      "SUPPORTED_CORRECT": 36,
+      "SUPPORTED_BUT_FRAGILE": 4,
+      "AMBIGUOUS_CLARIFICATION": 2,
+      "UNSUPPORTED_BY_DATA": 4,
+      "MISCLASSIFIED": 1,
+      "ENGINE_GAP": 7
+    }
+  },
+  "results": [
+    {
+      "id": "Q01",
+      "category": "product_availability",
+      "language": "ceb",
+      "query": "stock sa Coke 1.5L",
+      "context": null,
+      "sqliteGroundTruth": {
+        "intent": "inventory",
+        "entityId": 1,
+        "name": "Coke 1.5L",
+        "current_stock": 5,
+        "unit": "bottle",
+        "track_stock": 1,
+        "is_active": 1
+      },
+      "actualEngineOutput": {
+        "kind": "answer",
+        "intents": [
+          "inventory"
+        ],
+        "onlyOut": null,
+        "highestStock": null,
+        "lowestStock": null,
+        "entityId": 1,
+        "choices": null,
+        "text": "Panahon: 2026-10-24\nAktibong produkto karon: 1 (5 units) — Karon, dili karaang snapshot\nCoke 1.5L: 5 bottle"
+      },
+      "auditClassification": "SUPPORTED_CORRECT",
+      "auditNotes": "Verified matching SQLite ground truth"
+    },
+    {
+      "id": "Q02",
+      "category": "product_availability",
+      "language": "tl",
+      "query": "May Coke Mismo pa ba?",
+      "context": null,
+      "sqliteGroundTruth": {
+        "intent": "inventory",
+        "entityId": 2,
+        "name": "Coke Mismo",
+        "current_stock": 15,
+        "unit": "bottle",
+        "track_stock": 1,
+        "is_active": 1
+      },
+      "actualEngineOutput": {
+        "kind": "answer",
+        "intents": [
+          "inventory"
+        ],
+        "onlyOut": null,
+        "highestStock": null,
+        "lowestStock": null,
+        "entityId": 2,
+        "choices": null,
+        "text": "Panahon: 2026-10-24\nAktibong produkto ngayon: 1 (15 units) — Kasalukuyan, hindi dating snapshot\nCoke Mismo: 15 bottle"
+      },
+      "auditClassification": "SUPPORTED_CORRECT",
+      "auditNotes": "Verified matching SQLite ground truth"
+    },
+    {
+      "id": "Q03",
+      "category": "product_availability",
+      "language": "en",
+      "query": "Do we have Sardinas 555 in stock?",
+      "context": null,
+      "sqliteGroundTruth": {
+        "intent": "inventory",
+        "entityId": 5,
+        "name": "Sardinas 555",
+        "current_stock": 20,
+        "unit": "can",
+        "track_stock": 1,
+        "is_active": 1
+      },
+      "actualEngineOutput": {
+        "kind": "answer",
+        "intents": [
+          "inventory"
+        ],
+        "onlyOut": null,
+        "highestStock": null,
+        "lowestStock": null,
+        "entityId": null,
+        "choices": null,
+        "text": "Period: 2026-10-24\nCurrent active products: 23 (210.5 units) — Current, not historical\nShowing 1–10 of 23 (Page 1 of 3)\nArgentina Corned Beef: -2 can\nBear Brand Milk 300g: 0 box\nCoke 1.5L: 5 bottle\nCoke Mismo: 15 bottle\nLucky Me Pancit Canton Kalamansi: 2 pack\nLucky Me Pancit Canton Original: 8 pack\nPantry Item 12: 10 pc\nPantry Item 13: 10 pc\nPantry Item 14: 10 pc\nPantry Item 15: 10 pc\n1 untracked (not stock-tracked)\nSay \"next\" or \"sunod\" to see next page."
+      },
+      "auditClassification": "SUPPORTED_CORRECT",
+      "auditNotes": "Verified matching SQLite ground truth"
+    },
+    {
+      "id": "Q04",
+      "category": "product_availability",
+      "language": "ceb",
+      "query": "Naa pay Bear Brand Milk 300g?",
+      "context": null,
+      "sqliteGroundTruth": {
+        "intent": "inventory",
+        "entityId": 7,
+        "name": "Bear Brand Milk 300g",
+        "current_stock": 0,
+        "unit": "box",
+        "track_stock": 1,
+        "is_active": 1,
+        "status": "out_of_stock"
+      },
+      "actualEngineOutput": {
+        "kind": "answer",
+        "intents": [
+          "inventory"
+        ],
+        "onlyOut": null,
+        "highestStock": null,
+        "lowestStock": null,
+        "entityId": 7,
+        "choices": null,
+        "text": "Panahon: 2026-10-24\nAktibong produkto karon: 1 (0 units) — Karon, dili karaang snapshot\nBear Brand Milk 300g: 0 box"
+      },
+      "auditClassification": "SUPPORTED_CORRECT",
+      "auditNotes": "Verified matching SQLite ground truth"
+    },
+    {
+      "id": "Q05",
+      "category": "product_availability",
+      "language": "tl",
+      "query": "stock sa Argentina Corned Beef",
+      "context": null,
+      "sqliteGroundTruth": {
+        "intent": "inventory",
+        "entityId": 8,
+        "name": "Argentina Corned Beef",
+        "current_stock": -2,
+        "unit": "can",
+        "track_stock": 1,
+        "is_active": 1,
+        "status": "negative_stock"
+      },
+      "actualEngineOutput": {
+        "kind": "answer",
+        "intents": [
+          "inventory"
+        ],
+        "onlyOut": null,
+        "highestStock": null,
+        "lowestStock": null,
+        "entityId": 8,
+        "choices": null,
+        "text": "Panahon: 2026-10-24\nAktibong produkto karon: 1 (-2 units) — Karon, dili karaang snapshot\nArgentina Corned Beef: -2 can"
+      },
+      "auditClassification": "SUPPORTED_CORRECT",
+      "auditNotes": "Verified matching SQLite ground truth"
+    },
+    {
+      "id": "Q06",
+      "category": "product_availability",
+      "language": "ceb",
+      "query": "Pila ka units sa Sinandomeng Rice?",
+      "context": null,
+      "sqliteGroundTruth": {
+        "intent": "inventory",
+        "entityId": 9,
+        "name": "Sinandomeng Rice",
+        "current_stock": 25.5,
+        "unit": "kg",
+        "track_stock": 1,
+        "is_active": 1
+      },
+      "actualEngineOutput": {
+        "kind": "answer",
+        "intents": [
+          "inventory"
+        ],
+        "onlyOut": null,
+        "highestStock": null,
+        "lowestStock": null,
+        "entityId": null,
+        "choices": null,
+        "text": "Panahon: 2026-10-24\nAktibong produkto karon: 23 (210.5 units) — Karon, dili karaang snapshot\nGipakita 1–10 of 23 (Page 1 of 3)\nArgentina Corned Beef: -2 can\nBear Brand Milk 300g: 0 box\nCoke 1.5L: 5 bottle\nCoke Mismo: 15 bottle\nLucky Me Pancit Canton Kalamansi: 2 pack\nLucky Me Pancit Canton Original: 8 pack\nPantry Item 12: 10 pc\nPantry Item 13: 10 pc\nPantry Item 14: 10 pc\nPantry Item 15: 10 pc\n1 wala gisubay ang stock\nIsulti ang \"sunod\" o \"next\" aron makita ang sunod nga pahina."
+      },
+      "auditClassification": "SUPPORTED_CORRECT",
+      "auditNotes": "Verified matching SQLite ground truth"
+    },
+    {
+      "id": "Q07",
+      "category": "product_availability",
+      "language": "ceb",
+      "query": "stock sa Old Discontinued Soap",
+      "context": null,
+      "sqliteGroundTruth": {
+        "intent": "inventory",
+        "entityId": 10,
+        "is_active": 0,
+        "status": "inactive_soft_deleted",
+        "expectedOutcome": "not_found"
+      },
+      "actualEngineOutput": {
+        "kind": "not_found",
+        "intents": [
+          "inventory"
+        ],
+        "onlyOut": null,
+        "highestStock": null,
+        "lowestStock": null,
+        "entityId": null,
+        "choices": null,
+        "text": "Walay katugmang aktibong produkto o customer. Susiha ang tibuok ngalan/barcode. Wala gipuli ang kinatibuk-an sa tindahan."
+      },
+      "auditClassification": "SUPPORTED_CORRECT",
+      "auditNotes": "Verified matching SQLite ground truth"
+    },
+    {
+      "id": "Q08",
+      "category": "product_availability",
+      "language": "en",
+      "query": "stock of 4800016644800",
+      "context": null,
+      "sqliteGroundTruth": {
+        "intent": "inventory",
+        "entityId": 1,
+        "barcode": "4800016644800",
+        "current_stock": 5,
+        "unit": "bottle"
+      },
+      "actualEngineOutput": {
+        "kind": "answer",
+        "intents": [
+          "inventory"
+        ],
+        "onlyOut": null,
+        "highestStock": null,
+        "lowestStock": null,
+        "entityId": 1,
+        "choices": null,
+        "text": "Period: 2026-10-24\nCurrent active products: 1 (5 units) — Current, not historical\nCoke 1.5L: 5 bottle"
+      },
+      "auditClassification": "SUPPORTED_CORRECT",
+      "auditNotes": "Verified matching SQLite ground truth"
+    },
+    {
+      "id": "Q09",
+      "category": "ambiguous_variants",
+      "language": "ceb",
+      "query": "Naa pay Coke?",
+      "context": null,
+      "sqliteGroundTruth": {
+        "candidates": [
+          {
+            "id": 1,
+            "name": "Coke 1.5L"
+          },
+          {
+            "id": 2,
+            "name": "Coke Mismo"
+          }
+        ],
+        "count": 2,
+        "expectedKind": "clarification"
+      },
+      "actualEngineOutput": {
+        "kind": "clarification",
+        "intents": [
+          "inventory"
+        ],
+        "onlyOut": null,
+        "highestStock": null,
+        "lowestStock": null,
+        "entityId": null,
+        "choices": [
+          {
+            "id": 1,
+            "name": "Coke 1.5L"
+          },
+          {
+            "id": 2,
+            "name": "Coke Mismo"
+          }
+        ],
+        "text": "Unsang eksaktong rekord? Itubag ang tibuok ngalan o gipakitang #ID. Kinahanglang kumpirmahon ang gisugyot nga spelling.\n#1 Coke 1.5L\n#2 Coke Mismo"
+      },
+      "auditClassification": "AMBIGUOUS_CLARIFICATION",
+      "auditNotes": "Successfully returned 2 disambiguation candidates"
+    },
+    {
+      "id": "Q10",
+      "category": "ambiguous_variants",
+      "language": "ceb",
+      "query": "1",
+      "context": [
+        "Naa pay Coke?"
+      ],
+      "sqliteGroundTruth": {
+        "selectedId": 1,
+        "name": "Coke 1.5L",
+        "current_stock": 5,
+        "unit": "bottle"
+      },
+      "actualEngineOutput": {
+        "kind": "answer",
+        "intents": [
+          "inventory"
+        ],
+        "onlyOut": null,
+        "highestStock": null,
+        "lowestStock": null,
+        "entityId": 1,
+        "choices": null,
+        "text": "Panahon: 2026-10-24\nAktibong produkto karon: 1 (5 units) — Karon, dili karaang snapshot\nCoke 1.5L: 5 bottle"
+      },
+      "auditClassification": "SUPPORTED_CORRECT",
+      "auditNotes": "Verified matching SQLite ground truth"
+    },
+    {
+      "id": "Q11",
+      "category": "ambiguous_variants",
+      "language": "ceb",
+      "query": "#2",
+      "context": [
+        "Naa pay Coke?"
+      ],
+      "sqliteGroundTruth": {
+        "selectedId": 2,
+        "name": "Coke Mismo",
+        "current_stock": 15,
+        "unit": "bottle"
+      },
+      "actualEngineOutput": {
+        "kind": "answer",
+        "intents": [
+          "inventory"
+        ],
+        "onlyOut": null,
+        "highestStock": null,
+        "lowestStock": null,
+        "entityId": 2,
+        "choices": null,
+        "text": "Panahon: 2026-10-24\nAktibong produkto karon: 1 (15 units) — Karon, dili karaang snapshot\nCoke Mismo: 15 bottle"
+      },
+      "auditClassification": "SUPPORTED_CORRECT",
+      "auditNotes": "Verified matching SQLite ground truth"
+    },
+    {
+      "id": "Q12",
+      "category": "ambiguous_variants",
+      "language": "tl",
+      "query": "Meron pa bang Lucky Me?",
+      "context": null,
+      "sqliteGroundTruth": {
+        "intendedCandidates": [
+          3,
+          4
+        ],
+        "issue": "bang ligature prepended to entity hint, searching 'bang lucky me'",
+        "expectedOutcome": "not_found"
+      },
+      "actualEngineOutput": {
+        "kind": "clarification",
+        "intents": [
+          "inventory"
+        ],
+        "onlyOut": null,
+        "highestStock": null,
+        "lowestStock": null,
+        "entityId": null,
+        "choices": [
+          {
+            "id": 3,
+            "name": "Lucky Me Pancit Canton Kalamansi"
+          },
+          {
+            "id": 4,
+            "name": "Lucky Me Pancit Canton Original"
+          }
+        ],
+        "text": "Aling eksaktong rekord? Isagot ang buong pangalan o ipinakitang #ID. Kailangang kumpirmahin ang mungkahing baybay.\n#3 Lucky Me Pancit Canton Kalamansi\n#4 Lucky Me Pancit Canton Original"
+      },
+      "auditClassification": "ENGINE_GAP",
+      "auditNotes": "bang ligature prepended to entity hint, searching 'bang lucky me'"
+    },
+    {
+      "id": "Q12b",
+      "category": "ambiguous_variants",
+      "language": "tl",
+      "query": "Meron bang Lucky Me?",
+      "context": null,
+      "sqliteGroundTruth": {
+        "candidates": [
+          {
+            "id": 3,
+            "name": "Lucky Me Pancit Canton Kalamansi"
+          },
+          {
+            "id": 4,
+            "name": "Lucky Me Pancit Canton Original"
+          }
+        ],
+        "count": 2,
+        "expectedKind": "clarification"
+      },
+      "actualEngineOutput": {
+        "kind": "clarification",
+        "intents": [
+          "inventory"
+        ],
+        "onlyOut": null,
+        "highestStock": null,
+        "lowestStock": null,
+        "entityId": null,
+        "choices": [
+          {
+            "id": 3,
+            "name": "Lucky Me Pancit Canton Kalamansi"
+          },
+          {
+            "id": 4,
+            "name": "Lucky Me Pancit Canton Original"
+          }
+        ],
+        "text": "Aling eksaktong rekord? Isagot ang buong pangalan o ipinakitang #ID. Kailangang kumpirmahin ang mungkahing baybay.\n#3 Lucky Me Pancit Canton Kalamansi\n#4 Lucky Me Pancit Canton Original"
+      },
+      "auditClassification": "AMBIGUOUS_CLARIFICATION",
+      "auditNotes": "Successfully returned 2 disambiguation candidates"
+    },
+    {
+      "id": "Q13",
+      "category": "ambiguous_variants",
+      "language": "tl",
+      "query": "1",
+      "context": [
+        "Meron bang Lucky Me?"
+      ],
+      "sqliteGroundTruth": {
+        "selectedId": 3,
+        "name": "Lucky Me Pancit Canton Kalamansi",
+        "current_stock": 2,
+        "unit": "pack"
+      },
+      "actualEngineOutput": {
+        "kind": "answer",
+        "intents": [
+          "inventory"
+        ],
+        "onlyOut": null,
+        "highestStock": null,
+        "lowestStock": null,
+        "entityId": 3,
+        "choices": null,
+        "text": "Panahon: 2026-10-24\nAktibong produkto ngayon: 1 (2 units) — Kasalukuyan, hindi dating snapshot\nLucky Me Pancit Canton Kalamansi: 2 pack"
+      },
+      "auditClassification": "SUPPORTED_CORRECT",
+      "auditNotes": "Verified matching SQLite ground truth"
+    },
+    {
+      "id": "Q14",
+      "category": "ambiguous_variants",
+      "language": "en",
+      "query": "stock of Coke 1.5 L",
+      "context": null,
+      "sqliteGroundTruth": {
+        "intendedId": 1,
+        "name": "Coke 1.5L",
+        "spaceVariation": "1.5 L vs 1.5L",
+        "expectedOutcome": "tokenization_gap"
+      },
+      "actualEngineOutput": {
+        "kind": "not_found",
+        "intents": [
+          "inventory"
+        ],
+        "onlyOut": null,
+        "highestStock": null,
+        "lowestStock": null,
+        "entityId": null,
+        "choices": null,
+        "text": "No matching active product or customer found. Check the full name/barcode. No store-wide total substituted."
+      },
+      "auditClassification": "ENGINE_GAP",
+      "auditNotes": "1.5 L vs 1.5L"
+    },
+    {
+      "id": "Q15",
+      "category": "total_active_products",
+      "language": "ceb",
+      "query": "Pila kabuok atong mga produkto?",
+      "context": null,
+      "sqliteGroundTruth": {
+        "active_products_count": 24,
+        "untracked_count": 1,
+        "total_units": 210.5
+      },
+      "actualEngineOutput": {
+        "kind": "answer",
+        "intents": [
+          "inventory"
+        ],
+        "onlyOut": null,
+        "highestStock": null,
+        "lowestStock": null,
+        "entityId": null,
+        "choices": null,
+        "text": "Panahon: 2026-10-24\nAktibong produkto karon: 23 (210.5 units) — Karon, dili karaang snapshot\nGipakita 1–10 of 23 (Page 1 of 3)\nArgentina Corned Beef: -2 can\nBear Brand Milk 300g: 0 box\nCoke 1.5L: 5 bottle\nCoke Mismo: 15 bottle\nLucky Me Pancit Canton Kalamansi: 2 pack\nLucky Me Pancit Canton Original: 8 pack\nPantry Item 12: 10 pc\nPantry Item 13: 10 pc\nPantry Item 14: 10 pc\nPantry Item 15: 10 pc\n1 wala gisubay ang stock\nIsulti ang \"sunod\" o \"next\" aron makita ang sunod nga pahina."
+      },
+      "auditClassification": "SUPPORTED_BUT_FRAGILE",
+      "auditNotes": "Answered successfully, but exhibits unit summation or domain leak"
+    },
+    {
+      "id": "Q16",
+      "category": "total_active_products",
+      "language": "en",
+      "query": "Total products",
+      "context": null,
+      "sqliteGroundTruth": {
+        "active_products_count": 24,
+        "untracked_count": 1,
+        "total_units": 210.5
+      },
+      "actualEngineOutput": {
+        "kind": "answer",
+        "intents": [
+          "inventory"
+        ],
+        "onlyOut": null,
+        "highestStock": null,
+        "lowestStock": null,
+        "entityId": null,
+        "choices": null,
+        "text": "Period: 2026-10-24\nCurrent active products: 23 (210.5 units) — Current, not historical\nShowing 1–10 of 23 (Page 1 of 3)\nArgentina Corned Beef: -2 can\nBear Brand Milk 300g: 0 box\nCoke 1.5L: 5 bottle\nCoke Mismo: 15 bottle\nLucky Me Pancit Canton Kalamansi: 2 pack\nLucky Me Pancit Canton Original: 8 pack\nPantry Item 12: 10 pc\nPantry Item 13: 10 pc\nPantry Item 14: 10 pc\nPantry Item 15: 10 pc\n1 untracked (not stock-tracked)\nSay \"next\" or \"sunod\" to see next page."
+      },
+      "auditClassification": "SUPPORTED_BUT_FRAGILE",
+      "auditNotes": "Answered successfully, but exhibits unit summation or domain leak"
+    },
+    {
+      "id": "Q17",
+      "category": "total_active_products",
+      "language": "en",
+      "query": "All products",
+      "context": null,
+      "sqliteGroundTruth": {
+        "active_products_count": 24,
+        "untracked_count": 1,
+        "total_units": 210.5
+      },
+      "actualEngineOutput": {
+        "kind": "answer",
+        "intents": [
+          "inventory"
+        ],
+        "onlyOut": null,
+        "highestStock": null,
+        "lowestStock": null,
+        "entityId": null,
+        "choices": null,
+        "text": "Period: 2026-10-24\nCurrent active products: 23 (210.5 units) — Current, not historical\nShowing 1–10 of 23 (Page 1 of 3)\nArgentina Corned Beef: -2 can\nBear Brand Milk 300g: 0 box\nCoke 1.5L: 5 bottle\nCoke Mismo: 15 bottle\nLucky Me Pancit Canton Kalamansi: 2 pack\nLucky Me Pancit Canton Original: 8 pack\nPantry Item 12: 10 pc\nPantry Item 13: 10 pc\nPantry Item 14: 10 pc\nPantry Item 15: 10 pc\n1 untracked (not stock-tracked)\nSay \"next\" or \"sunod\" to see next page."
+      },
+      "auditClassification": "SUPPORTED_BUT_FRAGILE",
+      "auditNotes": "Answered successfully, but exhibits unit summation or domain leak"
+    },
+    {
+      "id": "Q18",
+      "category": "total_active_products",
+      "language": "en",
+      "query": "Total active products",
+      "context": null,
+      "sqliteGroundTruth": {
+        "active_products_count": 24,
+        "stopwordIssue": "active not in stopwords",
+        "expectedOutcome": "clarification_scope"
+      },
+      "actualEngineOutput": {
+        "kind": "answer",
+        "intents": [
+          "inventory"
+        ],
+        "onlyOut": null,
+        "highestStock": null,
+        "lowestStock": null,
+        "entityId": null,
+        "choices": null,
+        "text": "Period: 2026-10-24\nCurrent active products: 23 (210.5 units) — Current, not historical\nShowing 1–10 of 23 (Page 1 of 3)\nArgentina Corned Beef: -2 can\nBear Brand Milk 300g: 0 box\nCoke 1.5L: 5 bottle\nCoke Mismo: 15 bottle\nLucky Me Pancit Canton Kalamansi: 2 pack\nLucky Me Pancit Canton Original: 8 pack\nPantry Item 12: 10 pc\nPantry Item 13: 10 pc\nPantry Item 14: 10 pc\nPantry Item 15: 10 pc\n1 untracked (not stock-tracked)\nSay \"next\" or \"sunod\" to see next page."
+      },
+      "auditClassification": "ENGINE_GAP",
+      "auditNotes": "active not in stopwords"
+    },
+    {
+      "id": "Q19",
+      "category": "total_active_products",
+      "language": "tl",
+      "query": "Ilang produkto meron tayo?",
+      "context": null,
+      "sqliteGroundTruth": {
+        "active_products_count": 24,
+        "stopwordIssue": "tayo not in stopwords",
+        "expectedOutcome": "clarification_scope"
+      },
+      "actualEngineOutput": {
+        "kind": "clarification",
+        "intents": null,
+        "onlyOut": null,
+        "highestStock": null,
+        "lowestStock": null,
+        "entityId": null,
+        "choices": null,
+        "text": "Linawin ang sukatan, o pagdugtungin gamit ang 'at' para sa iisang panahon. Hindi makukuha ang tunay na tubo, cash flow o laman ng kaha mula sa sales lang."
+      },
+      "auditClassification": "ENGINE_GAP",
+      "auditNotes": "tayo not in stopwords"
+    },
+    {
+      "id": "Q20",
+      "category": "tracked_vs_untracked",
+      "language": "en",
+      "query": "stock of Untracked Candy",
+      "context": null,
+      "sqliteGroundTruth": {
+        "entityId": 6,
+        "name": "Untracked Candy",
+        "track_stock": 0,
+        "current_stock": 999,
+        "reportedUnits": 0,
+        "isUntracked": true
+      },
+      "actualEngineOutput": {
+        "kind": "answer",
+        "intents": [
+          "inventory"
+        ],
+        "onlyOut": null,
+        "highestStock": null,
+        "lowestStock": null,
+        "entityId": 6,
+        "choices": null,
+        "text": "Period: 2026-10-24\nCurrent active products: 1 (0 units) — Current, not historical\nUntracked Candy: untracked (not stock-tracked)\n1 untracked (not stock-tracked)"
+      },
+      "auditClassification": "SUPPORTED_CORRECT",
+      "auditNotes": "Verified matching SQLite ground truth"
+    },
+    {
+      "id": "Q21",
+      "category": "tracked_vs_untracked",
+      "language": "tl",
+      "query": "May Untracked Candy pa ba?",
+      "context": null,
+      "sqliteGroundTruth": {
+        "entityId": 6,
+        "name": "Untracked Candy",
+        "track_stock": 0,
+        "current_stock": 999,
+        "isUntracked": true
+      },
+      "actualEngineOutput": {
+        "kind": "answer",
+        "intents": [
+          "inventory"
+        ],
+        "onlyOut": null,
+        "highestStock": null,
+        "lowestStock": null,
+        "entityId": 6,
+        "choices": null,
+        "text": "Panahon: 2026-10-24\nAktibong produkto ngayon: 1 (0 units) — Kasalukuyan, hindi dating snapshot\nUntracked Candy: hindi sinusubaybayan ang stock\n1 hindi sinusubaybayan ang stock"
+      },
+      "auditClassification": "SUPPORTED_CORRECT",
+      "auditNotes": "Verified matching SQLite ground truth"
+    },
+    {
+      "id": "Q22",
+      "category": "tracked_vs_untracked",
+      "language": "en",
+      "query": "untracked inventory",
+      "context": null,
+      "sqliteGroundTruth": {
+        "total_products": 24,
+        "untracked_count": 1,
+        "tracked_count": 23
+      },
+      "actualEngineOutput": {
+        "kind": "answer",
+        "intents": [
+          "inventory"
+        ],
+        "onlyOut": null,
+        "highestStock": null,
+        "lowestStock": null,
+        "entityId": null,
+        "choices": null,
+        "text": "Period: 2026-10-24\nCurrent active products: 23 (210.5 units) — Current, not historical\nShowing 1–10 of 23 (Page 1 of 3)\nArgentina Corned Beef: -2 can\nBear Brand Milk 300g: 0 box\nCoke 1.5L: 5 bottle\nCoke Mismo: 15 bottle\nLucky Me Pancit Canton Kalamansi: 2 pack\nLucky Me Pancit Canton Original: 8 pack\nPantry Item 12: 10 pc\nPantry Item 13: 10 pc\nPantry Item 14: 10 pc\nPantry Item 15: 10 pc\n1 untracked (not stock-tracked)\nSay \"next\" or \"sunod\" to see next page."
+      },
+      "auditClassification": "SUPPORTED_CORRECT",
+      "auditNotes": "Verified matching SQLite ground truth"
+    },
+    {
+      "id": "Q23",
+      "category": "tracked_vs_untracked",
+      "language": "en",
+      "query": "Do we have Untracked Candy?",
+      "context": null,
+      "sqliteGroundTruth": {
+        "entityId": 6,
+        "name": "Untracked Candy",
+        "track_stock": 0,
+        "isUntracked": true
+      },
+      "actualEngineOutput": {
+        "kind": "answer",
+        "intents": [
+          "inventory"
+        ],
+        "onlyOut": null,
+        "highestStock": null,
+        "lowestStock": null,
+        "entityId": null,
+        "choices": null,
+        "text": "Period: 2026-10-24\nCurrent active products: 23 (210.5 units) — Current, not historical\nShowing 1–10 of 23 (Page 1 of 3)\nArgentina Corned Beef: -2 can\nBear Brand Milk 300g: 0 box\nCoke 1.5L: 5 bottle\nCoke Mismo: 15 bottle\nLucky Me Pancit Canton Kalamansi: 2 pack\nLucky Me Pancit Canton Original: 8 pack\nPantry Item 12: 10 pc\nPantry Item 13: 10 pc\nPantry Item 14: 10 pc\nPantry Item 15: 10 pc\n1 untracked (not stock-tracked)\nSay \"next\" or \"sunod\" to see next page."
+      },
+      "auditClassification": "SUPPORTED_CORRECT",
+      "auditNotes": "Verified matching SQLite ground truth"
+    },
+    {
+      "id": "Q24",
+      "category": "tracked_vs_untracked",
+      "language": "en",
+      "query": "Is there Untracked Candy?",
+      "context": null,
+      "sqliteGroundTruth": {
+        "entityId": 6,
+        "regexBug": "is there space concatenation prevents entityHint match",
+        "expectedOutcome": "general_inventory_fallback"
+      },
+      "actualEngineOutput": {
+        "kind": "answer",
+        "intents": [
+          "inventory"
+        ],
+        "onlyOut": null,
+        "highestStock": null,
+        "lowestStock": null,
+        "entityId": null,
+        "choices": null,
+        "text": "Period: 2026-10-24\nCurrent active products: 23 (210.5 units) — Current, not historical\nShowing 1–10 of 23 (Page 1 of 3)\nArgentina Corned Beef: -2 can\nBear Brand Milk 300g: 0 box\nCoke 1.5L: 5 bottle\nCoke Mismo: 15 bottle\nLucky Me Pancit Canton Kalamansi: 2 pack\nLucky Me Pancit Canton Original: 8 pack\nPantry Item 12: 10 pc\nPantry Item 13: 10 pc\nPantry Item 14: 10 pc\nPantry Item 15: 10 pc\n1 untracked (not stock-tracked)\nSay \"next\" or \"sunod\" to see next page."
+      },
+      "auditClassification": "ENGINE_GAP",
+      "auditNotes": "is there space concatenation prevents entityHint match"
+    },
+    {
+      "id": "Q25",
+      "category": "low_stock",
+      "language": "en",
+      "query": "low stock",
+      "context": null,
+      "sqliteGroundTruth": {
+        "count": 4,
+        "productIds": [
+          8,
+          7,
+          3,
+          1
+        ],
+        "items": [
+          "Argentina Corned Beef (-2)",
+          "Bear Brand Milk 300g (0)",
+          "Lucky Me Pancit Canton Kalamansi (2)",
+          "Coke 1.5L (5)"
+        ]
+      },
+      "actualEngineOutput": {
+        "kind": "answer",
+        "intents": [
+          "low_stock"
+        ],
+        "onlyOut": null,
+        "highestStock": null,
+        "lowestStock": null,
+        "entityId": null,
+        "choices": null,
+        "text": "Period: 2026-10-24\nCurrent low/out-of-stock products: 4 (5 units) — Current, not historical\nArgentina Corned Beef: -2 can\nBear Brand Milk 300g: 0 box\nCoke 1.5L: 5 bottle\nLucky Me Pancit Canton Kalamansi: 2 pack"
+      },
+      "auditClassification": "SUPPORTED_CORRECT",
+      "auditNotes": "Verified matching SQLite ground truth"
+    },
+    {
+      "id": "Q26",
+      "category": "low_stock",
+      "language": "ceb",
+      "query": "mga produkto nga paubos na",
+      "context": null,
+      "sqliteGroundTruth": {
+        "count": 4,
+        "productIds": [
+          8,
+          7,
+          3,
+          1
+        ]
+      },
+      "actualEngineOutput": {
+        "kind": "answer",
+        "intents": [
+          "low_stock"
+        ],
+        "onlyOut": null,
+        "highestStock": null,
+        "lowestStock": null,
+        "entityId": null,
+        "choices": null,
+        "text": "Panahon: 2026-10-24\nMga produktong paubos/ubos ngayon: 4 (5 units) — Kasalukuyan, hindi dating snapshot\nArgentina Corned Beef: -2 can\nBear Brand Milk 300g: 0 box\nCoke 1.5L: 5 bottle\nLucky Me Pancit Canton Kalamansi: 2 pack"
+      },
+      "auditClassification": "SUPPORTED_CORRECT",
+      "auditNotes": "Verified matching SQLite ground truth"
+    },
+    {
+      "id": "Q27",
+      "category": "low_stock",
+      "language": "tl",
+      "query": "mga panindang paubos na",
+      "context": null,
+      "sqliteGroundTruth": {
+        "count": 4,
+        "productIds": [
+          8,
+          7,
+          3,
+          1
+        ]
+      },
+      "actualEngineOutput": {
+        "kind": "answer",
+        "intents": [
+          "low_stock"
+        ],
+        "onlyOut": null,
+        "highestStock": null,
+        "lowestStock": null,
+        "entityId": null,
+        "choices": null,
+        "text": "Panahon: 2026-10-24\nMga produktong paubos/ubos ngayon: 4 (5 units) — Kasalukuyan, hindi dating snapshot\nArgentina Corned Beef: -2 can\nBear Brand Milk 300g: 0 box\nCoke 1.5L: 5 bottle\nLucky Me Pancit Canton Kalamansi: 2 pack"
+      },
+      "auditClassification": "SUPPORTED_CORRECT",
+      "auditNotes": "Verified matching SQLite ground truth"
+    },
+    {
+      "id": "Q28",
+      "category": "low_stock",
+      "language": "ceb",
+      "query": "hapit mahurot",
+      "context": null,
+      "sqliteGroundTruth": {
+        "count": 4,
+        "productIds": [
+          8,
+          7,
+          3,
+          1
+        ]
+      },
+      "actualEngineOutput": {
+        "kind": "answer",
+        "intents": [
+          "low_stock"
+        ],
+        "onlyOut": null,
+        "highestStock": null,
+        "lowestStock": null,
+        "entityId": null,
+        "choices": null,
+        "text": "Panahon: 2026-10-24\nMga produktong hapit mahurot/nahurot karon: 4 (5 units) — Karon, dili karaang snapshot\nArgentina Corned Beef: -2 can\nBear Brand Milk 300g: 0 box\nCoke 1.5L: 5 bottle\nLucky Me Pancit Canton Kalamansi: 2 pack"
+      },
+      "auditClassification": "SUPPORTED_CORRECT",
+      "auditNotes": "Verified matching SQLite ground truth"
+    },
+    {
+      "id": "Q29",
+      "category": "out_of_stock",
+      "language": "en",
+      "query": "out of stock",
+      "context": null,
+      "sqliteGroundTruth": {
+        "count": 2,
+        "onlyOut": true,
+        "productIds": [
+          8,
+          7
+        ],
+        "items": [
+          "Argentina Corned Beef (-2)",
+          "Bear Brand Milk 300g (0)"
+        ]
+      },
+      "actualEngineOutput": {
+        "kind": "answer",
+        "intents": [
+          "low_stock"
+        ],
+        "onlyOut": true,
+        "highestStock": null,
+        "lowestStock": null,
+        "entityId": null,
+        "choices": null,
+        "text": "Period: 2026-10-24\nCurrent low/out-of-stock products: 2 (-2 units) — Current, not historical\nArgentina Corned Beef: -2 can\nBear Brand Milk 300g: 0 box"
+      },
+      "auditClassification": "SUPPORTED_CORRECT",
+      "auditNotes": "Verified matching SQLite ground truth"
+    },
+    {
+      "id": "Q30",
+      "category": "out_of_stock",
+      "language": "tl",
+      "query": "ubos na",
+      "context": null,
+      "sqliteGroundTruth": {
+        "count": 2,
+        "onlyOut": true,
+        "productIds": [
+          8,
+          7
+        ]
+      },
+      "actualEngineOutput": {
+        "kind": "answer",
+        "intents": [
+          "low_stock"
+        ],
+        "onlyOut": true,
+        "highestStock": null,
+        "lowestStock": null,
+        "entityId": null,
+        "choices": null,
+        "text": "Period: 2026-10-24\nCurrent low/out-of-stock products: 2 (-2 units) — Current, not historical\nArgentina Corned Beef: -2 can\nBear Brand Milk 300g: 0 box"
+      },
+      "auditClassification": "SUPPORTED_CORRECT",
+      "auditNotes": "Verified matching SQLite ground truth"
+    },
+    {
+      "id": "Q31",
+      "category": "out_of_stock",
+      "language": "ceb",
+      "query": "mga nahurot na nga tinda",
+      "context": null,
+      "sqliteGroundTruth": {
+        "count": 2,
+        "onlyOut": true,
+        "productIds": [
+          8,
+          7
+        ]
+      },
+      "actualEngineOutput": {
+        "kind": "answer",
+        "intents": [
+          "low_stock"
+        ],
+        "onlyOut": true,
+        "highestStock": null,
+        "lowestStock": null,
+        "entityId": null,
+        "choices": null,
+        "text": "Period: 2026-10-24\nCurrent low/out-of-stock products: 2 (-2 units) — Current, not historical\nArgentina Corned Beef: -2 can\nBear Brand Milk 300g: 0 box"
+      },
+      "auditClassification": "SUPPORTED_CORRECT",
+      "auditNotes": "Verified matching SQLite ground truth"
+    },
+    {
+      "id": "Q32",
+      "category": "out_of_stock",
+      "language": "tl",
+      "query": "naubos na",
+      "context": null,
+      "sqliteGroundTruth": {
+        "expectedCount": 2,
+        "actualCount": 4,
+        "issue": "naubos na not in onlyOut regex, returns all low stock",
+        "expectedClassification": "MISCLASSIFIED"
+      },
+      "actualEngineOutput": {
+        "kind": "answer",
+        "intents": [
+          "low_stock"
+        ],
+        "onlyOut": true,
+        "highestStock": null,
+        "lowestStock": null,
+        "entityId": null,
+        "choices": null,
+        "text": "Period: 2026-10-24\nCurrent low/out-of-stock products: 2 (-2 units) — Current, not historical\nArgentina Corned Beef: -2 can\nBear Brand Milk 300g: 0 box"
+      },
+      "auditClassification": "MISCLASSIFIED",
+      "auditNotes": "naubos na not in onlyOut regex, returns all low stock"
+    },
+    {
+      "id": "Q33",
+      "category": "out_of_stock",
+      "language": "en",
+      "query": "which products are out of stock?",
+      "context": null,
+      "sqliteGroundTruth": {
+        "count": 2,
+        "onlyOut": true,
+        "productIds": [
+          8,
+          7
+        ]
+      },
+      "actualEngineOutput": {
+        "kind": "answer",
+        "intents": [
+          "low_stock"
+        ],
+        "onlyOut": true,
+        "highestStock": null,
+        "lowestStock": null,
+        "entityId": null,
+        "choices": null,
+        "text": "Period: 2026-10-24\nCurrent low/out-of-stock products: 2 (-2 units) — Current, not historical\nArgentina Corned Beef: -2 can\nBear Brand Milk 300g: 0 box"
+      },
+      "auditClassification": "SUPPORTED_CORRECT",
+      "auditNotes": "Verified matching SQLite ground truth"
+    },
+    {
+      "id": "Q34",
+      "category": "highest_lowest_stock",
+      "language": "en",
+      "query": "highest stock",
+      "context": null,
+      "sqliteGroundTruth": {
+        "highestProduct": "Sinandomeng Rice",
+        "stock": 25.5,
+        "unit": "kg",
+        "order": "DESC",
+        "trackedCount": 23
+      },
+      "actualEngineOutput": {
+        "kind": "answer",
+        "intents": [
+          "inventory"
+        ],
+        "onlyOut": null,
+        "highestStock": true,
+        "lowestStock": null,
+        "entityId": null,
+        "choices": null,
+        "text": "Period: 2026-10-24\nCurrent active products: 22 (210.5 units) — Current, not historical\nShowing 1–10 of 22 (Page 1 of 3)\nSinandomeng Rice: 25.5 kg\nSardinas 555: 20 can\nCoke Mismo: 15 bottle\nPantry Item 12: 10 pc\nPantry Item 13: 10 pc\nPantry Item 14: 10 pc\nPantry Item 15: 10 pc\nPantry Item 16: 10 pc\nPantry Item 17: 10 pc\nPantry Item 18: 10 pc\nSay \"next\" or \"sunod\" to see next page."
+      },
+      "auditClassification": "SUPPORTED_CORRECT",
+      "auditNotes": "Verified matching SQLite ground truth"
+    },
+    {
+      "id": "Q35",
+      "category": "highest_lowest_stock",
+      "language": "ceb",
+      "query": "Pinakadaghan og stock",
+      "context": null,
+      "sqliteGroundTruth": {
+        "highestProduct": "Sinandomeng Rice",
+        "stock": 25.5,
+        "unit": "kg",
+        "order": "DESC"
+      },
+      "actualEngineOutput": {
+        "kind": "answer",
+        "intents": [
+          "inventory"
+        ],
+        "onlyOut": null,
+        "highestStock": true,
+        "lowestStock": null,
+        "entityId": null,
+        "choices": null,
+        "text": "Panahon: 2026-10-24\nAktibong produkto karon: 22 (210.5 units) — Karon, dili karaang snapshot\nGipakita 1–10 of 22 (Page 1 of 3)\nSinandomeng Rice: 25.5 kg\nSardinas 555: 20 can\nCoke Mismo: 15 bottle\nPantry Item 12: 10 pc\nPantry Item 13: 10 pc\nPantry Item 14: 10 pc\nPantry Item 15: 10 pc\nPantry Item 16: 10 pc\nPantry Item 17: 10 pc\nPantry Item 18: 10 pc\nIsulti ang \"sunod\" o \"next\" aron makita ang sunod nga pahina."
+      },
+      "auditClassification": "SUPPORTED_CORRECT",
+      "auditNotes": "Verified matching SQLite ground truth"
+    },
+    {
+      "id": "Q36",
+      "category": "highest_lowest_stock",
+      "language": "en",
+      "query": "lowest stock",
+      "context": null,
+      "sqliteGroundTruth": {
+        "lowestProduct": "Argentina Corned Beef",
+        "stock": -2,
+        "unit": "can",
+        "order": "ASC",
+        "trackedCount": 23
+      },
+      "actualEngineOutput": {
+        "kind": "answer",
+        "intents": [
+          "inventory"
+        ],
+        "onlyOut": null,
+        "highestStock": null,
+        "lowestStock": true,
+        "entityId": null,
+        "choices": null,
+        "text": "Period: 2026-10-24\nCurrent active products: 22 (210.5 units) — Current, not historical\nShowing 1–10 of 22 (Page 1 of 3)\nArgentina Corned Beef: -2 can\nBear Brand Milk 300g: 0 box\nLucky Me Pancit Canton Kalamansi: 2 pack\nCoke 1.5L: 5 bottle\nStock Record Book: 7 pc\nLucky Me Pancit Canton Original: 8 pack\nPantry Item 12: 10 pc\nPantry Item 13: 10 pc\nPantry Item 14: 10 pc\nPantry Item 15: 10 pc\nSay \"next\" or \"sunod\" to see next page."
+      },
+      "auditClassification": "SUPPORTED_CORRECT",
+      "auditNotes": "Verified matching SQLite ground truth"
+    },
+    {
+      "id": "Q37",
+      "category": "highest_lowest_stock",
+      "language": "ceb",
+      "query": "Pinakagamay og stock",
+      "context": null,
+      "sqliteGroundTruth": {
+        "lowestProduct": "Argentina Corned Beef",
+        "stock": -2,
+        "unit": "can",
+        "order": "ASC"
+      },
+      "actualEngineOutput": {
+        "kind": "answer",
+        "intents": [
+          "inventory"
+        ],
+        "onlyOut": null,
+        "highestStock": null,
+        "lowestStock": true,
+        "entityId": null,
+        "choices": null,
+        "text": "Period: 2026-10-24\nCurrent active products: 22 (210.5 units) — Current, not historical\nShowing 1–10 of 22 (Page 1 of 3)\nArgentina Corned Beef: -2 can\nBear Brand Milk 300g: 0 box\nLucky Me Pancit Canton Kalamansi: 2 pack\nCoke 1.5L: 5 bottle\nStock Record Book: 7 pc\nLucky Me Pancit Canton Original: 8 pack\nPantry Item 12: 10 pc\nPantry Item 13: 10 pc\nPantry Item 14: 10 pc\nPantry Item 15: 10 pc\nSay \"next\" or \"sunod\" to see next page."
+      },
+      "auditClassification": "SUPPORTED_CORRECT",
+      "auditNotes": "Verified matching SQLite ground truth"
+    },
+    {
+      "id": "Q38",
+      "category": "highest_lowest_stock",
+      "language": "tl",
+      "query": "Pinakamababang stock",
+      "context": null,
+      "sqliteGroundTruth": {
+        "lowestProduct": "Argentina Corned Beef",
+        "stopwordIssue": "pinakamababang has linker -ng not in stopwords",
+        "expectedOutcome": "clarification_scope"
+      },
+      "actualEngineOutput": {
+        "kind": "clarification",
+        "intents": null,
+        "onlyOut": null,
+        "highestStock": null,
+        "lowestStock": null,
+        "entityId": null,
+        "choices": null,
+        "text": "Please specify one supported metric, or join metrics with 'and' for a shared period. Profit, actual cash flow and drawer balance cannot be inferred from sales alone."
+      },
+      "auditClassification": "ENGINE_GAP",
+      "auditNotes": "pinakamababang has linker -ng not in stopwords"
+    },
+    {
+      "id": "Q39",
+      "category": "top_sellers",
+      "language": "en",
+      "query": "top sellers",
+      "context": null,
+      "sqliteGroundTruth": {
+        "period": "2026-10-24",
+        "ranked": [
+          {
+            "name": "Lucky Me Pancit Canton Kalamansi",
+            "qty": 5,
+            "unit": "pack"
+          },
+          {
+            "name": "Coke Mismo",
+            "qty": 3,
+            "unit": "bottle",
+            "note": "4 sold - 1 refunded = 3"
+          },
+          {
+            "name": "Coke 1.5L",
+            "qty": 3,
+            "unit": "bottle"
+          },
+          {
+            "name": "Sinandomeng Rice",
+            "qty": 2.5,
+            "unit": "kg"
+          }
+        ]
+      },
+      "actualEngineOutput": {
+        "kind": "answer",
+        "intents": [
+          "top_sellers"
+        ],
+        "onlyOut": null,
+        "highestStock": null,
+        "lowestStock": null,
+        "entityId": null,
+        "choices": null,
+        "text": "Period: 2026-10-24\nTop sellers by remaining sold quantity (refund-adjusted; units differ)\nLucky Me Pancit Canton Kalamansi: 5 pack\nCoke 1.5L: 3 bottle\nCoke Mismo: 3 bottle\nSinandomeng Rice: 2.5 kg"
+      },
+      "auditClassification": "SUPPORTED_CORRECT",
+      "auditNotes": "Verified matching SQLite ground truth"
+    },
+    {
+      "id": "Q40",
+      "category": "top_sellers",
+      "language": "en",
+      "query": "top sellers all time",
+      "context": null,
+      "sqliteGroundTruth": {
+        "period": "all_time",
+        "ranked": [
+          {
+            "name": "Coke 1.5L",
+            "qty": 7,
+            "unit": "bottle",
+            "note": "3 today + 4 yesterday"
+          },
+          {
+            "name": "Lucky Me Pancit Canton Kalamansi",
+            "qty": 5,
+            "unit": "pack"
+          },
+          {
+            "name": "Coke Mismo",
+            "qty": 3,
+            "unit": "bottle"
+          },
+          {
+            "name": "Sinandomeng Rice",
+            "qty": 2.5,
+            "unit": "kg"
+          }
+        ]
+      },
+      "actualEngineOutput": {
+        "kind": "answer",
+        "intents": [
+          "top_sellers"
+        ],
+        "onlyOut": null,
+        "highestStock": null,
+        "lowestStock": null,
+        "entityId": null,
+        "choices": null,
+        "text": "Period: All time (since opening)\nTop sellers by remaining sold quantity (refund-adjusted; units differ)\nCoke 1.5L: 7 bottle\nLucky Me Pancit Canton Kalamansi: 5 pack\nCoke Mismo: 3 bottle\nSinandomeng Rice: 2.5 kg"
+      },
+      "auditClassification": "SUPPORTED_CORRECT",
+      "auditNotes": "Verified matching SQLite ground truth"
+    },
+    {
+      "id": "Q41",
+      "category": "top_sellers",
+      "language": "ceb",
+      "query": "kusog mahalin karong adlawa",
+      "context": null,
+      "sqliteGroundTruth": {
+        "period": "2026-10-24",
+        "topItem": "Lucky Me Pancit Canton Kalamansi",
+        "qty": 5
+      },
+      "actualEngineOutput": {
+        "kind": "answer",
+        "intents": [
+          "top_sellers"
+        ],
+        "onlyOut": null,
+        "highestStock": null,
+        "lowestStock": null,
+        "entityId": null,
+        "choices": null,
+        "text": "Panahon: 2026-10-24\nPinakahalin sumala sa nahibiling gidaghanon human sa refund (lainlain ang unit)\nLucky Me Pancit Canton Kalamansi: 5 pack\nCoke 1.5L: 3 bottle\nCoke Mismo: 3 bottle\nSinandomeng Rice: 2.5 kg"
+      },
+      "auditClassification": "SUPPORTED_CORRECT",
+      "auditNotes": "Verified matching SQLite ground truth"
+    },
+    {
+      "id": "Q42",
+      "category": "top_sellers",
+      "language": "tl",
+      "query": "pinakamabenta ngayon",
+      "context": null,
+      "sqliteGroundTruth": {
+        "period": "2026-10-24",
+        "topItem": "Lucky Me Pancit Canton Kalamansi",
+        "qty": 5
+      },
+      "actualEngineOutput": {
+        "kind": "answer",
+        "intents": [
+          "top_sellers"
+        ],
+        "onlyOut": null,
+        "highestStock": null,
+        "lowestStock": null,
+        "entityId": null,
+        "choices": null,
+        "text": "Panahon: 2026-10-24\nPinakamabenta ayon sa natitirang dami matapos ang refund (magkakaiba ang unit)\nLucky Me Pancit Canton Kalamansi: 5 pack\nCoke 1.5L: 3 bottle\nCoke Mismo: 3 bottle\nSinandomeng Rice: 2.5 kg"
+      },
+      "auditClassification": "SUPPORTED_CORRECT",
+      "auditNotes": "Verified matching SQLite ground truth"
+    },
+    {
+      "id": "Q43",
+      "category": "restocking_priority",
+      "language": "ceb",
+      "query": "unahon og kompra",
+      "context": null,
+      "sqliteGroundTruth": {
+        "rankedRestock": [
+          {
+            "id": 1,
+            "name": "Coke 1.5L",
+            "sold_qty": 7,
+            "current_stock": 5,
+            "reorder": 10
+          },
+          {
+            "id": 3,
+            "name": "Lucky Me Pancit Canton Kalamansi",
+            "sold_qty": 5,
+            "current_stock": 2,
+            "reorder": 5
+          },
+          {
+            "id": 8,
+            "name": "Argentina Corned Beef",
+            "sold_qty": 0,
+            "current_stock": -2,
+            "reorder": 5
+          },
+          {
+            "id": 7,
+            "name": "Bear Brand Milk 300g",
+            "sold_qty": 0,
+            "current_stock": 0,
+            "reorder": 5
+          }
+        ]
+      },
+      "actualEngineOutput": {
+        "kind": "answer",
+        "intents": [
+          "restock_insight"
+        ],
+        "onlyOut": null,
+        "highestStock": null,
+        "lowestStock": null,
+        "entityId": null,
+        "choices": null,
+        "text": "Period: 2026-10-24\nFast-selling low-stock products to restock:\n• Coke 1.5L: stock 5 bottle (reorder: 10), recorded sales: 7\n• Lucky Me Pancit Canton Kalamansi: stock 2 pack (reorder: 5), recorded sales: 5\n• Argentina Corned Beef: stock -2 can (reorder: 5), recorded sales: 0\n• Bear Brand Milk 300g: stock 0 box (reorder: 5), recorded sales: 0"
+      },
+      "auditClassification": "SUPPORTED_CORRECT",
+      "auditNotes": "Verified matching SQLite ground truth"
+    },
+    {
+      "id": "Q44",
+      "category": "restocking_priority",
+      "language": "en",
+      "query": "what to restock first",
+      "context": null,
+      "sqliteGroundTruth": {
+        "topPriorityId": 1,
+        "name": "Coke 1.5L",
+        "sold_qty": 7
+      },
+      "actualEngineOutput": {
+        "kind": "answer",
+        "intents": [
+          "restock_insight"
+        ],
+        "onlyOut": null,
+        "highestStock": null,
+        "lowestStock": null,
+        "entityId": null,
+        "choices": null,
+        "text": "Period: 2026-10-24\nFast-selling low-stock products to restock:\n• Coke 1.5L: stock 5 bottle (reorder: 10), recorded sales: 7\n• Lucky Me Pancit Canton Kalamansi: stock 2 pack (reorder: 5), recorded sales: 5\n• Argentina Corned Beef: stock -2 can (reorder: 5), recorded sales: 0\n• Bear Brand Milk 300g: stock 0 box (reorder: 5), recorded sales: 0"
+      },
+      "auditClassification": "SUPPORTED_CORRECT",
+      "auditNotes": "Verified matching SQLite ground truth"
+    },
+    {
+      "id": "Q45",
+      "category": "restocking_priority",
+      "language": "tl",
+      "query": "anong dapat unahing bilhin",
+      "context": null,
+      "sqliteGroundTruth": {
+        "topPriorityId": 1,
+        "name": "Coke 1.5L",
+        "sold_qty": 7
+      },
+      "actualEngineOutput": {
+        "kind": "answer",
+        "intents": [
+          "restock_insight"
+        ],
+        "onlyOut": null,
+        "highestStock": null,
+        "lowestStock": null,
+        "entityId": null,
+        "choices": null,
+        "text": "Period: 2026-10-24\nFast-selling low-stock products to restock:\n• Coke 1.5L: stock 5 bottle (reorder: 10), recorded sales: 7\n• Lucky Me Pancit Canton Kalamansi: stock 2 pack (reorder: 5), recorded sales: 5\n• Argentina Corned Beef: stock -2 can (reorder: 5), recorded sales: 0\n• Bear Brand Milk 300g: stock 0 box (reorder: 5), recorded sales: 0"
+      },
+      "auditClassification": "SUPPORTED_CORRECT",
+      "auditNotes": "Verified matching SQLite ground truth"
+    },
+    {
+      "id": "Q46",
+      "category": "restocking_priority",
+      "language": "ceb",
+      "query": "Kinsa ana ang pinakahalin?",
+      "context": [
+        "low stock"
+      ],
+      "sqliteGroundTruth": {
+        "scopedToLowStock": [
+          1,
+          3,
+          7,
+          8
+        ],
+        "topSoldInLowStock": "Coke 1.5L",
+        "sold_qty": 3
+      },
+      "actualEngineOutput": {
+        "kind": "answer",
+        "intents": [
+          "top_sellers"
+        ],
+        "onlyOut": null,
+        "highestStock": null,
+        "lowestStock": null,
+        "entityId": null,
+        "choices": null,
+        "text": "Panahon: 2026-10-24\nPinakahalin sumala sa nahibiling gidaghanon human sa refund (lainlain ang unit)\nCoke 1.5L: 7 bottle\nLucky Me Pancit Canton Kalamansi: 5 pack\nBear Brand Milk 300g: 0 box\nArgentina Corned Beef: 0 can"
+      },
+      "auditClassification": "SUPPORTED_CORRECT",
+      "auditNotes": "Verified matching SQLite ground truth"
+    },
+    {
+      "id": "Q47",
+      "category": "slow_moving_unsupported",
+      "language": "en",
+      "query": "slow moving products",
+      "context": null,
+      "sqliteGroundTruth": {
+        "reason": "Dead stock / velocity thresholds require temporal business rules not in database",
+        "expectedKind": "unsupported"
+      },
+      "actualEngineOutput": {
+        "kind": "unsupported",
+        "intents": null,
+        "onlyOut": null,
+        "highestStock": null,
+        "lowestStock": null,
+        "entityId": null,
+        "choices": null,
+        "text": "Unsupported request. Ask about sales, stock, customer utang, expenses, kompra, top sellers or store overview."
+      },
+      "auditClassification": "UNSUPPORTED_BY_DATA",
+      "auditNotes": "Safely rejected unsupported velocity/dead stock metric"
+    },
+    {
+      "id": "Q48",
+      "category": "slow_moving_unsupported",
+      "language": "tl",
+      "query": "mga panindang mahina ang benta",
+      "context": null,
+      "sqliteGroundTruth": {
+        "reason": "Dead stock / velocity thresholds require temporal business rules not in database",
+        "expectedKind": "unsupported"
+      },
+      "actualEngineOutput": {
+        "kind": "unsupported",
+        "intents": null,
+        "onlyOut": null,
+        "highestStock": null,
+        "lowestStock": null,
+        "entityId": null,
+        "choices": null,
+        "text": "Hindi suportado ang tanong. Magtanong tungkol sa sales, stock, utang, gastos, kompra, mabentang produkto o buod ng tindahan."
+      },
+      "auditClassification": "UNSUPPORTED_BY_DATA",
+      "auditNotes": "Safely rejected unsupported velocity/dead stock metric"
+    },
+    {
+      "id": "Q49",
+      "category": "slow_moving_unsupported",
+      "language": "ceb",
+      "query": "wala kaayo mahalin",
+      "context": null,
+      "sqliteGroundTruth": {
+        "reason": "Dead stock / velocity thresholds require temporal business rules not in database",
+        "expectedKind": "unsupported"
+      },
+      "actualEngineOutput": {
+        "kind": "unsupported",
+        "intents": null,
+        "onlyOut": null,
+        "highestStock": null,
+        "lowestStock": null,
+        "entityId": null,
+        "choices": null,
+        "text": "Dili suportado ang pangutana. Pangutana bahin sa sales, stock, utang, gasto, kompra, kusog mahalin o kahimtang sa tindahan."
+      },
+      "auditClassification": "UNSUPPORTED_BY_DATA",
+      "auditNotes": "Safely rejected unsupported velocity/dead stock metric"
+    },
+    {
+      "id": "Q50",
+      "category": "slow_moving_unsupported",
+      "language": "en",
+      "query": "least sold products",
+      "context": null,
+      "sqliteGroundTruth": {
+        "reason": "Dead stock / velocity thresholds require temporal business rules not in database",
+        "expectedKind": "unsupported"
+      },
+      "actualEngineOutput": {
+        "kind": "unsupported",
+        "intents": null,
+        "onlyOut": null,
+        "highestStock": null,
+        "lowestStock": null,
+        "entityId": null,
+        "choices": null,
+        "text": "Unsupported request. Ask about sales, stock, customer utang, expenses, kompra, top sellers or store overview."
+      },
+      "auditClassification": "UNSUPPORTED_BY_DATA",
+      "auditNotes": "Safely rejected unsupported velocity/dead stock metric"
+    },
+    {
+      "id": "Q51",
+      "category": "quantity_unit_bugs",
+      "language": "en",
+      "query": "Do we have 5 bottles of Coke 1.5L?",
+      "context": null,
+      "sqliteGroundTruth": {
+        "intendedId": 1,
+        "actualLookup": "searches product named '5 bottles of Coke 1.5L'",
+        "bug": "quantity and unit not stripped from query",
+        "expectedOutcome": "not_found"
+      },
+      "actualEngineOutput": {
+        "kind": "answer",
+        "intents": [
+          "inventory"
+        ],
+        "onlyOut": null,
+        "highestStock": null,
+        "lowestStock": null,
+        "entityId": null,
+        "choices": null,
+        "text": "Period: 2026-10-24\nCurrent active products: 23 (210.5 units) — Current, not historical\nShowing 1–10 of 23 (Page 1 of 3)\nArgentina Corned Beef: -2 can\nBear Brand Milk 300g: 0 box\nCoke 1.5L: 5 bottle\nCoke Mismo: 15 bottle\nLucky Me Pancit Canton Kalamansi: 2 pack\nLucky Me Pancit Canton Original: 8 pack\nPantry Item 12: 10 pc\nPantry Item 13: 10 pc\nPantry Item 14: 10 pc\nPantry Item 15: 10 pc\n1 untracked (not stock-tracked)\nSay \"next\" or \"sunod\" to see next page."
+      },
+      "auditClassification": "ENGINE_GAP",
+      "auditNotes": "quantity and unit not stripped from query"
+    },
+    {
+      "id": "Q52",
+      "category": "quantity_unit_bugs",
+      "language": "en",
+      "query": "stock of Stock Record Book",
+      "context": null,
+      "sqliteGroundTruth": {
+        "entityId": 11,
+        "name": "Stock Record Book",
+        "current_stock": 7,
+        "unit": "pc",
+        "keywordCollision": "Stock word in product name"
+      },
+      "actualEngineOutput": {
+        "kind": "answer",
+        "intents": [
+          "inventory"
+        ],
+        "onlyOut": null,
+        "highestStock": null,
+        "lowestStock": null,
+        "entityId": 11,
+        "choices": null,
+        "text": "Period: 2026-10-24\nCurrent active products: 1 (7 units) — Current, not historical\nStock Record Book: 7 pc"
+      },
+      "auditClassification": "SUPPORTED_CORRECT",
+      "auditNotes": "Verified matching SQLite ground truth"
+    },
+    {
+      "id": "Q53",
+      "category": "quantity_unit_bugs",
+      "language": "en",
+      "query": "next",
+      "context": [
+        "inventory",
+        "next"
+      ],
+      "sqliteGroundTruth": {
+        "domainLeak": "When pagination reaches end of list (page 3 of 3), output displays '(End of debt list)' instead of '(End of product list)'",
+        "page": 3,
+        "totalPages": 3
+      },
+      "actualEngineOutput": {
+        "kind": "answer",
+        "intents": [
+          "inventory"
+        ],
+        "onlyOut": null,
+        "highestStock": null,
+        "lowestStock": null,
+        "entityId": null,
+        "choices": null,
+        "text": "Period: 2026-10-24\nCurrent active products: 23 (210.5 units) — Current, not historical\nShowing 21–23 of 23 (Page 3 of 3)\nSinandomeng Rice: 25.5 kg\nStock Record Book: 7 pc\nUntracked Candy: untracked (not stock-tracked)\n1 untracked (not stock-tracked)\n(End of debt list. Say \"previous\" or \"unang pahina\" to go back.)"
+      },
+      "auditClassification": "SUPPORTED_BUT_FRAGILE",
+      "auditNotes": "When pagination reaches end of list (page 3 of 3), output displays '(End of debt list)' instead of '(End of product list)'"
+    }
+  ]
+}

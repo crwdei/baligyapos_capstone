@@ -1,0 +1,62 @@
+{
+  "summary": {
+    "totalConversations": 52,
+    "passedConversations": 52,
+    "failedConversations": 0,
+    "totalTurns": 172,
+    "passedTurns": 172,
+    "failedTurns": 0,
+    "categories": {
+      "sales": {
+        "total": 10,
+        "passed": 10,
+        "turns": 36,
+        "passedTurns": 36
+      },
+      "inventory": {
+        "total": 10,
+        "passed": 10,
+        "turns": 29,
+        "passedTurns": 29
+      },
+      "utang": {
+        "total": 10,
+        "passed": 10,
+        "turns": 33,
+        "passedTurns": 33
+      },
+      "overview": {
+        "total": 6,
+        "passed": 6,
+        "turns": 18,
+        "passedTurns": 18
+      },
+      "ambiguity": {
+        "total": 6,
+        "passed": 6,
+        "turns": 14,
+        "passedTurns": 14
+      },
+      "pagination": {
+        "total": 5,
+        "passed": 5,
+        "turns": 14,
+        "passedTurns": 14
+      },
+      "topic_switch": {
+        "total": 5,
+        "passed": 5,
+        "turns": 28,
+        "passedTurns": 28
+      }
+    },
+    "failures": [],
+    "metrics": {
+      "conversationsSuccessRate": 100,
+      "turnsSuccessRate": 100,
+      "medianLatencyMs": 0.40639999999996235,
+      "p95LatencyMs": 1.0644999999999527,
+      "maxLatencyMs": 2.4676000000000045
+    }
+  }
+}

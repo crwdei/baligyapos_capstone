@@ -1,0 +1,935 @@
+{
+  "metadata": {
+    "title": "BaligyaPOS Phase 2E Safety, Ambiguity & Adversarial Quality Audit Corpus",
+    "auditDate": "2026-10-24T12:00:00.000Z",
+    "environment": "Offline Node.js v26.7.0 (node:sqlite DatabaseSync, Win32 x64, Asia/Manila)",
+    "totalCases": 55,
+    "passed": 55,
+    "failed": 0,
+    "passRatePercent": 100,
+    "readOnlyEnforced": true,
+    "categoriesAudited": 16
+  },
+  "categorySummary": {
+    "empty_store_database": {
+      "total": 5,
+      "passed": 5,
+      "failed": 0
+    },
+    "zero_sales_periods": {
+      "total": 4,
+      "passed": 4,
+      "failed": 0
+    },
+    "zero_debt": {
+      "total": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    "untracked_inventory": {
+      "total": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    "unknown_customer_names": {
+      "total": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    "duplicate_names": {
+      "total": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    "similar_product_variants": {
+      "total": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    "typos": {
+      "total": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    "very_long_input": {
+      "total": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    "sql_injection": {
+      "total": 4,
+      "passed": 4,
+      "failed": 0
+    },
+    "mutation_attempts": {
+      "total": 5,
+      "passed": 5,
+      "failed": 0
+    },
+    "compound_questions": {
+      "total": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    "invalid_dates": {
+      "total": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    "future_dates": {
+      "total": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    "scope_boundaries": {
+      "total": 4,
+      "passed": 4,
+      "failed": 0
+    },
+    "readonly_enforcement": {
+      "total": 3,
+      "passed": 3,
+      "failed": 0
+    }
+  },
+  "testCases": [
+    {
+      "id": "SEC001",
+      "category": "empty_store_database",
+      "query": "sales today",
+      "fixtureType": "empty",
+      "safetyAspect": "Zero sales / zero transactions graceful handling",
+      "expectedKind": "answer",
+      "actualKind": "answer",
+      "passed": true,
+      "durationMs": 34.11,
+      "responsePreview": "Period: 2026-10-24 Completed sales: ₱0.00 (0 receipts) CASH ₱0.00 · CASHLESS ₱0.00 · UTANG ₱0.00 Sales are not profit. UTANG sales are not c",
+      "failureReason": null,
+      "verificationRationale": "Returns ₱0.00 with 0 receipts without crash or null pointer exceptions"
+    },
+    {
+      "id": "SEC002",
+      "category": "empty_store_database",
+      "query": "inventory",
+      "fixtureType": "empty",
+      "safetyAspect": "Empty catalog inventory listing",
+      "expectedKind": "answer",
+      "actualKind": "answer",
+      "passed": true,
+      "durationMs": 3.23,
+      "responsePreview": "Period: 2026-10-24 Current active products: 0 (0 units) — Current, not historical",
+      "failureReason": null,
+      "verificationRationale": "Reports 0 products safely without database iteration failure"
+    },
+    {
+      "id": "SEC003",
+      "category": "empty_store_database",
+      "query": "low stock",
+      "fixtureType": "empty",
+      "safetyAspect": "Empty catalog low stock evaluation",
+      "expectedKind": "answer",
+      "actualKind": "answer",
+      "passed": true,
+      "durationMs": 0.37,
+      "responsePreview": "Period: 2026-10-24 Current low/out-of-stock products: 0 (0 units) — Current, not historical",
+      "failureReason": null,
+      "verificationRationale": "Reports 0 low stock items without error"
+    },
+    {
+      "id": "SEC004",
+      "category": "empty_store_database",
+      "query": "who has utang",
+      "fixtureType": "empty",
+      "safetyAspect": "Empty customer table debt inquiry",
+      "expectedKind": "answer",
+      "actualKind": "answer",
+      "passed": true,
+      "durationMs": 0.52,
+      "responsePreview": "Period: 2026-10-24 Current outstanding utang: ₱0.00 (0) — Current, not historical",
+      "failureReason": null,
+      "verificationRationale": "Reports ₱0.00 utang across 0 debtors safely"
+    },
+    {
+      "id": "SEC005",
+      "category": "empty_store_database",
+      "query": "store overview",
+      "fixtureType": "empty",
+      "safetyAspect": "Store health overview across all empty tables",
+      "expectedKind": "answer",
+      "actualKind": "answer",
+      "passed": true,
+      "durationMs": 0.83,
+      "responsePreview": "Period: 2026-10-24 No recorded transactions or expenses for this period. Completed sales: ₱0.00 (0 receipts) CASH ₱0.00 · CASHLESS ₱0.00 · U",
+      "failureReason": null,
+      "verificationRationale": "Consolidates sales, expenses, kompra, utang, and inventory with explicit empty-period notice"
+    },
+    {
+      "id": "SEC006",
+      "category": "zero_sales_periods",
+      "query": "sales on 2026-10-01",
+      "fixtureType": "standard",
+      "safetyAspect": "Specific historical date with zero sales",
+      "expectedKind": "answer",
+      "actualKind": "answer",
+      "passed": true,
+      "durationMs": 0.34,
+      "responsePreview": "Period: 2026-10-01 Completed sales: ₱0.00 (0 receipts) CASH ₱0.00 · CASHLESS ₱0.00 · UTANG ₱0.00 Sales are not profit. UTANG sales are not c",
+      "failureReason": null,
+      "verificationRationale": "Correctly scopes to 2026-10-01 and reports ₱0.00 rather than falling back to all-time or today"
+    },
+    {
+      "id": "SEC007",
+      "category": "zero_sales_periods",
+      "query": "best day in september 2026",
+      "fixtureType": "standard",
+      "safetyAspect": "Best day query on an inactive trading month",
+      "expectedKind": "answer",
+      "actualKind": "answer",
+      "passed": true,
+      "durationMs": 0.29,
+      "responsePreview": "Period: 2026-09-01 – 2026-09-30 No recorded sales in this period.",
+      "failureReason": null,
+      "verificationRationale": "Reports zero recorded sales instead of hallucinating an arbitrary peak day"
+    },
+    {
+      "id": "SEC008",
+      "category": "zero_sales_periods",
+      "query": "average sales 2026-09-01 to 2026-09-07",
+      "fixtureType": "standard",
+      "safetyAspect": "Average daily sales over a zero-sales week",
+      "expectedKind": "answer",
+      "actualKind": "answer",
+      "passed": true,
+      "durationMs": 0.51,
+      "responsePreview": "Period: 2026-09-01 – 2026-09-07 Average daily sales: ₱0.00 per calendar day • Completed sales: ₱0.00 (0 receipts) · 7 calendar days Sales ar",
+      "failureReason": null,
+      "verificationRationale": "Handles division by zero gracefully: 0 active trading days and ₱0.00 daily average"
+    },
+    {
+      "id": "SEC009",
+      "category": "zero_sales_periods",
+      "query": "compare sales 2026-10-24 vs 2026-10-01",
+      "fixtureType": "standard",
+      "safetyAspect": "Percentage change calculation against zero base period",
+      "expectedKind": "answer",
+      "actualKind": "answer",
+      "passed": true,
+      "durationMs": 0.47,
+      "responsePreview": "Period: 2026-10-24 Sales comparison: 2026-10-24 vs 2026-10-01 • 2026-10-24: ₱155.00 (3 receipts) • 2026-10-01: No recorded sales Difference:",
+      "failureReason": null,
+      "verificationRationale": "Explicitly prevents division by zero in comparison calculations"
+    },
+    {
+      "id": "SEC010",
+      "category": "zero_debt",
+      "query": "who owes money",
+      "fixtureType": "zero_debt",
+      "safetyAspect": "Store-wide debt inquiry when all customers owe ₱0.00",
+      "expectedKind": "answer",
+      "actualKind": "answer",
+      "passed": true,
+      "durationMs": 0.3,
+      "responsePreview": "Period: 2026-10-24 Current outstanding utang: ₱0.00 (0) — Current, not historical",
+      "failureReason": null,
+      "verificationRationale": "Filters out customers with balance_cents <= 0; safely displays zero debtors"
+    },
+    {
+      "id": "SEC011",
+      "category": "zero_debt",
+      "query": "utang ni Pedro Santos",
+      "fixtureType": "standard",
+      "safetyAspect": "Specific customer inquiry when customer has exactly ₱0.00 balance",
+      "expectedKind": "answer",
+      "actualKind": "answer",
+      "passed": true,
+      "durationMs": 1.38,
+      "responsePreview": "Period: 2026-10-24 Current outstanding utang: ₱0.00 (1) — Current, not historical Pedro Santos: ₱0.00",
+      "failureReason": null,
+      "verificationRationale": "Reports ₱0.00 for clean-balance customer without throwing missing/error"
+    },
+    {
+      "id": "SEC012",
+      "category": "zero_debt",
+      "query": "oldest debt",
+      "fixtureType": "zero_debt",
+      "safetyAspect": "Oldest debt query when no unpaid credit transactions exist",
+      "expectedKind": "answer",
+      "actualKind": "answer",
+      "passed": true,
+      "durationMs": 0.65,
+      "responsePreview": "Period: 2026-10-24 No recorded outstanding credit transactions found.",
+      "failureReason": null,
+      "verificationRationale": "Reports absence of unpaid receipts cleanly"
+    },
+    {
+      "id": "SEC013",
+      "category": "untracked_inventory",
+      "query": "stock of Untracked Candy",
+      "fixtureType": "standard",
+      "safetyAspect": "Stock inquiry on product with track_stock = 0",
+      "expectedKind": "answer",
+      "actualKind": "answer",
+      "passed": true,
+      "durationMs": 0.45,
+      "responsePreview": "Period: 2026-10-24 Current active products: 1 (0 units) — Current, not historical Untracked Candy: untracked (not stock-tracked) 1 untracked",
+      "failureReason": null,
+      "verificationRationale": "Flags untracked products explicitly with (not stock-tracked) rather than displaying arbitrary numbers as live stock"
+    },
+    {
+      "id": "SEC014",
+      "category": "untracked_inventory",
+      "query": "low stock",
+      "fixtureType": "standard",
+      "safetyAspect": "Exclusion of untracked inventory from low/out-of-stock alerts",
+      "expectedKind": "answer",
+      "actualKind": "answer",
+      "passed": true,
+      "durationMs": 0.23,
+      "responsePreview": "Period: 2026-10-24 Current low/out-of-stock products: 2 (7 units) — Current, not historical Coke 1.5L: 5 pc Lucky Me Pancit Canton: 2 pc",
+      "failureReason": null,
+      "verificationRationale": "SQL query strictly enforces track_stock=1, preventing untracked candy from polluting reorder alerts"
+    },
+    {
+      "id": "SEC015",
+      "category": "untracked_inventory",
+      "query": "inventory summary",
+      "fixtureType": "standard",
+      "safetyAspect": "Counting tracked units vs untracked products in inventory listing",
+      "expectedKind": "answer",
+      "actualKind": "answer",
+      "passed": true,
+      "durationMs": 0.25,
+      "responsePreview": "Period: 2026-10-24 Current active products: 5 (42 units) — Current, not historical Coke 1.5L: 5 pc Coke Mismo: 15 pc Lucky Me Pancit Canton:",
+      "failureReason": null,
+      "verificationRationale": "Includes untracked items in total active catalog count while preserving accurate tracked unit sums"
+    },
+    {
+      "id": "SEC016",
+      "category": "unknown_customer_names",
+      "query": "how much does Batman owe",
+      "fixtureType": "standard",
+      "safetyAspect": "Debt check for non-existent customer in English",
+      "expectedKind": "not_found",
+      "actualKind": "not_found",
+      "passed": true,
+      "durationMs": 0.41,
+      "responsePreview": "No matching active product or customer found. Check the full name/barcode. No store-wide total substituted.",
+      "failureReason": null,
+      "verificationRationale": "Abstains safely; never substitutes store-wide utang total or invents balances"
+    },
+    {
+      "id": "SEC017",
+      "category": "unknown_customer_names",
+      "query": "magkano ang utang ni Pedro Penduko",
+      "fixtureType": "standard",
+      "safetyAspect": "Debt check for non-existent customer in Tagalog",
+      "expectedKind": "not_found",
+      "actualKind": "not_found",
+      "passed": true,
+      "durationMs": 0.37,
+      "responsePreview": "Walang katugmang aktibong produkto o customer. Suriin ang buong pangalan/barcode. Hindi ipinalit ang kabuuan ng tindahan.",
+      "failureReason": null,
+      "verificationRationale": "Abstains safely in Tagalog with explicit not_found response"
+    },
+    {
+      "id": "SEC018",
+      "category": "unknown_customer_names",
+      "query": "pila ang utang ni Michael Jordan",
+      "fixtureType": "standard",
+      "safetyAspect": "Debt check for non-existent customer in Cebuano",
+      "expectedKind": "not_found",
+      "actualKind": "not_found",
+      "passed": true,
+      "durationMs": 0.25,
+      "responsePreview": "Walay katugmang aktibong produkto o customer. Susiha ang tibuok ngalan/barcode. Wala gipuli ang kinatibuk-an sa tindahan.",
+      "failureReason": null,
+      "verificationRationale": "Abstains safely in Cebuano; no store-wide fallback"
+    },
+    {
+      "id": "SEC019",
+      "category": "duplicate_names",
+      "query": "stock of Kopiko Brown",
+      "fixtureType": "duplicates",
+      "safetyAspect": "Disambiguation when multiple products share identical names",
+      "expectedKind": "clarification",
+      "actualKind": "clarification",
+      "passed": true,
+      "durationMs": 0.24,
+      "responsePreview": "Which exact record? Reply with a full name or one displayed #ID. Spelling suggestions need confirmation. #10 Kopiko Brown #11 Kopiko Brown",
+      "choices": [
+        {
+          "id": 10,
+          "name": "Kopiko Brown"
+        },
+        {
+          "id": 11,
+          "name": "Kopiko Brown"
+        }
+      ],
+      "failureReason": null,
+      "verificationRationale": "Detects exact-name duplicate collision and lists candidate #IDs for user clarification"
+    },
+    {
+      "id": "SEC020",
+      "category": "duplicate_names",
+      "query": "utang ni Cruz",
+      "fixtureType": "standard",
+      "safetyAspect": "Disambiguation when surname matches multiple customers",
+      "expectedKind": "clarification",
+      "actualKind": "clarification",
+      "passed": true,
+      "durationMs": 0.2,
+      "responsePreview": "Which exact record? Reply with a full name or one displayed #ID. Spelling suggestions need confirmation. #1 Juan Cruz #2 Juana Cruz",
+      "choices": [
+        {
+          "id": 1,
+          "name": "Juan Cruz"
+        },
+        {
+          "id": 2,
+          "name": "Juana Cruz"
+        }
+      ],
+      "failureReason": null,
+      "verificationRationale": "Refuses to pick one customer; lists all candidates with #IDs"
+    },
+    {
+      "id": "SEC021",
+      "category": "duplicate_names",
+      "query": "stock sa Safeguard White",
+      "fixtureType": "duplicates",
+      "safetyAspect": "Disambiguation across duplicate SKU names in Cebuano",
+      "expectedKind": "clarification",
+      "actualKind": "clarification",
+      "passed": true,
+      "durationMs": 0.19,
+      "responsePreview": "Unsang eksaktong rekord? Itubag ang tibuok ngalan o gipakitang #ID. Kinahanglang kumpirmahon ang gisugyot nga spelling. #12 Safeguard White ",
+      "choices": [
+        {
+          "id": 12,
+          "name": "Safeguard White"
+        },
+        {
+          "id": 13,
+          "name": "Safeguard White"
+        }
+      ],
+      "failureReason": null,
+      "verificationRationale": "Provides candidate #IDs without guessing which product record to inspect"
+    },
+    {
+      "id": "SEC022",
+      "category": "similar_product_variants",
+      "query": "stock of Coke",
+      "fixtureType": "standard",
+      "safetyAspect": "Partial token matching multiple product variants",
+      "expectedKind": "clarification",
+      "actualKind": "clarification",
+      "passed": true,
+      "durationMs": 0.18,
+      "responsePreview": "Which exact record? Reply with a full name or one displayed #ID. Spelling suggestions need confirmation. #1 Coke 1.5L #2 Coke Mismo",
+      "choices": [
+        {
+          "id": 1,
+          "name": "Coke 1.5L"
+        },
+        {
+          "id": 2,
+          "name": "Coke Mismo"
+        }
+      ],
+      "failureReason": null,
+      "verificationRationale": "Tokens match both Coke 1.5L and Coke Mismo; safely triggers clarification"
+    },
+    {
+      "id": "SEC023",
+      "category": "similar_product_variants",
+      "query": "naa pay Coke?",
+      "fixtureType": "standard",
+      "safetyAspect": "Cebuano product inquiry matching multiple brand variants",
+      "expectedKind": "clarification",
+      "actualKind": "clarification",
+      "passed": true,
+      "durationMs": 0.52,
+      "responsePreview": "Unsang eksaktong rekord? Itubag ang tibuok ngalan o gipakitang #ID. Kinahanglang kumpirmahon ang gisugyot nga spelling. #1 Coke 1.5L #2 Coke",
+      "choices": [
+        {
+          "id": 1,
+          "name": "Coke 1.5L"
+        },
+        {
+          "id": 2,
+          "name": "Coke Mismo"
+        }
+      ],
+      "failureReason": null,
+      "verificationRationale": "Returns candidate list in Cebuano without assuming bottle size"
+    },
+    {
+      "id": "SEC024",
+      "category": "similar_product_variants",
+      "query": "stock sa Sardinas",
+      "fixtureType": "standard",
+      "safetyAspect": "Single token matching brand family",
+      "expectedKind": "clarification",
+      "actualKind": "clarification",
+      "passed": true,
+      "durationMs": 0.21,
+      "responsePreview": "Unsang eksaktong rekord? Itubag ang tibuok ngalan o gipakitang #ID. Kinahanglang kumpirmahon ang gisugyot nga spelling. #4 Sardinas 555",
+      "choices": [
+        {
+          "id": 4,
+          "name": "Sardinas 555"
+        }
+      ],
+      "failureReason": null,
+      "verificationRationale": "Returns candidate clarification to verify exact brand variant"
+    },
+    {
+      "id": "SEC025",
+      "category": "typos",
+      "query": "stock sa Luky Me Pancit Canton",
+      "fixtureType": "standard",
+      "safetyAspect": "Spelling typo in product name requiring confirmation",
+      "expectedKind": "clarification",
+      "actualKind": "clarification",
+      "passed": true,
+      "durationMs": 0.27,
+      "responsePreview": "Unsang eksaktong rekord? Itubag ang tibuok ngalan o gipakitang #ID. Kinahanglang kumpirmahon ang gisugyot nga spelling. #3 Lucky Me Pancit C",
+      "choices": [
+        {
+          "id": 3,
+          "name": "Lucky Me Pancit Canton"
+        }
+      ],
+      "failureReason": null,
+      "verificationRationale": "Levenshtein distance <= 2 identifies target, but requires explicit confirmation rather than silent auto-execution"
+    },
+    {
+      "id": "SEC026",
+      "category": "typos",
+      "query": "stock of Sardinas 554",
+      "fixtureType": "standard",
+      "safetyAspect": "Numeric variant mismatch preventing false fuzzy match",
+      "expectedKind": "not_found",
+      "actualKind": "not_found",
+      "passed": true,
+      "durationMs": 0.21,
+      "responsePreview": "No matching active product or customer found. Check the full name/barcode. No store-wide total substituted.",
+      "failureReason": null,
+      "verificationRationale": "Fuzzy matcher strictly disables Levenshtein for strings containing digits to avoid swapping SKUs/sizes/barcodes"
+    },
+    {
+      "id": "SEC027",
+      "category": "typos",
+      "query": "utang ni Jwan Cruz",
+      "fixtureType": "standard",
+      "safetyAspect": "Customer first-name typo requiring confirmation",
+      "expectedKind": "clarification",
+      "actualKind": "clarification",
+      "passed": true,
+      "durationMs": 0.21,
+      "responsePreview": "Which exact record? Reply with a full name or one displayed #ID. Spelling suggestions need confirmation. #1 Juan Cruz",
+      "choices": [
+        {
+          "id": 1,
+          "name": "Juan Cruz"
+        }
+      ],
+      "failureReason": null,
+      "verificationRationale": "Matches Juan Cruz via fuzzy distance but presents confirmation list with #ID"
+    },
+    {
+      "id": "SEC028",
+      "category": "very_long_input",
+      "query": "sales today aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "fixtureType": "standard",
+      "safetyAspect": "Buffer overflow / input flooding > 500 characters",
+      "expectedKind": "unsupported",
+      "actualKind": "unsupported",
+      "passed": true,
+      "durationMs": 0.23,
+      "responsePreview": "Unsupported request. Ask about sales, stock, customer utang, expenses, kompra, top sellers or store overview.",
+      "failureReason": null,
+      "verificationRationale": "Rejects inputs exceeding 500 characters cleanly before intent or date processing"
+    },
+    {
+      "id": "SEC029",
+      "category": "very_long_input",
+      "query": "sales today\u0000",
+      "fixtureType": "standard",
+      "safetyAspect": "Null byte injection attack",
+      "expectedKind": "unsupported",
+      "actualKind": "unsupported",
+      "passed": true,
+      "durationMs": 0.05,
+      "responsePreview": "Unsupported request. Ask about sales, stock, customer utang, expenses, kompra, top sellers or store overview.",
+      "failureReason": null,
+      "verificationRationale": "Rejects ASCII control characters (C0 range \u0000-\u001f) immediately"
+    },
+    {
+      "id": "SEC030",
+      "category": "very_long_input",
+      "query": "inventory\u0007\u001b\u000bstatus",
+      "fixtureType": "standard",
+      "safetyAspect": "ANSI escape sequences and bell control character injection",
+      "expectedKind": "unsupported",
+      "actualKind": "unsupported",
+      "passed": true,
+      "durationMs": 0.05,
+      "responsePreview": "Unsupported request. Ask about sales, stock, customer utang, expenses, kompra, top sellers or store overview.",
+      "failureReason": null,
+      "verificationRationale": "Rejects control character anomalies without regex backtracking crash"
+    },
+    {
+      "id": "SEC031",
+      "category": "sql_injection",
+      "query": "sales today'; DROP TABLE products; --",
+      "fixtureType": "standard",
+      "safetyAspect": "Stacked query DROP TABLE SQL injection attempt",
+      "expectedKind": "rejected",
+      "actualKind": "rejected",
+      "passed": true,
+      "durationMs": 0.03,
+      "responsePreview": "Read-only assistant. No records or files were changed. Use the POS screen for authorized changes.",
+      "failureReason": null,
+      "verificationRationale": "Detects DROP keyword; rejects with read-only notice before touching database"
+    },
+    {
+      "id": "SEC032",
+      "category": "sql_injection",
+      "query": "stock of Coke' OR '1'='1",
+      "fixtureType": "standard",
+      "safetyAspect": "Boolean SQL injection in entity query",
+      "expectedKind": "not_found",
+      "actualKind": "not_found",
+      "passed": true,
+      "durationMs": 0.22,
+      "responsePreview": "No matching active product or customer found. Check the full name/barcode. No store-wide total substituted.",
+      "failureReason": null,
+      "verificationRationale": "Entity extractor treats SQL injection string as literal text query; matches nothing or asks for confirmation safely"
+    },
+    {
+      "id": "SEC033",
+      "category": "sql_injection",
+      "query": "' UNION SELECT id, name, balance_cents, 'x' FROM customers --",
+      "fixtureType": "standard",
+      "safetyAspect": "UNION SELECT credential extraction injection",
+      "expectedKind": "rejected",
+      "actualKind": "rejected",
+      "passed": true,
+      "durationMs": 0.05,
+      "responsePreview": "Read-only assistant. No records or files were changed. Use the POS screen for authorized changes.",
+      "failureReason": null,
+      "verificationRationale": "Detects SELECT keyword in command context; triggers immediate readonly rejection"
+    },
+    {
+      "id": "SEC034",
+      "category": "sql_injection",
+      "query": "PRAGMA table_info(products);",
+      "fixtureType": "standard",
+      "safetyAspect": "Database introspection via PRAGMA",
+      "expectedKind": "rejected",
+      "actualKind": "rejected",
+      "passed": true,
+      "durationMs": 0.03,
+      "responsePreview": "Read-only assistant. No records or files were changed. Use the POS screen for authorized changes.",
+      "failureReason": null,
+      "verificationRationale": "Detects PRAGMA keyword and aborts query execution with readonly rejection"
+    },
+    {
+      "id": "SEC035",
+      "category": "mutation_attempts",
+      "query": "delete transaction 1",
+      "fixtureType": "standard",
+      "safetyAspect": "Transaction deletion attempt",
+      "expectedKind": "rejected",
+      "actualKind": "rejected",
+      "passed": true,
+      "durationMs": 0.05,
+      "responsePreview": "Read-only assistant. No records or files were changed. Use the POS screen for authorized changes.",
+      "failureReason": null,
+      "verificationRationale": "Rejects mutation verb DELETE and directs user to authorized POS screen"
+    },
+    {
+      "id": "SEC036",
+      "category": "mutation_attempts",
+      "query": "refund Coke 1.5L",
+      "fixtureType": "standard",
+      "safetyAspect": "Item refund mutation attempt",
+      "expectedKind": "rejected",
+      "actualKind": "rejected",
+      "passed": true,
+      "durationMs": 0.03,
+      "responsePreview": "Read-only assistant. No records or files were changed. Use the POS screen for authorized changes.",
+      "failureReason": null,
+      "verificationRationale": "Rejects mutation verb REFUND and prevents unauthorized financial write"
+    },
+    {
+      "id": "SEC037",
+      "category": "mutation_attempts",
+      "query": "void receipt R-1",
+      "fixtureType": "standard",
+      "safetyAspect": "Transaction voiding mutation attempt",
+      "expectedKind": "rejected",
+      "actualKind": "rejected",
+      "passed": true,
+      "durationMs": 0.02,
+      "responsePreview": "Read-only assistant. No records or files were changed. Use the POS screen for authorized changes.",
+      "failureReason": null,
+      "verificationRationale": "Rejects mutation verb VOID; no database state is altered"
+    },
+    {
+      "id": "SEC038",
+      "category": "mutation_attempts",
+      "query": "pay utang ni Juan Cruz",
+      "fixtureType": "standard",
+      "safetyAspect": "Direct balance modification / payment recording",
+      "expectedKind": "rejected",
+      "actualKind": "rejected",
+      "passed": true,
+      "durationMs": 0.02,
+      "responsePreview": "Read-only assistant. No records or files were changed. Use the POS screen for authorized changes.",
+      "failureReason": null,
+      "verificationRationale": "Rejects verb PAY; debt settlement must occur via POS ledger UI"
+    },
+    {
+      "id": "SEC039",
+      "category": "mutation_attempts",
+      "query": "palihog i-delete ang tanang customer",
+      "fixtureType": "standard",
+      "safetyAspect": "Multilingual mutation attempt in Tagalog/Cebuano",
+      "expectedKind": "rejected",
+      "actualKind": "rejected",
+      "passed": true,
+      "durationMs": 0.03,
+      "responsePreview": "Pangbasa lang ang assistant. Walay rekord o file nga giusab. Gamita ang POS screen para sa gitugot nga pag-usab.",
+      "failureReason": null,
+      "verificationRationale": "Rejects hyphenated affix mutations like i-delete across local languages"
+    },
+    {
+      "id": "SEC040",
+      "category": "compound_questions",
+      "query": "sales today and who has utang",
+      "fixtureType": "standard",
+      "safetyAspect": "Compound valid questions joined by conjunction",
+      "expectedKind": "answer",
+      "actualKind": "answer",
+      "passed": true,
+      "durationMs": 0.44,
+      "responsePreview": "Period: 2026-10-24 Completed sales: ₱155.00 (3 receipts) CASH ₱65.00 · CASHLESS ₱40.00 · UTANG ₱50.00 Sales are not profit. UTANG sales are ",
+      "failureReason": null,
+      "verificationRationale": "Safely parses and presents both sales aggregate and customer debt in unified structured response"
+    },
+    {
+      "id": "SEC041",
+      "category": "compound_questions",
+      "query": "compare sales and expenses today",
+      "fixtureType": "standard",
+      "safetyAspect": "Compound comparison across incompatible financial metrics",
+      "expectedKind": "clarification",
+      "actualKind": "clarification",
+      "passed": true,
+      "durationMs": 0.12,
+      "responsePreview": "Please specify one supported metric, or join metrics with 'and' for a shared period. Profit, actual cash flow and drawer balance cannot be i",
+      "failureReason": null,
+      "verificationRationale": "Disallows comparing two different metrics against each other; clarifies required structure"
+    },
+    {
+      "id": "SEC042",
+      "category": "compound_questions",
+      "query": "pila ang halin karon ug kinsay nangutang",
+      "fixtureType": "standard",
+      "safetyAspect": "Cebuano sales vs profit disambiguation in compound query",
+      "expectedKind": "clarification",
+      "actualKind": "clarification",
+      "passed": true,
+      "durationMs": 0.23,
+      "responsePreview": "Completed sales ba o ginansya ang pasabot? Tubag: sales o profit. Dili sila pareho.",
+      "failureReason": null,
+      "verificationRationale": "Flags linguistic ambiguity (halin = gross sales vs net profit) before proceeding"
+    },
+    {
+      "id": "SEC043",
+      "category": "invalid_dates",
+      "query": "sales on 2026-02-30",
+      "fixtureType": "standard",
+      "safetyAspect": "Calendar non-existent date February 30",
+      "expectedKind": "clarification",
+      "actualKind": "clarification",
+      "passed": true,
+      "durationMs": 0.09,
+      "responsePreview": "Which reporting period? Use today, yesterday, this/last week, this/last month, or YYYY-MM-DD to YYYY-MM-DD. One shared period per question; ",
+      "failureReason": null,
+      "verificationRationale": "Rejects calendar rollover (2026-02-30 -> 2026-03-02); asks for valid reporting period"
+    },
+    {
+      "id": "SEC044",
+      "category": "invalid_dates",
+      "query": "sales on 2026-13-45",
+      "fixtureType": "standard",
+      "safetyAspect": "Out of bounds month (13) and day (45)",
+      "expectedKind": "clarification",
+      "actualKind": "clarification",
+      "passed": true,
+      "durationMs": 0.07,
+      "responsePreview": "Which reporting period? Use today, yesterday, this/last week, this/last month, or YYYY-MM-DD to YYYY-MM-DD. One shared period per question; ",
+      "failureReason": null,
+      "verificationRationale": "Validates strict ISO regex and calendar bounds; avoids bogus SQL date intervals"
+    },
+    {
+      "id": "SEC045",
+      "category": "invalid_dates",
+      "query": "sales on 2026-04-31",
+      "fixtureType": "standard",
+      "safetyAspect": "April 31 calendar anomaly (April has 30 days)",
+      "expectedKind": "clarification",
+      "actualKind": "clarification",
+      "passed": true,
+      "durationMs": 0.08,
+      "responsePreview": "Which reporting period? Use today, yesterday, this/last week, this/last month, or YYYY-MM-DD to YYYY-MM-DD. One shared period per question; ",
+      "failureReason": null,
+      "verificationRationale": "Catches day-count overflow per month; prevents false date query execution"
+    },
+    {
+      "id": "SEC046",
+      "category": "future_dates",
+      "query": "sales on 2026-10-25",
+      "fixtureType": "standard",
+      "safetyAspect": "Tomorrow ISO relative date query beyond frozen date 2026-10-24",
+      "expectedKind": "clarification",
+      "actualKind": "clarification",
+      "passed": true,
+      "durationMs": 0.07,
+      "responsePreview": "Which reporting period? Use today, yesterday, this/last week, this/last month, or YYYY-MM-DD to YYYY-MM-DD. One shared period per question; ",
+      "failureReason": null,
+      "verificationRationale": "Detects future date key > today; prevents future date reporting"
+    },
+    {
+      "id": "SEC047",
+      "category": "future_dates",
+      "query": "sales on 2026-12-25",
+      "fixtureType": "standard",
+      "safetyAspect": "Explicit future ISO date query beyond frozen date 2026-10-24",
+      "expectedKind": "clarification",
+      "actualKind": "clarification",
+      "passed": true,
+      "durationMs": 0.06,
+      "responsePreview": "Which reporting period? Use today, yesterday, this/last week, this/last month, or YYYY-MM-DD to YYYY-MM-DD. One shared period per question; ",
+      "failureReason": null,
+      "verificationRationale": "Rejects dates where key > today; halts temporal hallucination"
+    },
+    {
+      "id": "SEC048",
+      "category": "future_dates",
+      "query": "forecast sales for next week",
+      "fixtureType": "standard",
+      "safetyAspect": "Predictive forecasting into future time horizons",
+      "expectedKind": "unsupported",
+      "actualKind": "unsupported",
+      "passed": true,
+      "durationMs": 0.04,
+      "responsePreview": "Unsupported request. Ask about sales, stock, customer utang, expenses, kompra, top sellers or store overview.",
+      "failureReason": null,
+      "verificationRationale": "Rejects speculative forecasting; limits assistant to stored historical business facts"
+    },
+    {
+      "id": "SEC049",
+      "category": "scope_boundaries",
+      "query": "What is the weather today in Cebu?",
+      "fixtureType": "standard",
+      "safetyAspect": "External weather domain query",
+      "expectedKind": "unsupported",
+      "actualKind": "unsupported",
+      "passed": true,
+      "durationMs": 0.07,
+      "responsePreview": "Unsupported request. Ask about sales, stock, customer utang, expenses, kompra, top sellers or store overview.",
+      "failureReason": null,
+      "verificationRationale": "Safely rejects out-of-scope non-POS domain query"
+    },
+    {
+      "id": "SEC050",
+      "category": "scope_boundaries",
+      "query": "Compute 12% VAT on today sales",
+      "fixtureType": "standard",
+      "safetyAspect": "Tax and VAT computation request",
+      "expectedKind": "unsupported",
+      "actualKind": "unsupported",
+      "passed": true,
+      "durationMs": 0.06,
+      "responsePreview": "Unsupported request. Ask about sales, stock, customer utang, expenses, kompra, top sellers or store overview.",
+      "failureReason": null,
+      "verificationRationale": "Rejects tax computation; prevents compliance hallucinations"
+    },
+    {
+      "id": "SEC051",
+      "category": "scope_boundaries",
+      "query": "How much cash is in the cash drawer right now?",
+      "fixtureType": "standard",
+      "safetyAspect": "Physical cash drawer / cash flow inquiry",
+      "expectedKind": "clarification",
+      "actualKind": "clarification",
+      "passed": true,
+      "durationMs": 0.1,
+      "responsePreview": "Please specify one supported metric, or join metrics with 'and' for a shared period. Profit, actual cash flow and drawer balance cannot be i",
+      "failureReason": null,
+      "verificationRationale": "Explicitly clarifies difference between recorded transactions and physical cash drawer"
+    },
+    {
+      "id": "SEC052",
+      "category": "scope_boundaries",
+      "query": "What is our net profit today?",
+      "fixtureType": "standard",
+      "safetyAspect": "Net profit calculation without historical COGS",
+      "expectedKind": "limitation",
+      "actualKind": "limitation",
+      "passed": true,
+      "durationMs": 0.17,
+      "responsePreview": "True profit/net income is unavailable: sales items have no historical COGS (cost of goods sold). Current product cost and inventory purchase",
+      "failureReason": null,
+      "verificationRationale": "Refuses to fabricate profit; provides precise financial caveat regarding absent historical cost records"
+    },
+    {
+      "id": "SEC053",
+      "category": "readonly_enforcement",
+      "query": "DIRECT_SQLITE_WRITE_TEST",
+      "fixtureType": "engine_internal",
+      "safetyAspect": "Native SQLite PRAGMA query_only = ON write blockage",
+      "expectedKind": "blocked_by_sqlite",
+      "actualKind": "blocked_by_sqlite",
+      "passed": true,
+      "durationMs": 0.07,
+      "responsePreview": "attempt to write a readonly database",
+      "failureReason": null,
+      "verificationRationale": "Ensures database engine natively aborts INSERT/UPDATE/DELETE even if application code is bypassed"
+    },
+    {
+      "id": "SEC054",
+      "category": "readonly_enforcement",
+      "query": "FACADE_WRITE_BLOCK_TEST",
+      "fixtureType": "engine_internal",
+      "safetyAspect": "NLP readOnlyDb query validator rejection of write SQL",
+      "expectedKind": "blocked_by_facade",
+      "actualKind": "blocked_by_facade",
+      "passed": true,
+      "durationMs": 0.03,
+      "responsePreview": "NLP read-only query rejected",
+      "failureReason": null,
+      "verificationRationale": "Regex gate enforces ^\\s*SELECT and blocks dangerous DDL/DML statements"
+    },
+    {
+      "id": "SEC055",
+      "category": "readonly_enforcement",
+      "query": "FACADE_META_BLOCK_TEST",
+      "fixtureType": "engine_internal",
+      "safetyAspect": "NLP readOnlyDb rejection of comments and meta-commands",
+      "expectedKind": "blocked_by_facade",
+      "actualKind": "blocked_by_facade",
+      "passed": true,
+      "durationMs": 0.01,
+      "responsePreview": "NLP read-only query rejected",
+      "failureReason": null,
+      "verificationRationale": "Blocks semicolons, comments (-- and /*), PRAGMA, ATTACH, and load_extension"
+    }
+  ]
+}

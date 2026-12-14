@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "keys": [
+    {
+      "id": "v1",
+      "key": "RjAgatqb7vGGOazXrifHBI0zKtaVr2af099hJvrpsG4",
+      "validFrom": "2024-01-01T00:00:00.000Z",
+      "validUntil": null
+    },
+    {
+      "id": "v2",
+      "key": "z0iFW1dewtWnWEsSq0Vdk7D5MwtPabfvJmyhdtj_Eyw",
+      "validFrom": "2026-08-23T00:00:00.000Z",
+      "validUntil": null
+    }
+  ],
+  "currentKeyId": "v2"
+}

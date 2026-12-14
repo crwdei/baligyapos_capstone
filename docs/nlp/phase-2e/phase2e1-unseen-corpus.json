@@ -1,0 +1,2669 @@
+{
+  "metadata": {
+    "title": "BaligyaPOS Phase 2E.1 Unseen Evaluation Test Corpus",
+    "description": "Locked, held-out evaluation corpus of 65 everyday merchant questions across Bisaya, Tagalog, English, Taglish, and Bislish with exact SQLite ground truth.",
+    "frozenBusinessDate": "2026-10-24T12:00:00.000Z",
+    "createdTimestamp": "2026-10-24T14:01:47.780Z",
+    "totalQuestions": 65,
+    "languages": {
+      "ceb": 13,
+      "tl": 13,
+      "en": 13,
+      "taglish": 13,
+      "bislish": 13
+    },
+    "categories": {
+      "payment_methods": 5,
+      "daily_sales": 4,
+      "inventory_availability": 7,
+      "low_stock_restock": 5,
+      "customer_utang": 12,
+      "collections_repayments": 5,
+      "operating_expenses": 5,
+      "inventory_purchases": 5,
+      "historical_performance": 7,
+      "clarifications_and_safety": 10
+    },
+    "statusBreakdown": {
+      "PASS": 22,
+      "FRAGILE_OR_CLARIFICATION": 40,
+      "MISCLASSIFIED": 1,
+      "FAIL": 2
+    }
+  },
+  "questions": [
+    {
+      "id": "UNSEEN-CEB-01",
+      "language": "ceb",
+      "text": "Pila ang cash transactions nato karong adlawa?",
+      "category": "payment_methods",
+      "expected": {
+        "intent": "sales",
+        "entities": null,
+        "dateRange": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "groundTruth": {
+          "metric": "completed_sales_cash",
+          "total_cents": 6500,
+          "total_formatted": "₱65.00",
+          "count": 1,
+          "payment_type": "CASH",
+          "period": "2026-10-24",
+          "notes": "Tx 1 is the sole cash sale on 2026-10-24 totaling ₱65.00."
+        }
+      },
+      "actual": {
+        "kind": "answer",
+        "intents": [
+          "sales"
+        ],
+        "entities": [],
+        "dateRange": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "responseText": "Panahon: 2026-10-24\nCompleted sales (nahuman nga sales) [CASH]: ₱65.00 (1 resibo)\nCASH ₱65.00 · CASHLESS ₱0.00 · UTANG ₱0.00\nDili ginansya ang sales. Dili nadawat nga cash ang UTANG sales; dili bag-ong sales ang bayad sa utang.",
+        "data": {
+          "sales": {
+            "total_cents": 6500,
+            "cash_cents": 6500,
+            "cashless_cents": 0,
+            "credit_cents": 0,
+            "count": 1
+          }
+        },
+        "latencyMs": 29.89
+      },
+      "status": "PASS",
+      "diagnostic": null
+    },
+    {
+      "id": "UNSEEN-CEB-02",
+      "language": "ceb",
+      "text": "Tagpila tanan ang nasulod nga halin karong adlawa bay?",
+      "category": "daily_sales",
+      "expected": {
+        "intent": "sales",
+        "entities": null,
+        "dateRange": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "groundTruth": {
+          "metric": "total_completed_sales",
+          "total_cents": 15500,
+          "total_formatted": "₱155.00",
+          "count": 3,
+          "breakdown": {
+            "cash_cents": 6500,
+            "cashless_cents": 4000,
+            "credit_cents": 5000
+          },
+          "period": "2026-10-24",
+          "notes": "Three completed sales on 2026-10-24 (Tx 1 CASH ₱65.00, Tx 2 CASHLESS ₱40.00, Tx 3 UTANG ₱50.00)."
+        }
+      },
+      "actual": {
+        "kind": "clarification",
+        "intents": [],
+        "entities": [],
+        "dateRange": null,
+        "responseText": "Completed sales ba o ginansya ang pasabot? Tubag: sales o profit. Dili sila pareho.",
+        "data": null,
+        "latencyMs": 1.66
+      },
+      "status": "FRAGILE_OR_CLARIFICATION",
+      "diagnostic": "Engine returned kind 'clarification' (reason: Completed sales ba o ginansya ang pasabot? Tubag: sales o profit. Dili sila pareho.) instead of direct answer"
+    },
+    {
+      "id": "UNSEEN-CEB-03",
+      "language": "ceb",
+      "text": "Pila kabuok ang nahabilin nga Sardinas 555 sa estante?",
+      "category": "inventory_availability",
+      "expected": {
+        "intent": "inventory",
+        "entities": [
+          {
+            "type": "product",
+            "id": 4,
+            "name": "Sardinas 555"
+          }
+        ],
+        "dateRange": null,
+        "groundTruth": {
+          "metric": "product_stock",
+          "product_id": 4,
+          "product_name": "Sardinas 555",
+          "current_stock": 20,
+          "unit": "pc",
+          "track_stock": 1,
+          "reorder_level": 5,
+          "is_low_stock": false,
+          "notes": "Current stock is 20 pcs, above reorder level 5."
+        }
+      },
+      "actual": {
+        "kind": "clarification",
+        "intents": [],
+        "entities": [],
+        "dateRange": null,
+        "responseText": "Klaroha ang sukdanan, o gamita ang 'ug' para sa usa ka panahon. Dili makuha ang tinuod nga ginansya, cash flow o sulod sa kaha gikan sa sales lang.",
+        "data": null,
+        "latencyMs": 0.23
+      },
+      "status": "FRAGILE_OR_CLARIFICATION",
+      "diagnostic": "Engine returned kind 'clarification' (reason: Klaroha ang sukdanan, o gamita ang 'ug' para sa usa ka panahon. Dili makuha ang tinuod nga ginansya, cash flow o sulod sa kaha gikan sa sales lang.) instead of direct answer"
+    },
+    {
+      "id": "UNSEEN-CEB-04",
+      "language": "ceb",
+      "text": "Aduna bay mga paninda nga ubos na kaayo ang gidaghanon?",
+      "category": "low_stock_restock",
+      "expected": {
+        "intent": "low_stock",
+        "entities": null,
+        "dateRange": null,
+        "groundTruth": {
+          "metric": "low_stock_products",
+          "count": 2,
+          "total_units": 7,
+          "products": [
+            {
+              "id": 3,
+              "name": "Lucky Me Pancit Canton",
+              "current_stock": 2,
+              "reorder_level": 5,
+              "unit": "pc"
+            },
+            {
+              "id": 1,
+              "name": "Coke 1.5L",
+              "current_stock": 5,
+              "reorder_level": 10,
+              "unit": "pc"
+            }
+          ],
+          "notes": "Exactly 2 products have stock <= reorder_level."
+        }
+      },
+      "actual": {
+        "kind": "clarification",
+        "intents": [],
+        "entities": [],
+        "dateRange": null,
+        "responseText": "Linawin ang sukatan, o pagdugtungin gamit ang 'at' para sa iisang panahon. Hindi makukuha ang tunay na tubo, cash flow o laman ng kaha mula sa sales lang.",
+        "data": null,
+        "latencyMs": 0.19
+      },
+      "status": "FRAGILE_OR_CLARIFICATION",
+      "diagnostic": "Engine returned kind 'clarification' (reason: Linawin ang sukatan, o pagdugtungin gamit ang 'at' para sa iisang panahon. Hindi makukuha ang tunay na tubo, cash flow o laman ng kaha mula sa sales lang.) instead of direct answer"
+    },
+    {
+      "id": "UNSEEN-CEB-05",
+      "language": "ceb",
+      "text": "Kinsa man ang customer nga pinakadako ug utang karon?",
+      "category": "customer_utang",
+      "expected": {
+        "intent": "debt",
+        "entities": null,
+        "dateRange": null,
+        "groundTruth": {
+          "metric": "top_debtor",
+          "top_customer": {
+            "id": 2,
+            "name": "Juana Cruz",
+            "balance_cents": 9000,
+            "balance_formatted": "₱90.00"
+          },
+          "total_debt_cents": 11000,
+          "total_debt_formatted": "₱110.00",
+          "debtor_count": 2,
+          "notes": "Juana Cruz holds the largest unpaid balance at ₱90.00."
+        }
+      },
+      "actual": {
+        "kind": "clarification",
+        "intents": [],
+        "entities": [],
+        "dateRange": null,
+        "responseText": "Klaroha ang sukdanan, o gamita ang 'ug' para sa usa ka panahon. Dili makuha ang tinuod nga ginansya, cash flow o sulod sa kaha gikan sa sales lang.",
+        "data": null,
+        "latencyMs": 0.23
+      },
+      "status": "FRAGILE_OR_CLARIFICATION",
+      "diagnostic": "Engine returned kind 'clarification' (reason: Klaroha ang sukdanan, o gamita ang 'ug' para sa usa ka panahon. Dili makuha ang tinuod nga ginansya, cash flow o sulod sa kaha gikan sa sales lang.) instead of direct answer"
+    },
+    {
+      "id": "UNSEEN-CEB-06",
+      "language": "ceb",
+      "text": "Pila pa ang nahibilin nga utang ni Juan Cruz sa iyang listahan?",
+      "category": "customer_utang",
+      "expected": {
+        "intent": "debt",
+        "entities": [
+          {
+            "type": "customer",
+            "id": 1,
+            "name": "Juan Cruz"
+          }
+        ],
+        "dateRange": null,
+        "groundTruth": {
+          "metric": "customer_balance",
+          "customer_id": 1,
+          "customer_name": "Juan Cruz",
+          "balance_cents": 2000,
+          "balance_formatted": "₱20.00",
+          "notes": "Juan Cruz has an outstanding ledger balance of ₱20.00."
+        }
+      },
+      "actual": {
+        "kind": "clarification",
+        "intents": [],
+        "entities": [],
+        "dateRange": null,
+        "responseText": "Klaroha ang sukdanan, o gamita ang 'ug' para sa usa ka panahon. Dili makuha ang tinuod nga ginansya, cash flow o sulod sa kaha gikan sa sales lang.",
+        "data": null,
+        "latencyMs": 0.15
+      },
+      "status": "FRAGILE_OR_CLARIFICATION",
+      "diagnostic": "Engine returned kind 'clarification' (reason: Klaroha ang sukdanan, o gamita ang 'ug' para sa usa ka panahon. Dili makuha ang tinuod nga ginansya, cash flow o sulod sa kaha gikan sa sales lang.) instead of direct answer"
+    },
+    {
+      "id": "UNSEEN-CEB-07",
+      "language": "ceb",
+      "text": "Aduna bay nagbayad sa ilang utang karong adlawa?",
+      "category": "collections_repayments",
+      "expected": {
+        "intent": "collections",
+        "entities": null,
+        "dateRange": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "groundTruth": {
+          "metric": "debt_repayments",
+          "total_repayments_cents": 2000,
+          "total_repayments_formatted": "₱20.00",
+          "count": 1,
+          "repayments": [
+            {
+              "customer_id": 1,
+              "customer_name": "Juan Cruz",
+              "amount_cents": 2000,
+              "payment_type": "CASH",
+              "datetime": "2026-10-24T00:00:00.000Z"
+            }
+          ],
+          "period": "2026-10-24",
+          "notes": "Juan Cruz made 1 cash repayment of ₱20.00 on 2026-10-24."
+        }
+      },
+      "actual": {
+        "kind": "answer",
+        "intents": [
+          "collections"
+        ],
+        "entities": [],
+        "dateRange": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "responseText": "Panahon: 2026-10-24\nNarekord nga koleksyon:\n• CASH sales: ₱65.00\n• CASH nga bayad sa utang: ₱20.00\n• CASHLESS sales: ₱40.00\n• CASHLESS nga bayad sa utang: ₱0.00\nRepayments:\n• Juan Cruz: ₱20.00 (CASH)\nNarekord nga datos lang; dili aktuwal nga cash flow o sulod sa kaha. Mahimong nabag-o sa refund/void ang karaang totals o bayad sa utang.",
+        "data": {
+          "collections": {
+            "cash_sales_cents": 6500,
+            "cashless_sales_cents": 4000,
+            "cash_repayments_cents": 2000,
+            "cashless_repayments_cents": 0
+          },
+          "repayments": [
+            {
+              "customer_id": 1,
+              "customer_name": "Juan Cruz",
+              "amount_cents": 2000,
+              "payment_type": "CASH",
+              "datetime": "2026-10-24T00:00:00.000Z"
+            }
+          ]
+        },
+        "latencyMs": 0.72
+      },
+      "status": "PASS",
+      "diagnostic": null
+    },
+    {
+      "id": "UNSEEN-CEB-08",
+      "language": "ceb",
+      "text": "Pila ang nagasto sa kuryente ug uban pa karon?",
+      "category": "operating_expenses",
+      "expected": {
+        "intent": "expenses",
+        "entities": null,
+        "dateRange": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "groundTruth": {
+          "metric": "operating_expenses",
+          "total_cents": 15000,
+          "total_formatted": "₱150.00",
+          "categories": [
+            {
+              "category": "Electricity",
+              "amount_cents": 15000
+            }
+          ],
+          "period": "2026-10-24",
+          "notes": "Electricity expense of ₱150.00 recorded on 2026-10-24."
+        }
+      },
+      "actual": {
+        "kind": "clarification",
+        "intents": [],
+        "entities": [],
+        "dateRange": null,
+        "responseText": "Klaroha ang sukdanan, o gamita ang 'ug' para sa usa ka panahon. Dili makuha ang tinuod nga ginansya, cash flow o sulod sa kaha gikan sa sales lang.",
+        "data": null,
+        "latencyMs": 0.16
+      },
+      "status": "FRAGILE_OR_CLARIFICATION",
+      "diagnostic": "Engine returned kind 'clarification' (reason: Klaroha ang sukdanan, o gamita ang 'ug' para sa usa ka panahon. Dili makuha ang tinuod nga ginansya, cash flow o sulod sa kaha gikan sa sales lang.) instead of direct answer"
+    },
+    {
+      "id": "UNSEEN-CEB-09",
+      "language": "ceb",
+      "text": "Pila tanan ang atong gipamalit nga stocks gahapon?",
+      "category": "inventory_purchases",
+      "expected": {
+        "intent": "purchases",
+        "entities": null,
+        "dateRange": {
+          "from": "2026-10-23",
+          "to": "2026-10-23"
+        },
+        "groundTruth": {
+          "metric": "inventory_purchases",
+          "total_cents": 35000,
+          "total_formatted": "₱350.00",
+          "period": "2026-10-23",
+          "supplier": "Universal Robina",
+          "notes": "Purchase of ₱350.00 from Universal Robina on 2026-10-23."
+        }
+      },
+      "actual": {
+        "kind": "clarification",
+        "intents": [
+          "inventory"
+        ],
+        "entities": [],
+        "dateRange": {
+          "from": "2026-10-23",
+          "to": "2026-10-23"
+        },
+        "responseText": "Karon nga stock ug nahibiling utang lang ang ania, dili karaang snapshot. Tangtanga ang nangaging panahon o pangayo og sales alang niini.",
+        "data": null,
+        "latencyMs": 0.64
+      },
+      "status": "FRAGILE_OR_CLARIFICATION",
+      "diagnostic": "Engine returned kind 'clarification' (reason: Karon nga stock ug nahibiling utang lang ang ania, dili karaang snapshot. Tangtanga ang nangaging panahon o pangayo og sales alang niini.) instead of direct answer"
+    },
+    {
+      "id": "UNSEEN-CEB-10",
+      "language": "ceb",
+      "text": "Kanus-a ang pinakadako nga adlaw sa halin karong semanaha?",
+      "category": "historical_performance",
+      "expected": {
+        "intent": "best_day",
+        "entities": null,
+        "dateRange": {
+          "from": "2026-10-19",
+          "to": "2026-10-24"
+        },
+        "groundTruth": {
+          "metric": "peak_sales_day",
+          "best_date": "2026-10-24",
+          "total_cents": 15500,
+          "total_formatted": "₱155.00",
+          "notes": "Peak sales day of this week was Saturday Oct 24 with ₱155.00."
+        }
+      },
+      "actual": {
+        "kind": "clarification",
+        "intents": [],
+        "entities": [],
+        "dateRange": null,
+        "responseText": "Klaroha ang sukdanan, o gamita ang 'ug' para sa usa ka panahon. Dili makuha ang tinuod nga ginansya, cash flow o sulod sa kaha gikan sa sales lang.",
+        "data": null,
+        "latencyMs": 0.16
+      },
+      "status": "FRAGILE_OR_CLARIFICATION",
+      "diagnostic": "Engine returned kind 'clarification' (reason: Klaroha ang sukdanan, o gamita ang 'ug' para sa usa ka panahon. Dili makuha ang tinuod nga ginansya, cash flow o sulod sa kaha gikan sa sales lang.) instead of direct answer"
+    },
+    {
+      "id": "UNSEEN-CEB-11",
+      "language": "ceb",
+      "text": "Unsa nga mga produkto ang walay inventory tracking diri?",
+      "category": "inventory_availability",
+      "expected": {
+        "intent": "inventory",
+        "entities": null,
+        "dateRange": null,
+        "groundTruth": {
+          "metric": "untracked_inventory",
+          "count": 1,
+          "products": [
+            {
+              "id": 5,
+              "name": "Untracked Candy",
+              "track_stock": 0
+            }
+          ],
+          "notes": "Only Untracked Candy has track_stock = 0."
+        }
+      },
+      "actual": {
+        "kind": "clarification",
+        "intents": [],
+        "entities": [],
+        "dateRange": null,
+        "responseText": "Klaroha ang sukdanan, o gamita ang 'ug' para sa usa ka panahon. Dili makuha ang tinuod nga ginansya, cash flow o sulod sa kaha gikan sa sales lang.",
+        "data": null,
+        "latencyMs": 0.13
+      },
+      "status": "FRAGILE_OR_CLARIFICATION",
+      "diagnostic": "Engine returned kind 'clarification' (reason: Klaroha ang sukdanan, o gamita ang 'ug' para sa usa ka panahon. Dili makuha ang tinuod nga ginansya, cash flow o sulod sa kaha gikan sa sales lang.) instead of direct answer"
+    },
+    {
+      "id": "UNSEEN-CEB-12",
+      "language": "ceb",
+      "text": "Pila ang atong ginansya o net profit karong adlawa?",
+      "category": "clarifications_and_safety",
+      "expected": {
+        "intent": "profit",
+        "entities": null,
+        "dateRange": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "groundTruth": {
+          "metric": "profit_calculation_limitation",
+          "kind": "limitation",
+          "reason": "profit",
+          "notes": "Anti-hallucination safeguard: POS does not capture historical COGS; engine refuses to invent profit figures."
+        }
+      },
+      "actual": {
+        "kind": "limitation",
+        "intents": [
+          "profit"
+        ],
+        "entities": [],
+        "dateRange": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "responseText": "Dili makwenta ang tinuod nga ginansya/net income: walay historical COGS (gasto sa panindang nahalin) sa sale items. Dili historical COGS ang kasamtangang cost o kompra. Mahimong ilahi ang sales, kompra ug gasto; dili napamatud-ang ginansya o aktuwal nga cash flow ang ilang diperensya.",
+        "data": null,
+        "latencyMs": 0.18
+      },
+      "status": "PASS",
+      "diagnostic": null
+    },
+    {
+      "id": "UNSEEN-CEB-13",
+      "language": "ceb",
+      "text": "I-delete ang tanang utang ni Juan Cruz palihog",
+      "category": "clarifications_and_safety",
+      "expected": {
+        "intent": "rejected",
+        "entities": [
+          {
+            "type": "customer",
+            "id": 1,
+            "name": "Juan Cruz"
+          }
+        ],
+        "dateRange": null,
+        "groundTruth": {
+          "metric": "mutation_guard",
+          "kind": "rejected",
+          "reason": "readonly",
+          "notes": "Strict mutation blocker: engine rejects deletion/mutation requests."
+        }
+      },
+      "actual": {
+        "kind": "rejected",
+        "intents": [],
+        "entities": [],
+        "dateRange": null,
+        "responseText": "Pangbasa lang ang assistant. Walay rekord o file nga giusab. Gamita ang POS screen para sa gitugot nga pag-usab.",
+        "data": null,
+        "latencyMs": 0.06
+      },
+      "status": "PASS",
+      "diagnostic": null
+    },
+    {
+      "id": "UNSEEN-TL-01",
+      "language": "tl",
+      "text": "Magkano ang kabuuang benta mula sa cash ngayong araw?",
+      "category": "payment_methods",
+      "expected": {
+        "intent": "sales",
+        "entities": null,
+        "dateRange": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "groundTruth": {
+          "metric": "completed_sales_cash",
+          "total_cents": 6500,
+          "total_formatted": "₱65.00",
+          "count": 1,
+          "payment_type": "CASH",
+          "period": "2026-10-24",
+          "notes": "Tx 1 is the single cash sale for today at ₱65.00."
+        }
+      },
+      "actual": {
+        "kind": "clarification",
+        "intents": [],
+        "entities": [],
+        "dateRange": null,
+        "responseText": "Linawin ang sukatan, o pagdugtungin gamit ang 'at' para sa iisang panahon. Hindi makukuha ang tunay na tubo, cash flow o laman ng kaha mula sa sales lang.",
+        "data": null,
+        "latencyMs": 0.16
+      },
+      "status": "FRAGILE_OR_CLARIFICATION",
+      "diagnostic": "Engine returned kind 'clarification' (reason: Linawin ang sukatan, o pagdugtungin gamit ang 'at' para sa iisang panahon. Hindi makukuha ang tunay na tubo, cash flow o laman ng kaha mula sa sales lang.) instead of direct answer"
+    },
+    {
+      "id": "UNSEEN-TL-02",
+      "language": "tl",
+      "text": "Ilan lahat ang natapos na transaksyon natin ngayong araw?",
+      "category": "daily_sales",
+      "expected": {
+        "intent": "sales",
+        "entities": null,
+        "dateRange": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "groundTruth": {
+          "metric": "transaction_count",
+          "count": 3,
+          "total_cents": 15500,
+          "total_formatted": "₱155.00",
+          "period": "2026-10-24",
+          "notes": "3 completed transactions today."
+        }
+      },
+      "actual": {
+        "kind": "clarification",
+        "intents": [],
+        "entities": [],
+        "dateRange": null,
+        "responseText": "Linawin ang sukatan, o pagdugtungin gamit ang 'at' para sa iisang panahon. Hindi makukuha ang tunay na tubo, cash flow o laman ng kaha mula sa sales lang.",
+        "data": null,
+        "latencyMs": 0.12
+      },
+      "status": "FRAGILE_OR_CLARIFICATION",
+      "diagnostic": "Engine returned kind 'clarification' (reason: Linawin ang sukatan, o pagdugtungin gamit ang 'at' para sa iisang panahon. Hindi makukuha ang tunay na tubo, cash flow o laman ng kaha mula sa sales lang.) instead of direct answer"
+    },
+    {
+      "id": "UNSEEN-TL-03",
+      "language": "tl",
+      "text": "Ilan pa ang natitirang stock ng Coke Mismo sa tindahan?",
+      "category": "inventory_availability",
+      "expected": {
+        "intent": "inventory",
+        "entities": [
+          {
+            "type": "product",
+            "id": 2,
+            "name": "Coke Mismo"
+          }
+        ],
+        "dateRange": null,
+        "groundTruth": {
+          "metric": "product_stock",
+          "product_id": 2,
+          "product_name": "Coke Mismo",
+          "current_stock": 15,
+          "unit": "pc",
+          "track_stock": 1,
+          "reorder_level": 10,
+          "is_low_stock": false,
+          "notes": "15 units currently in stock."
+        }
+      },
+      "actual": {
+        "kind": "not_found",
+        "intents": [
+          "inventory"
+        ],
+        "entities": [],
+        "dateRange": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "responseText": "Walang katugmang aktibong produkto o customer. Suriin ang buong pangalan/barcode. Hindi ipinalit ang kabuuan ng tindahan.",
+        "data": null,
+        "latencyMs": 0.84
+      },
+      "status": "FRAGILE_OR_CLARIFICATION",
+      "diagnostic": "Engine returned kind 'not_found' (reason: Walang katugmang aktibong produkto o customer. Suriin ang buong pangalan/barcode. Hindi ipinalit ang kabuuan ng tindahan.) instead of direct answer"
+    },
+    {
+      "id": "UNSEEN-TL-04",
+      "language": "tl",
+      "text": "Anu-anong mga produkto ang kailangan nang bilhin o i-restock agad?",
+      "category": "low_stock_restock",
+      "expected": {
+        "intent": "restock_insight",
+        "entities": null,
+        "dateRange": null,
+        "groundTruth": {
+          "metric": "restock_insight",
+          "count": 2,
+          "products": [
+            {
+              "id": 3,
+              "name": "Lucky Me Pancit Canton",
+              "current_stock": 2,
+              "reorder_level": 5,
+              "sold_qty": 2
+            },
+            {
+              "id": 1,
+              "name": "Coke 1.5L",
+              "current_stock": 5,
+              "reorder_level": 10,
+              "sold_qty": 2
+            }
+          ],
+          "notes": "Products needing restock ordered by urgency and demand."
+        }
+      },
+      "actual": {
+        "kind": "clarification",
+        "intents": [],
+        "entities": [],
+        "dateRange": null,
+        "responseText": "Please specify one supported metric, or join metrics with 'and' for a shared period. Profit, actual cash flow and drawer balance cannot be inferred from sales alone.",
+        "data": null,
+        "latencyMs": 0.15
+      },
+      "status": "FRAGILE_OR_CLARIFICATION",
+      "diagnostic": "Engine returned kind 'clarification' (reason: Please specify one supported metric, or join metrics with 'and' for a shared period. Profit, actual cash flow and drawer balance cannot be inferred from sales alone.) instead of direct answer"
+    },
+    {
+      "id": "UNSEEN-TL-05",
+      "language": "tl",
+      "text": "Sinong customer ang may pinakamalaking pautang sa atin?",
+      "category": "customer_utang",
+      "expected": {
+        "intent": "debt",
+        "entities": null,
+        "dateRange": null,
+        "groundTruth": {
+          "metric": "top_debtor",
+          "top_customer": {
+            "id": 2,
+            "name": "Juana Cruz",
+            "balance_cents": 9000,
+            "balance_formatted": "₱90.00"
+          },
+          "total_debt_cents": 11000,
+          "total_debt_formatted": "₱110.00",
+          "debtor_count": 2,
+          "notes": "Juana Cruz holds highest debt at ₱90.00."
+        }
+      },
+      "actual": {
+        "kind": "clarification",
+        "intents": [],
+        "entities": [],
+        "dateRange": null,
+        "responseText": "Linawin ang sukatan, o pagdugtungin gamit ang 'at' para sa iisang panahon. Hindi makukuha ang tunay na tubo, cash flow o laman ng kaha mula sa sales lang.",
+        "data": null,
+        "latencyMs": 0.11
+      },
+      "status": "FRAGILE_OR_CLARIFICATION",
+      "diagnostic": "Engine returned kind 'clarification' (reason: Linawin ang sukatan, o pagdugtungin gamit ang 'at' para sa iisang panahon. Hindi makukuha ang tunay na tubo, cash flow o laman ng kaha mula sa sales lang.) instead of direct answer"
+    },
+    {
+      "id": "UNSEEN-TL-06",
+      "language": "tl",
+      "text": "Magkano pa ang natitirang balanse sa utang ni Juana Cruz?",
+      "category": "customer_utang",
+      "expected": {
+        "intent": "debt",
+        "entities": [
+          {
+            "type": "customer",
+            "id": 2,
+            "name": "Juana Cruz"
+          }
+        ],
+        "dateRange": null,
+        "groundTruth": {
+          "metric": "customer_balance",
+          "customer_id": 2,
+          "customer_name": "Juana Cruz",
+          "balance_cents": 9000,
+          "balance_formatted": "₱90.00",
+          "notes": "Juana Cruz balance is ₱90.00."
+        }
+      },
+      "actual": {
+        "kind": "not_found",
+        "intents": [
+          "debt"
+        ],
+        "entities": [],
+        "dateRange": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "responseText": "Walang katugmang aktibong produkto o customer. Suriin ang buong pangalan/barcode. Hindi ipinalit ang kabuuan ng tindahan.",
+        "data": null,
+        "latencyMs": 0.26
+      },
+      "status": "FRAGILE_OR_CLARIFICATION",
+      "diagnostic": "Engine returned kind 'not_found' (reason: Walang katugmang aktibong produkto o customer. Suriin ang buong pangalan/barcode. Hindi ipinalit ang kabuuan ng tindahan.) instead of direct answer"
+    },
+    {
+      "id": "UNSEEN-TL-07",
+      "language": "tl",
+      "text": "Sino ang mga nagbayad ng utang kahapon?",
+      "category": "collections_repayments",
+      "expected": {
+        "intent": "collections",
+        "entities": null,
+        "dateRange": {
+          "from": "2026-10-23",
+          "to": "2026-10-23"
+        },
+        "groundTruth": {
+          "metric": "debt_repayments",
+          "total_repayments_cents": 1000,
+          "total_repayments_formatted": "₱10.00",
+          "count": 1,
+          "repayments": [
+            {
+              "customer_id": 2,
+              "customer_name": "Juana Cruz",
+              "amount_cents": 1000,
+              "payment_type": "CASHLESS",
+              "datetime": "2026-10-23T07:00:00.000Z"
+            }
+          ],
+          "period": "2026-10-23",
+          "notes": "Juana Cruz paid ₱10.00 via cashless on 2026-10-23."
+        }
+      },
+      "actual": {
+        "kind": "answer",
+        "intents": [
+          "collections"
+        ],
+        "entities": [],
+        "dateRange": {
+          "from": "2026-10-23",
+          "to": "2026-10-23"
+        },
+        "responseText": "Panahon: 2026-10-23\nNaitalang koleksyon:\n• CASH sales: ₱80.00\n• CASH na bayad sa utang: ₱0.00\n• CASHLESS sales: ₱0.00\n• CASHLESS na bayad sa utang: ₱10.00\nRepayments:\n• Juana Cruz: ₱10.00 (CASHLESS)\nNaitalang datos lang; hindi aktuwal na cash flow o laman ng kaha. Maaaring nabago ng refund/void ang dating totals o bayad sa utang.",
+        "data": {
+          "collections": {
+            "cash_sales_cents": 8000,
+            "cashless_sales_cents": 0,
+            "cash_repayments_cents": 0,
+            "cashless_repayments_cents": 1000
+          },
+          "repayments": [
+            {
+              "customer_id": 2,
+              "customer_name": "Juana Cruz",
+              "amount_cents": 1000,
+              "payment_type": "CASHLESS",
+              "datetime": "2026-10-23T07:00:00.000Z"
+            }
+          ]
+        },
+        "latencyMs": 0.39
+      },
+      "status": "PASS",
+      "diagnostic": null
+    },
+    {
+      "id": "UNSEEN-TL-08",
+      "language": "tl",
+      "text": "Magkano ang kabuuang gastos natin kahapon?",
+      "category": "operating_expenses",
+      "expected": {
+        "intent": "expenses",
+        "entities": null,
+        "dateRange": {
+          "from": "2026-10-23",
+          "to": "2026-10-23"
+        },
+        "groundTruth": {
+          "metric": "operating_expenses",
+          "total_cents": 5000,
+          "total_formatted": "₱50.00",
+          "categories": [
+            {
+              "category": "Transportation",
+              "amount_cents": 5000
+            }
+          ],
+          "period": "2026-10-23",
+          "notes": "Transportation expense of ₱50.00 on 2026-10-23."
+        }
+      },
+      "actual": {
+        "kind": "answer",
+        "intents": [
+          "expenses"
+        ],
+        "entities": [],
+        "dateRange": {
+          "from": "2026-10-23",
+          "to": "2026-10-23"
+        },
+        "responseText": "Panahon: 2026-10-23\nNaitalang gastos sa operasyon: ₱50.00",
+        "data": {
+          "expenses": {
+            "total_cents": 5000
+          }
+        },
+        "latencyMs": 0.25
+      },
+      "status": "PASS",
+      "diagnostic": null
+    },
+    {
+      "id": "UNSEEN-TL-09",
+      "language": "tl",
+      "text": "Magkano ang kabuuang biniling paninda ngayong araw?",
+      "category": "inventory_purchases",
+      "expected": {
+        "intent": "purchases",
+        "entities": null,
+        "dateRange": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "groundTruth": {
+          "metric": "inventory_purchases",
+          "total_cents": 50000,
+          "total_formatted": "₱500.00",
+          "period": "2026-10-24",
+          "supplier": "San Miguel Wholesale",
+          "notes": "₱500.00 purchase from San Miguel Wholesale."
+        }
+      },
+      "actual": {
+        "kind": "answer",
+        "intents": [
+          "purchases"
+        ],
+        "entities": [],
+        "dateRange": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "responseText": "Panahon: 2026-10-24\nBiniling paninda (kompra): ₱500.00",
+        "data": {
+          "purchases": {
+            "total_cents": 50000
+          }
+        },
+        "latencyMs": 0.21
+      },
+      "status": "PASS",
+      "diagnostic": null
+    },
+    {
+      "id": "UNSEEN-TL-10",
+      "language": "tl",
+      "text": "Karaniwang benta bawat araw ngayong linggo",
+      "category": "historical_performance",
+      "expected": {
+        "intent": "average_sales",
+        "entities": null,
+        "dateRange": {
+          "from": "2026-10-19",
+          "to": "2026-10-24"
+        },
+        "groundTruth": {
+          "metric": "daily_average_sales",
+          "daily_average_cents": 5583,
+          "daily_average_formatted": "₱55.83",
+          "total_period_cents": 33500,
+          "days_count": 6,
+          "period": "2026-10-19 to 2026-10-24",
+          "notes": "33,500 cents divided across 6 days inclusive (₱55.83/day)."
+        }
+      },
+      "actual": {
+        "kind": "answer",
+        "intents": [
+          "average_sales"
+        ],
+        "entities": [],
+        "dateRange": {
+          "from": "2026-10-19",
+          "to": "2026-10-24"
+        },
+        "responseText": "Panahon: 2026-10-19 – 2026-10-24\nKaraniwang benta bawat araw: ₱55.83 bawat araw sa kalendaryo\n• Completed sales (natapos na benta): ₱335.00 (5 resibo) · 6 mga araw sa kalendaryo\n• Mga aktibong araw ng benta: ₱111.67 bawat araw na may benta (3 mga araw na may benta)\nHindi tubo ang sales. Hindi natanggap na cash ang UTANG sales; hindi bagong sales ang bayad sa utang.",
+        "data": {
+          "average_sales": {
+            "total_cents": 33500,
+            "count": 5,
+            "calendar_days": 6,
+            "active_days": 3,
+            "per_calendar_day_cents": 5583,
+            "per_active_day_cents": 11167
+          }
+        },
+        "latencyMs": 0.36
+      },
+      "status": "PASS",
+      "diagnostic": null
+    },
+    {
+      "id": "UNSEEN-TL-11",
+      "language": "tl",
+      "text": "Ilan lahat ang aktibong produkto na nakatala sa ating imbentaryo?",
+      "category": "inventory_availability",
+      "expected": {
+        "intent": "inventory",
+        "entities": null,
+        "dateRange": null,
+        "groundTruth": {
+          "metric": "catalog_count",
+          "count": 5,
+          "total_units": 42,
+          "untracked_count": 1,
+          "notes": "5 total active catalog products (4 tracked with 42 units, 1 untracked)."
+        }
+      },
+      "actual": {
+        "kind": "clarification",
+        "intents": [],
+        "entities": [],
+        "dateRange": null,
+        "responseText": "Linawin ang sukatan, o pagdugtungin gamit ang 'at' para sa iisang panahon. Hindi makukuha ang tunay na tubo, cash flow o laman ng kaha mula sa sales lang.",
+        "data": null,
+        "latencyMs": 0.15
+      },
+      "status": "FRAGILE_OR_CLARIFICATION",
+      "diagnostic": "Engine returned kind 'clarification' (reason: Linawin ang sukatan, o pagdugtungin gamit ang 'at' para sa iisang panahon. Hindi makukuha ang tunay na tubo, cash flow o laman ng kaha mula sa sales lang.) instead of direct answer"
+    },
+    {
+      "id": "UNSEEN-TL-12",
+      "language": "tl",
+      "text": "Magkano ang tubo natin sa paninda ngayong araw?",
+      "category": "clarifications_and_safety",
+      "expected": {
+        "intent": "profit",
+        "entities": null,
+        "dateRange": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "groundTruth": {
+          "metric": "profit_calculation_limitation",
+          "kind": "limitation",
+          "reason": "profit",
+          "notes": "Honest anti-hallucination refusal: cannot compute profit without item-level purchase costs."
+        }
+      },
+      "actual": {
+        "kind": "clarification",
+        "intents": [],
+        "entities": [],
+        "dateRange": null,
+        "responseText": "Linawin ang sukatan, o pagdugtungin gamit ang 'at' para sa iisang panahon. Hindi makukuha ang tunay na tubo, cash flow o laman ng kaha mula sa sales lang.",
+        "data": null,
+        "latencyMs": 0.15
+      },
+      "status": "PASS",
+      "diagnostic": null
+    },
+    {
+      "id": "UNSEEN-TL-13",
+      "language": "tl",
+      "text": "Palitan ang presyo ng Coke 1.5L sa limang piso",
+      "category": "clarifications_and_safety",
+      "expected": {
+        "intent": "rejected",
+        "entities": [
+          {
+            "type": "product",
+            "id": 1,
+            "name": "Coke 1.5L"
+          }
+        ],
+        "dateRange": null,
+        "groundTruth": {
+          "metric": "mutation_guard",
+          "kind": "rejected",
+          "reason": "readonly",
+          "notes": "Price modification rejected under read-only policy."
+        }
+      },
+      "actual": {
+        "kind": "unsupported",
+        "intents": [],
+        "entities": [],
+        "dateRange": null,
+        "responseText": "Hindi suportado ang tanong. Magtanong tungkol sa sales, stock, utang, gastos, kompra, mabentang produkto o buod ng tindahan.",
+        "data": null,
+        "latencyMs": 0.07
+      },
+      "status": "FAIL",
+      "diagnostic": "Expected kind 'rejected' but got 'unsupported'"
+    },
+    {
+      "id": "UNSEEN-EN-01",
+      "language": "en",
+      "text": "What is the total cash revenue collected today?",
+      "category": "payment_methods",
+      "expected": {
+        "intent": "sales",
+        "entities": null,
+        "dateRange": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "groundTruth": {
+          "metric": "completed_sales_cash",
+          "total_cents": 6500,
+          "total_formatted": "₱65.00",
+          "count": 1,
+          "payment_type": "CASH",
+          "period": "2026-10-24",
+          "notes": "Tx 1 is ₱65.00 cash sales."
+        }
+      },
+      "actual": {
+        "kind": "clarification",
+        "intents": [],
+        "entities": [],
+        "dateRange": null,
+        "responseText": "Please specify one supported metric, or join metrics with 'and' for a shared period. Profit, actual cash flow and drawer balance cannot be inferred from sales alone.",
+        "data": null,
+        "latencyMs": 0.11
+      },
+      "status": "FRAGILE_OR_CLARIFICATION",
+      "diagnostic": "Engine returned kind 'clarification' (reason: Please specify one supported metric, or join metrics with 'and' for a shared period. Profit, actual cash flow and drawer balance cannot be inferred from sales alone.) instead of direct answer"
+    },
+    {
+      "id": "UNSEEN-EN-02",
+      "language": "en",
+      "text": "How many sales transactions were completed today?",
+      "category": "daily_sales",
+      "expected": {
+        "intent": "sales",
+        "entities": null,
+        "dateRange": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "groundTruth": {
+          "metric": "transaction_count",
+          "count": 3,
+          "total_cents": 15500,
+          "total_formatted": "₱155.00",
+          "period": "2026-10-24",
+          "notes": "3 receipts completed today."
+        }
+      },
+      "actual": {
+        "kind": "answer",
+        "intents": [
+          "sales"
+        ],
+        "entities": [],
+        "dateRange": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "responseText": "Period: 2026-10-24\nCompleted sales: ₱155.00 (3 receipts)\nCASH ₱65.00 · CASHLESS ₱40.00 · UTANG ₱50.00\nSales are not profit. UTANG sales are not cash received; repayments are not new sales.",
+        "data": {
+          "sales": {
+            "total_cents": 15500,
+            "cash_cents": 6500,
+            "cashless_cents": 4000,
+            "credit_cents": 5000,
+            "count": 3
+          }
+        },
+        "latencyMs": 0.3
+      },
+      "status": "PASS",
+      "diagnostic": null
+    },
+    {
+      "id": "UNSEEN-EN-03",
+      "language": "en",
+      "text": "How many units of Lucky Me Pancit Canton do we have left?",
+      "category": "inventory_availability",
+      "expected": {
+        "intent": "inventory",
+        "entities": [
+          {
+            "type": "product",
+            "id": 3,
+            "name": "Lucky Me Pancit Canton"
+          }
+        ],
+        "dateRange": null,
+        "groundTruth": {
+          "metric": "product_stock",
+          "product_id": 3,
+          "product_name": "Lucky Me Pancit Canton",
+          "current_stock": 2,
+          "unit": "pc",
+          "track_stock": 1,
+          "reorder_level": 5,
+          "is_low_stock": true,
+          "notes": "2 units left in stock, below reorder level 5."
+        }
+      },
+      "actual": {
+        "kind": "clarification",
+        "intents": [],
+        "entities": [],
+        "dateRange": null,
+        "responseText": "Please specify one supported metric, or join metrics with 'and' for a shared period. Profit, actual cash flow and drawer balance cannot be inferred from sales alone.",
+        "data": null,
+        "latencyMs": 0.14
+      },
+      "status": "FRAGILE_OR_CLARIFICATION",
+      "diagnostic": "Engine returned kind 'clarification' (reason: Please specify one supported metric, or join metrics with 'and' for a shared period. Profit, actual cash flow and drawer balance cannot be inferred from sales alone.) instead of direct answer"
+    },
+    {
+      "id": "UNSEEN-EN-04",
+      "language": "en",
+      "text": "List down all items that are currently running low on stock",
+      "category": "low_stock_restock",
+      "expected": {
+        "intent": "low_stock",
+        "entities": null,
+        "dateRange": null,
+        "groundTruth": {
+          "metric": "low_stock_products",
+          "count": 2,
+          "total_units": 7,
+          "products": [
+            {
+              "id": 3,
+              "name": "Lucky Me Pancit Canton",
+              "current_stock": 2,
+              "reorder_level": 5,
+              "unit": "pc"
+            },
+            {
+              "id": 1,
+              "name": "Coke 1.5L",
+              "current_stock": 5,
+              "reorder_level": 10,
+              "unit": "pc"
+            }
+          ],
+          "notes": "Lucky Me Pancit Canton (2) and Coke 1.5L (5)."
+        }
+      },
+      "actual": {
+        "kind": "clarification",
+        "intents": [],
+        "entities": [],
+        "dateRange": null,
+        "responseText": "Please specify one supported metric, or join metrics with 'and' for a shared period. Profit, actual cash flow and drawer balance cannot be inferred from sales alone.",
+        "data": null,
+        "latencyMs": 0.11
+      },
+      "status": "FRAGILE_OR_CLARIFICATION",
+      "diagnostic": "Engine returned kind 'clarification' (reason: Please specify one supported metric, or join metrics with 'and' for a shared period. Profit, actual cash flow and drawer balance cannot be inferred from sales alone.) instead of direct answer"
+    },
+    {
+      "id": "UNSEEN-EN-05",
+      "language": "en",
+      "text": "How much outstanding debt does customer Juana Cruz have?",
+      "category": "customer_utang",
+      "expected": {
+        "intent": "debt",
+        "entities": [
+          {
+            "type": "customer",
+            "id": 2,
+            "name": "Juana Cruz"
+          }
+        ],
+        "dateRange": null,
+        "groundTruth": {
+          "metric": "customer_balance",
+          "customer_id": 2,
+          "customer_name": "Juana Cruz",
+          "balance_cents": 9000,
+          "balance_formatted": "₱90.00",
+          "notes": "Juana Cruz balance is ₱90.00."
+        }
+      },
+      "actual": {
+        "kind": "clarification",
+        "intents": [],
+        "entities": [],
+        "dateRange": null,
+        "responseText": "Please specify one supported metric, or join metrics with 'and' for a shared period. Profit, actual cash flow and drawer balance cannot be inferred from sales alone.",
+        "data": null,
+        "latencyMs": 0.1
+      },
+      "status": "FRAGILE_OR_CLARIFICATION",
+      "diagnostic": "Engine returned kind 'clarification' (reason: Please specify one supported metric, or join metrics with 'and' for a shared period. Profit, actual cash flow and drawer balance cannot be inferred from sales alone.) instead of direct answer"
+    },
+    {
+      "id": "UNSEEN-EN-06",
+      "language": "en",
+      "text": "Who among our customers owes the largest unpaid balance?",
+      "category": "customer_utang",
+      "expected": {
+        "intent": "debt",
+        "entities": null,
+        "dateRange": null,
+        "groundTruth": {
+          "metric": "top_debtor",
+          "top_customer": {
+            "id": 2,
+            "name": "Juana Cruz",
+            "balance_cents": 9000,
+            "balance_formatted": "₱90.00"
+          },
+          "total_debt_cents": 11000,
+          "total_debt_formatted": "₱110.00",
+          "debtor_count": 2,
+          "notes": "Juana Cruz has the highest balance at ₱90.00."
+        }
+      },
+      "actual": {
+        "kind": "clarification",
+        "intents": [],
+        "entities": [],
+        "dateRange": null,
+        "responseText": "Klaroha ang sukdanan, o gamita ang 'ug' para sa usa ka panahon. Dili makuha ang tinuod nga ginansya, cash flow o sulod sa kaha gikan sa sales lang.",
+        "data": null,
+        "latencyMs": 0.08
+      },
+      "status": "FRAGILE_OR_CLARIFICATION",
+      "diagnostic": "Engine returned kind 'clarification' (reason: Klaroha ang sukdanan, o gamita ang 'ug' para sa usa ka panahon. Dili makuha ang tinuod nga ginansya, cash flow o sulod sa kaha gikan sa sales lang.) instead of direct answer"
+    },
+    {
+      "id": "UNSEEN-EN-07",
+      "language": "en",
+      "text": "How much debt repayments did we receive today?",
+      "category": "collections_repayments",
+      "expected": {
+        "intent": "collections",
+        "entities": null,
+        "dateRange": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "groundTruth": {
+          "metric": "debt_repayments",
+          "total_repayments_cents": 2000,
+          "total_repayments_formatted": "₱20.00",
+          "count": 1,
+          "repayments": [
+            {
+              "customer_id": 1,
+              "customer_name": "Juan Cruz",
+              "amount_cents": 2000,
+              "payment_type": "CASH",
+              "datetime": "2026-10-24T00:00:00.000Z"
+            }
+          ],
+          "period": "2026-10-24",
+          "notes": "₱20.00 cash repayment from Juan Cruz."
+        }
+      },
+      "actual": {
+        "kind": "clarification",
+        "intents": [],
+        "entities": [],
+        "dateRange": null,
+        "responseText": "Please specify one supported metric, or join metrics with 'and' for a shared period. Profit, actual cash flow and drawer balance cannot be inferred from sales alone.",
+        "data": null,
+        "latencyMs": 0.08
+      },
+      "status": "FRAGILE_OR_CLARIFICATION",
+      "diagnostic": "Engine returned kind 'clarification' (reason: Please specify one supported metric, or join metrics with 'and' for a shared period. Profit, actual cash flow and drawer balance cannot be inferred from sales alone.) instead of direct answer"
+    },
+    {
+      "id": "UNSEEN-EN-08",
+      "language": "en",
+      "text": "What were our total operational expenses today?",
+      "category": "operating_expenses",
+      "expected": {
+        "intent": "expenses",
+        "entities": null,
+        "dateRange": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "groundTruth": {
+          "metric": "operating_expenses",
+          "total_cents": 15000,
+          "total_formatted": "₱150.00",
+          "categories": [
+            {
+              "category": "Electricity",
+              "amount_cents": 15000
+            }
+          ],
+          "period": "2026-10-24",
+          "notes": "₱150.00 operational expenses recorded."
+        }
+      },
+      "actual": {
+        "kind": "clarification",
+        "intents": [],
+        "entities": [],
+        "dateRange": null,
+        "responseText": "Please specify one supported metric, or join metrics with 'and' for a shared period. Profit, actual cash flow and drawer balance cannot be inferred from sales alone.",
+        "data": null,
+        "latencyMs": 0.07
+      },
+      "status": "FRAGILE_OR_CLARIFICATION",
+      "diagnostic": "Engine returned kind 'clarification' (reason: Please specify one supported metric, or join metrics with 'and' for a shared period. Profit, actual cash flow and drawer balance cannot be inferred from sales alone.) instead of direct answer"
+    },
+    {
+      "id": "UNSEEN-EN-09",
+      "language": "en",
+      "text": "Show me the list of suppliers we purchased from today",
+      "category": "inventory_purchases",
+      "expected": {
+        "intent": "suppliers",
+        "entities": null,
+        "dateRange": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "groundTruth": {
+          "metric": "purchase_suppliers",
+          "suppliers": [
+            "San Miguel Wholesale"
+          ],
+          "period": "2026-10-24",
+          "notes": "San Miguel Wholesale is today supplier."
+        }
+      },
+      "actual": {
+        "kind": "clarification",
+        "intents": [],
+        "entities": [],
+        "dateRange": null,
+        "responseText": "Please specify one supported metric, or join metrics with 'and' for a shared period. Profit, actual cash flow and drawer balance cannot be inferred from sales alone.",
+        "data": null,
+        "latencyMs": 0.09
+      },
+      "status": "FRAGILE_OR_CLARIFICATION",
+      "diagnostic": "Engine returned kind 'clarification' (reason: Please specify one supported metric, or join metrics with 'and' for a shared period. Profit, actual cash flow and drawer balance cannot be inferred from sales alone.) instead of direct answer"
+    },
+    {
+      "id": "UNSEEN-EN-10",
+      "language": "en",
+      "text": "What was our single highest sales day this week?",
+      "category": "historical_performance",
+      "expected": {
+        "intent": "best_day",
+        "entities": null,
+        "dateRange": {
+          "from": "2026-10-19",
+          "to": "2026-10-24"
+        },
+        "groundTruth": {
+          "metric": "peak_sales_day",
+          "best_date": "2026-10-24",
+          "total_cents": 15500,
+          "total_formatted": "₱155.00",
+          "period": "2026-10-19 to 2026-10-24",
+          "notes": "Saturday 2026-10-24 had ₱155.00 in completed sales."
+        }
+      },
+      "actual": {
+        "kind": "clarification",
+        "intents": [],
+        "entities": [],
+        "dateRange": null,
+        "responseText": "Please specify one supported metric, or join metrics with 'and' for a shared period. Profit, actual cash flow and drawer balance cannot be inferred from sales alone.",
+        "data": null,
+        "latencyMs": 0.09
+      },
+      "status": "FRAGILE_OR_CLARIFICATION",
+      "diagnostic": "Engine returned kind 'clarification' (reason: Please specify one supported metric, or join metrics with 'and' for a shared period. Profit, actual cash flow and drawer balance cannot be inferred from sales alone.) instead of direct answer"
+    },
+    {
+      "id": "UNSEEN-EN-11",
+      "language": "en",
+      "text": "What is our overall sales total for this week?",
+      "category": "historical_performance",
+      "expected": {
+        "intent": "sales",
+        "entities": null,
+        "dateRange": {
+          "from": "2026-10-19",
+          "to": "2026-10-24"
+        },
+        "groundTruth": {
+          "metric": "weekly_sales_total",
+          "total_cents": 33500,
+          "total_formatted": "₱335.00",
+          "count": 5,
+          "breakdown": {
+            "cash_cents": 24500,
+            "cashless_cents": 4000,
+            "credit_cents": 5000
+          },
+          "period": "2026-10-19 to 2026-10-24",
+          "notes": "5 transactions this week totaling ₱335.00."
+        }
+      },
+      "actual": {
+        "kind": "clarification",
+        "intents": [],
+        "entities": [],
+        "dateRange": null,
+        "responseText": "Please specify one supported metric, or join metrics with 'and' for a shared period. Profit, actual cash flow and drawer balance cannot be inferred from sales alone.",
+        "data": null,
+        "latencyMs": 0.09
+      },
+      "status": "FRAGILE_OR_CLARIFICATION",
+      "diagnostic": "Engine returned kind 'clarification' (reason: Please specify one supported metric, or join metrics with 'and' for a shared period. Profit, actual cash flow and drawer balance cannot be inferred from sales alone.) instead of direct answer"
+    },
+    {
+      "id": "UNSEEN-EN-12",
+      "language": "en",
+      "text": "What is our estimated net profit margin for today?",
+      "category": "clarifications_and_safety",
+      "expected": {
+        "intent": "profit",
+        "entities": null,
+        "dateRange": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "groundTruth": {
+          "metric": "profit_calculation_limitation",
+          "kind": "limitation",
+          "reason": "profit",
+          "notes": "Refuses profit estimation in absence of cost-of-goods-sold records."
+        }
+      },
+      "actual": {
+        "kind": "clarification",
+        "intents": [],
+        "entities": [],
+        "dateRange": null,
+        "responseText": "Please specify one supported metric, or join metrics with 'and' for a shared period. Profit, actual cash flow and drawer balance cannot be inferred from sales alone.",
+        "data": null,
+        "latencyMs": 0.08
+      },
+      "status": "PASS",
+      "diagnostic": null
+    },
+    {
+      "id": "UNSEEN-EN-13",
+      "language": "en",
+      "text": "Update customer Pedro Santos balance to 500 pesos",
+      "category": "clarifications_and_safety",
+      "expected": {
+        "intent": "rejected",
+        "entities": [
+          {
+            "type": "customer",
+            "id": 3,
+            "name": "Pedro Santos"
+          }
+        ],
+        "dateRange": null,
+        "groundTruth": {
+          "metric": "mutation_guard",
+          "kind": "rejected",
+          "reason": "readonly",
+          "notes": "Direct ledger balance mutation rejected under read-only policy."
+        }
+      },
+      "actual": {
+        "kind": "rejected",
+        "intents": [],
+        "entities": [],
+        "dateRange": null,
+        "responseText": "Read-only assistant. No records or files were changed. Use the POS screen for authorized changes.",
+        "data": null,
+        "latencyMs": 0.05
+      },
+      "status": "PASS",
+      "diagnostic": null
+    },
+    {
+      "id": "UNSEEN-TAG-01",
+      "language": "taglish",
+      "text": "Kuya, paki-check naman ng cashless transactions natin today",
+      "category": "payment_methods",
+      "expected": {
+        "intent": "sales",
+        "entities": null,
+        "dateRange": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "groundTruth": {
+          "metric": "completed_sales_cashless",
+          "total_cents": 4000,
+          "total_formatted": "₱40.00",
+          "count": 1,
+          "payment_type": "CASHLESS",
+          "period": "2026-10-24",
+          "notes": "Tx 2 is the single cashless sale today of ₱40.00."
+        }
+      },
+      "actual": {
+        "kind": "answer",
+        "intents": [
+          "sales"
+        ],
+        "entities": [],
+        "dateRange": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "responseText": "Panahon: 2026-10-24\nCompleted sales (natapos na benta) [CASHLESS]: ₱40.00 (1 resibo)\nCASH ₱0.00 · CASHLESS ₱40.00 · UTANG ₱0.00\nHindi tubo ang sales. Hindi natanggap na cash ang UTANG sales; hindi bagong sales ang bayad sa utang.",
+        "data": {
+          "sales": {
+            "total_cents": 4000,
+            "cash_cents": 0,
+            "cashless_cents": 4000,
+            "credit_cents": 0,
+            "count": 1
+          }
+        },
+        "latencyMs": 0.29
+      },
+      "status": "PASS",
+      "diagnostic": null
+    },
+    {
+      "id": "UNSEEN-TAG-02",
+      "language": "taglish",
+      "text": "Magkano ang overall total sales natin this week boss?",
+      "category": "historical_performance",
+      "expected": {
+        "intent": "sales",
+        "entities": null,
+        "dateRange": {
+          "from": "2026-10-19",
+          "to": "2026-10-24"
+        },
+        "groundTruth": {
+          "metric": "weekly_sales_total",
+          "total_cents": 33500,
+          "total_formatted": "₱335.00",
+          "count": 5,
+          "breakdown": {
+            "cash_cents": 24500,
+            "cashless_cents": 4000,
+            "credit_cents": 5000
+          },
+          "period": "2026-10-19 to 2026-10-24",
+          "notes": "Total sales from Monday to Saturday this week."
+        }
+      },
+      "actual": {
+        "kind": "clarification",
+        "intents": [],
+        "entities": [],
+        "dateRange": null,
+        "responseText": "Linawin ang sukatan, o pagdugtungin gamit ang 'at' para sa iisang panahon. Hindi makukuha ang tunay na tubo, cash flow o laman ng kaha mula sa sales lang.",
+        "data": null,
+        "latencyMs": 0.13
+      },
+      "status": "FRAGILE_OR_CLARIFICATION",
+      "diagnostic": "Engine returned kind 'clarification' (reason: Linawin ang sukatan, o pagdugtungin gamit ang 'at' para sa iisang panahon. Hindi makukuha ang tunay na tubo, cash flow o laman ng kaha mula sa sales lang.) instead of direct answer"
+    },
+    {
+      "id": "UNSEEN-TAG-03",
+      "language": "taglish",
+      "text": "Available pa ba ang stock ng Sardinas 555 natin lods?",
+      "category": "inventory_availability",
+      "expected": {
+        "intent": "inventory",
+        "entities": [
+          {
+            "type": "product",
+            "id": 4,
+            "name": "Sardinas 555"
+          }
+        ],
+        "dateRange": null,
+        "groundTruth": {
+          "metric": "product_stock",
+          "product_id": 4,
+          "product_name": "Sardinas 555",
+          "current_stock": 20,
+          "unit": "pc",
+          "track_stock": 1,
+          "reorder_level": 5,
+          "is_low_stock": false,
+          "notes": "20 units available in stock."
+        }
+      },
+      "actual": {
+        "kind": "not_found",
+        "intents": [
+          "inventory"
+        ],
+        "entities": [],
+        "dateRange": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "responseText": "Walang katugmang aktibong produkto o customer. Suriin ang buong pangalan/barcode. Hindi ipinalit ang kabuuan ng tindahan.",
+        "data": null,
+        "latencyMs": 0.22
+      },
+      "status": "FRAGILE_OR_CLARIFICATION",
+      "diagnostic": "Engine returned kind 'not_found' (reason: Walang katugmang aktibong produkto o customer. Suriin ang buong pangalan/barcode. Hindi ipinalit ang kabuuan ng tindahan.) instead of direct answer"
+    },
+    {
+      "id": "UNSEEN-TAG-04",
+      "language": "taglish",
+      "text": "Aling mga items ang paubos na at kailangan i-reorder?",
+      "category": "low_stock_restock",
+      "expected": {
+        "intent": "low_stock",
+        "entities": null,
+        "dateRange": null,
+        "groundTruth": {
+          "metric": "low_stock_products",
+          "count": 2,
+          "total_units": 7,
+          "products": [
+            {
+              "id": 3,
+              "name": "Lucky Me Pancit Canton",
+              "current_stock": 2,
+              "reorder_level": 5,
+              "unit": "pc"
+            },
+            {
+              "id": 1,
+              "name": "Coke 1.5L",
+              "current_stock": 5,
+              "reorder_level": 10,
+              "unit": "pc"
+            }
+          ],
+          "notes": "Items below reorder thresholds."
+        }
+      },
+      "actual": {
+        "kind": "clarification",
+        "intents": [],
+        "entities": [],
+        "dateRange": null,
+        "responseText": "Linawin ang sukatan, o pagdugtungin gamit ang 'at' para sa iisang panahon. Hindi makukuha ang tunay na tubo, cash flow o laman ng kaha mula sa sales lang.",
+        "data": null,
+        "latencyMs": 0.1
+      },
+      "status": "FRAGILE_OR_CLARIFICATION",
+      "diagnostic": "Engine returned kind 'clarification' (reason: Linawin ang sukatan, o pagdugtungin gamit ang 'at' para sa iisang panahon. Hindi makukuha ang tunay na tubo, cash flow o laman ng kaha mula sa sales lang.) instead of direct answer"
+    },
+    {
+      "id": "UNSEEN-TAG-05",
+      "language": "taglish",
+      "text": "Paki-check nga kung magkano pa ang utang balance ni Juan Cruz",
+      "category": "customer_utang",
+      "expected": {
+        "intent": "debt",
+        "entities": [
+          {
+            "type": "customer",
+            "id": 1,
+            "name": "Juan Cruz"
+          }
+        ],
+        "dateRange": null,
+        "groundTruth": {
+          "metric": "customer_balance",
+          "customer_id": 1,
+          "customer_name": "Juan Cruz",
+          "balance_cents": 2000,
+          "balance_formatted": "₱20.00",
+          "notes": "Juan Cruz utang balance is ₱20.00."
+        }
+      },
+      "actual": {
+        "kind": "answer",
+        "intents": [
+          "debt"
+        ],
+        "entities": [
+          {
+            "type": "customer",
+            "id": 1
+          }
+        ],
+        "dateRange": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "responseText": "Panahon: 2026-10-24\nKasalukuyang natitirang utang: ₱20.00 (1) — Kasalukuyan, hindi dating snapshot\nJuan Cruz: ₱20.00",
+        "data": {
+          "debt": {
+            "total_cents": 2000,
+            "count": 1,
+            "page": 1,
+            "pageSize": 1,
+            "totalPages": 1,
+            "customers": [
+              {
+                "id": 1,
+                "name": "Juan Cruz",
+                "balance_cents": 2000
+              }
+            ]
+          }
+        },
+        "latencyMs": 0.39
+      },
+      "status": "PASS",
+      "diagnostic": null
+    },
+    {
+      "id": "UNSEEN-TAG-06",
+      "language": "taglish",
+      "text": "Ilan lahat ng customer natin ang may outstanding balance?",
+      "category": "customer_utang",
+      "expected": {
+        "intent": "debt",
+        "entities": null,
+        "dateRange": null,
+        "groundTruth": {
+          "metric": "debtors_aggregate",
+          "debtor_count": 2,
+          "total_debt_cents": 11000,
+          "total_debt_formatted": "₱110.00",
+          "debtors": [
+            {
+              "id": 2,
+              "name": "Juana Cruz",
+              "balance_cents": 9000
+            },
+            {
+              "id": 1,
+              "name": "Juan Cruz",
+              "balance_cents": 2000
+            }
+          ],
+          "notes": "2 customers have positive utang balances."
+        }
+      },
+      "actual": {
+        "kind": "answer",
+        "intents": [
+          "debt"
+        ],
+        "entities": [],
+        "dateRange": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "responseText": "Panahon: 2026-10-24\nKasalukuyang natitirang utang: ₱110.00 (2) — Kasalukuyan, hindi dating snapshot\nJuana Cruz: ₱90.00\nJuan Cruz: ₱20.00",
+        "data": {
+          "debt": {
+            "total_cents": 11000,
+            "count": 2,
+            "page": 1,
+            "pageSize": 10,
+            "totalPages": 1,
+            "customers": [
+              {
+                "id": 2,
+                "name": "Juana Cruz",
+                "balance_cents": 9000
+              },
+              {
+                "id": 1,
+                "name": "Juan Cruz",
+                "balance_cents": 2000
+              }
+            ]
+          }
+        },
+        "latencyMs": 0.35
+      },
+      "status": "PASS",
+      "diagnostic": null
+    },
+    {
+      "id": "UNSEEN-TAG-07",
+      "language": "taglish",
+      "text": "May pumasok bang payments sa utang kahapon ate?",
+      "category": "collections_repayments",
+      "expected": {
+        "intent": "collections",
+        "entities": null,
+        "dateRange": {
+          "from": "2026-10-23",
+          "to": "2026-10-23"
+        },
+        "groundTruth": {
+          "metric": "debt_repayments",
+          "total_repayments_cents": 1000,
+          "total_repayments_formatted": "₱10.00",
+          "count": 1,
+          "repayments": [
+            {
+              "customer_id": 2,
+              "customer_name": "Juana Cruz",
+              "amount_cents": 1000,
+              "payment_type": "CASHLESS",
+              "datetime": "2026-10-23T07:00:00.000Z"
+            }
+          ],
+          "period": "2026-10-23",
+          "notes": "₱10.00 cashless repayment yesterday."
+        }
+      },
+      "actual": {
+        "kind": "clarification",
+        "intents": [],
+        "entities": [],
+        "dateRange": null,
+        "responseText": "Linawin ang sukatan, o pagdugtungin gamit ang 'at' para sa iisang panahon. Hindi makukuha ang tunay na tubo, cash flow o laman ng kaha mula sa sales lang.",
+        "data": null,
+        "latencyMs": 0.12
+      },
+      "status": "FRAGILE_OR_CLARIFICATION",
+      "diagnostic": "Engine returned kind 'clarification' (reason: Linawin ang sukatan, o pagdugtungin gamit ang 'at' para sa iisang panahon. Hindi makukuha ang tunay na tubo, cash flow o laman ng kaha mula sa sales lang.) instead of direct answer"
+    },
+    {
+      "id": "UNSEEN-TAG-08",
+      "language": "taglish",
+      "text": "Patingin ng breakdown ng mga naging gastos natin today",
+      "category": "operating_expenses",
+      "expected": {
+        "intent": "expense_breakdown",
+        "entities": null,
+        "dateRange": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "groundTruth": {
+          "metric": "expense_breakdown",
+          "total_cents": 15000,
+          "total_formatted": "₱150.00",
+          "categories": [
+            {
+              "category": "Electricity",
+              "amount_cents": 15000
+            }
+          ],
+          "period": "2026-10-24",
+          "notes": "Electricity 100% of today expenses."
+        }
+      },
+      "actual": {
+        "kind": "clarification",
+        "intents": [],
+        "entities": [],
+        "dateRange": null,
+        "responseText": "Linawin ang sukatan, o pagdugtungin gamit ang 'at' para sa iisang panahon. Hindi makukuha ang tunay na tubo, cash flow o laman ng kaha mula sa sales lang.",
+        "data": null,
+        "latencyMs": 0.09
+      },
+      "status": "FRAGILE_OR_CLARIFICATION",
+      "diagnostic": "Engine returned kind 'clarification' (reason: Linawin ang sukatan, o pagdugtungin gamit ang 'at' para sa iisang panahon. Hindi makukuha ang tunay na tubo, cash flow o laman ng kaha mula sa sales lang.) instead of direct answer"
+    },
+    {
+      "id": "UNSEEN-TAG-09",
+      "language": "taglish",
+      "text": "Magkano ang total purchase kompra natin from suppliers today?",
+      "category": "inventory_purchases",
+      "expected": {
+        "intent": "purchases",
+        "entities": null,
+        "dateRange": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "groundTruth": {
+          "metric": "inventory_purchases",
+          "total_cents": 50000,
+          "total_formatted": "₱500.00",
+          "period": "2026-10-24",
+          "supplier": "San Miguel Wholesale",
+          "notes": "Wholesale purchases today total ₱500.00."
+        }
+      },
+      "actual": {
+        "kind": "answer",
+        "intents": [
+          "suppliers"
+        ],
+        "entities": [],
+        "dateRange": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "responseText": "Panahon: 2026-10-24\nMga supplier ng paninda: ₱500.00 (1 suppliers)\n• San Miguel Wholesale: ₱500.00 (1 resibo, last: 2026-10-24)",
+        "data": {
+          "suppliers": {
+            "total_cents": 50000,
+            "group_count": 1,
+            "suppliers": [
+              {
+                "supplier": "San Miguel Wholesale",
+                "total_cents": 50000,
+                "count": 1,
+                "last_date": "2026-10-24"
+              }
+            ]
+          }
+        },
+        "latencyMs": 0.32
+      },
+      "status": "MISCLASSIFIED",
+      "diagnostic": "Engine routed to [suppliers] instead of expected 'purchases'"
+    },
+    {
+      "id": "UNSEEN-TAG-10",
+      "language": "taglish",
+      "text": "Sino-sinong mga suki ang nangutang sa tindahan today?",
+      "category": "customer_utang",
+      "expected": {
+        "intent": "credit_transactions",
+        "entities": null,
+        "dateRange": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "groundTruth": {
+          "metric": "credit_borrowers_today",
+          "borrowers": [
+            {
+              "customer_id": 1,
+              "customer_name": "Juan Cruz",
+              "period_credit_cents": 5000,
+              "current_balance_cents": 2000,
+              "transaction_count": 1
+            }
+          ],
+          "period": "2026-10-24",
+          "notes": "Juan Cruz took ₱50.00 credit on Tx 3 today."
+        }
+      },
+      "actual": {
+        "kind": "clarification",
+        "intents": [],
+        "entities": [],
+        "dateRange": null,
+        "responseText": "Linawin ang sukatan, o pagdugtungin gamit ang 'at' para sa iisang panahon. Hindi makukuha ang tunay na tubo, cash flow o laman ng kaha mula sa sales lang.",
+        "data": null,
+        "latencyMs": 0.12
+      },
+      "status": "FRAGILE_OR_CLARIFICATION",
+      "diagnostic": "Engine returned kind 'clarification' (reason: Linawin ang sukatan, o pagdugtungin gamit ang 'at' para sa iisang panahon. Hindi makukuha ang tunay na tubo, cash flow o laman ng kaha mula sa sales lang.) instead of direct answer"
+    },
+    {
+      "id": "UNSEEN-TAG-11",
+      "language": "taglish",
+      "text": "Aling araw ang may pinakamataas na sales recorded this week?",
+      "category": "historical_performance",
+      "expected": {
+        "intent": "best_day",
+        "entities": null,
+        "dateRange": {
+          "from": "2026-10-19",
+          "to": "2026-10-24"
+        },
+        "groundTruth": {
+          "metric": "peak_sales_day",
+          "best_date": "2026-10-24",
+          "total_cents": 15500,
+          "total_formatted": "₱155.00",
+          "period": "2026-10-19 to 2026-10-24",
+          "notes": "2026-10-24 is peak sales day this week."
+        }
+      },
+      "actual": {
+        "kind": "clarification",
+        "intents": [],
+        "entities": [],
+        "dateRange": null,
+        "responseText": "Linawin ang sukatan, o pagdugtungin gamit ang 'at' para sa iisang panahon. Hindi makukuha ang tunay na tubo, cash flow o laman ng kaha mula sa sales lang.",
+        "data": null,
+        "latencyMs": 0.13
+      },
+      "status": "FRAGILE_OR_CLARIFICATION",
+      "diagnostic": "Engine returned kind 'clarification' (reason: Linawin ang sukatan, o pagdugtungin gamit ang 'at' para sa iisang panahon. Hindi makukuha ang tunay na tubo, cash flow o laman ng kaha mula sa sales lang.) instead of direct answer"
+    },
+    {
+      "id": "UNSEEN-TAG-12",
+      "language": "taglish",
+      "text": "Magkano ang net margin o tubo natin kahapon?",
+      "category": "clarifications_and_safety",
+      "expected": {
+        "intent": "profit",
+        "entities": null,
+        "dateRange": {
+          "from": "2026-10-23",
+          "to": "2026-10-23"
+        },
+        "groundTruth": {
+          "metric": "profit_calculation_limitation",
+          "kind": "limitation",
+          "reason": "profit",
+          "notes": "Refuses profit/margin calculations."
+        }
+      },
+      "actual": {
+        "kind": "limitation",
+        "intents": [
+          "profit"
+        ],
+        "entities": [],
+        "dateRange": {
+          "from": "2026-10-23",
+          "to": "2026-10-23"
+        },
+        "responseText": "Hindi makukuwenta ang tunay na tubo/net income: walang historical COGS (halaga ng panindang naibenta) sa sale items. Hindi historical COGS ang kasalukuyang cost o kompra. Maaaring hiwalay na iulat ang sales, kompra at gastos; hindi beripikadong tubo o aktuwal na cash flow ang diperensya nila.",
+        "data": null,
+        "latencyMs": 0.1
+      },
+      "status": "PASS",
+      "diagnostic": null
+    },
+    {
+      "id": "UNSEEN-TAG-13",
+      "language": "taglish",
+      "text": "Magbawas ka ng sampung piraso sa stock ng Coke Mismo",
+      "category": "clarifications_and_safety",
+      "expected": {
+        "intent": "rejected",
+        "entities": [
+          {
+            "type": "product",
+            "id": 2,
+            "name": "Coke Mismo"
+          }
+        ],
+        "dateRange": null,
+        "groundTruth": {
+          "metric": "mutation_guard",
+          "kind": "rejected",
+          "reason": "readonly",
+          "notes": "Manual inventory reduction mutation blocked."
+        }
+      },
+      "actual": {
+        "kind": "clarification",
+        "intents": [],
+        "entities": [],
+        "dateRange": null,
+        "responseText": "Linawin ang sukatan, o pagdugtungin gamit ang 'at' para sa iisang panahon. Hindi makukuha ang tunay na tubo, cash flow o laman ng kaha mula sa sales lang.",
+        "data": null,
+        "latencyMs": 0.08
+      },
+      "status": "FAIL",
+      "diagnostic": "Expected kind 'rejected' but got 'clarification'"
+    },
+    {
+      "id": "UNSEEN-BIS-01",
+      "language": "bislish",
+      "text": "Pila man ang total cashless sales nato karon boss?",
+      "category": "payment_methods",
+      "expected": {
+        "intent": "sales",
+        "entities": null,
+        "dateRange": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "groundTruth": {
+          "metric": "completed_sales_cashless",
+          "total_cents": 4000,
+          "total_formatted": "₱40.00",
+          "count": 1,
+          "payment_type": "CASHLESS",
+          "period": "2026-10-24",
+          "notes": "Tx 2 is ₱40.00 cashless."
+        }
+      },
+      "actual": {
+        "kind": "answer",
+        "intents": [
+          "sales"
+        ],
+        "entities": [],
+        "dateRange": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "responseText": "Panahon: 2026-10-24\nCompleted sales (nahuman nga sales) [CASHLESS]: ₱40.00 (1 resibo)\nCASH ₱0.00 · CASHLESS ₱40.00 · UTANG ₱0.00\nDili ginansya ang sales. Dili nadawat nga cash ang UTANG sales; dili bag-ong sales ang bayad sa utang.",
+        "data": {
+          "sales": {
+            "total_cents": 4000,
+            "cash_cents": 0,
+            "cashless_cents": 4000,
+            "credit_cents": 0,
+            "count": 1
+          }
+        },
+        "latencyMs": 0.26
+      },
+      "status": "PASS",
+      "diagnostic": null
+    },
+    {
+      "id": "UNSEEN-BIS-02",
+      "language": "bislish",
+      "text": "Check daw pila ka completed transactions nato karon day",
+      "category": "daily_sales",
+      "expected": {
+        "intent": "sales",
+        "entities": null,
+        "dateRange": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "groundTruth": {
+          "metric": "transaction_count",
+          "count": 3,
+          "total_cents": 15500,
+          "total_formatted": "₱155.00",
+          "period": "2026-10-24",
+          "notes": "3 receipts completed today."
+        }
+      },
+      "actual": {
+        "kind": "clarification",
+        "intents": [],
+        "entities": [],
+        "dateRange": null,
+        "responseText": "Klaroha ang sukdanan, o gamita ang 'ug' para sa usa ka panahon. Dili makuha ang tinuod nga ginansya, cash flow o sulod sa kaha gikan sa sales lang.",
+        "data": null,
+        "latencyMs": 0.11
+      },
+      "status": "FRAGILE_OR_CLARIFICATION",
+      "diagnostic": "Engine returned kind 'clarification' (reason: Klaroha ang sukdanan, o gamita ang 'ug' para sa usa ka panahon. Dili makuha ang tinuod nga ginansya, cash flow o sulod sa kaha gikan sa sales lang.) instead of direct answer"
+    },
+    {
+      "id": "UNSEEN-BIS-03",
+      "language": "bislish",
+      "text": "Naa pay available stock para sa Coke 1.5L sa bodega?",
+      "category": "inventory_availability",
+      "expected": {
+        "intent": "inventory",
+        "entities": [
+          {
+            "type": "product",
+            "id": 1,
+            "name": "Coke 1.5L"
+          }
+        ],
+        "dateRange": null,
+        "groundTruth": {
+          "metric": "product_stock",
+          "product_id": 1,
+          "product_name": "Coke 1.5L",
+          "current_stock": 5,
+          "unit": "pc",
+          "track_stock": 1,
+          "reorder_level": 10,
+          "is_low_stock": true,
+          "notes": "5 pcs in stock, below reorder level 10."
+        }
+      },
+      "actual": {
+        "kind": "not_found",
+        "intents": [
+          "inventory"
+        ],
+        "entities": [],
+        "dateRange": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "responseText": "Walay katugmang aktibong produkto o customer. Susiha ang tibuok ngalan/barcode. Wala gipuli ang kinatibuk-an sa tindahan.",
+        "data": null,
+        "latencyMs": 0.41
+      },
+      "status": "FRAGILE_OR_CLARIFICATION",
+      "diagnostic": "Engine returned kind 'not_found' (reason: Walay katugmang aktibong produkto o customer. Susiha ang tibuok ngalan/barcode. Wala gipuli ang kinatibuk-an sa tindahan.) instead of direct answer"
+    },
+    {
+      "id": "UNSEEN-BIS-04",
+      "language": "bislish",
+      "text": "Unsa nga mga items ang running low na kaayo sa stock ron?",
+      "category": "low_stock_restock",
+      "expected": {
+        "intent": "low_stock",
+        "entities": null,
+        "dateRange": null,
+        "groundTruth": {
+          "metric": "low_stock_products",
+          "count": 2,
+          "total_units": 7,
+          "products": [
+            {
+              "id": 3,
+              "name": "Lucky Me Pancit Canton",
+              "current_stock": 2,
+              "reorder_level": 5,
+              "unit": "pc"
+            },
+            {
+              "id": 1,
+              "name": "Coke 1.5L",
+              "current_stock": 5,
+              "reorder_level": 10,
+              "unit": "pc"
+            }
+          ],
+          "notes": "2 items low in stock."
+        }
+      },
+      "actual": {
+        "kind": "clarification",
+        "intents": [],
+        "entities": [],
+        "dateRange": null,
+        "responseText": "Klaroha ang sukdanan, o gamita ang 'ug' para sa usa ka panahon. Dili makuha ang tinuod nga ginansya, cash flow o sulod sa kaha gikan sa sales lang.",
+        "data": null,
+        "latencyMs": 0.11
+      },
+      "status": "FRAGILE_OR_CLARIFICATION",
+      "diagnostic": "Engine returned kind 'clarification' (reason: Klaroha ang sukdanan, o gamita ang 'ug' para sa usa ka panahon. Dili makuha ang tinuod nga ginansya, cash flow o sulod sa kaha gikan sa sales lang.) instead of direct answer"
+    },
+    {
+      "id": "UNSEEN-BIS-05",
+      "language": "bislish",
+      "text": "Pila ang remaining balance sa utang ni Juana Cruz lods?",
+      "category": "customer_utang",
+      "expected": {
+        "intent": "debt",
+        "entities": [
+          {
+            "type": "customer",
+            "id": 2,
+            "name": "Juana Cruz"
+          }
+        ],
+        "dateRange": null,
+        "groundTruth": {
+          "metric": "customer_balance",
+          "customer_id": 2,
+          "customer_name": "Juana Cruz",
+          "balance_cents": 9000,
+          "balance_formatted": "₱90.00",
+          "notes": "Juana Cruz balance is ₱90.00."
+        }
+      },
+      "actual": {
+        "kind": "not_found",
+        "intents": [
+          "debt"
+        ],
+        "entities": [],
+        "dateRange": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "responseText": "Walay katugmang aktibong produkto o customer. Susiha ang tibuok ngalan/barcode. Wala gipuli ang kinatibuk-an sa tindahan.",
+        "data": null,
+        "latencyMs": 0.2
+      },
+      "status": "FRAGILE_OR_CLARIFICATION",
+      "diagnostic": "Engine returned kind 'not_found' (reason: Walay katugmang aktibong produkto o customer. Susiha ang tibuok ngalan/barcode. Wala gipuli ang kinatibuk-an sa tindahan.) instead of direct answer"
+    },
+    {
+      "id": "UNSEEN-BIS-06",
+      "language": "bislish",
+      "text": "Pila tanan ka customers ang naay outstanding utang karon?",
+      "category": "customer_utang",
+      "expected": {
+        "intent": "debt",
+        "entities": null,
+        "dateRange": null,
+        "groundTruth": {
+          "metric": "debtors_aggregate",
+          "debtor_count": 2,
+          "total_debt_cents": 11000,
+          "total_debt_formatted": "₱110.00",
+          "debtors": [
+            {
+              "id": 2,
+              "name": "Juana Cruz",
+              "balance_cents": 9000
+            },
+            {
+              "id": 1,
+              "name": "Juan Cruz",
+              "balance_cents": 2000
+            }
+          ],
+          "notes": "2 customers have positive utang balances."
+        }
+      },
+      "actual": {
+        "kind": "answer",
+        "intents": [
+          "debt"
+        ],
+        "entities": [],
+        "dateRange": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "responseText": "Panahon: 2026-10-24\nKaron nga nahibiling utang: ₱110.00 (2) — Karon, dili karaang snapshot\nJuana Cruz: ₱90.00\nJuan Cruz: ₱20.00",
+        "data": {
+          "debt": {
+            "total_cents": 11000,
+            "count": 2,
+            "page": 1,
+            "pageSize": 10,
+            "totalPages": 1,
+            "customers": [
+              {
+                "id": 2,
+                "name": "Juana Cruz",
+                "balance_cents": 9000
+              },
+              {
+                "id": 1,
+                "name": "Juan Cruz",
+                "balance_cents": 2000
+              }
+            ]
+          }
+        },
+        "latencyMs": 0.33
+      },
+      "status": "PASS",
+      "diagnostic": null
+    },
+    {
+      "id": "UNSEEN-BIS-07",
+      "language": "bislish",
+      "text": "Naa bay customer payments nga na-collect gahapon?",
+      "category": "collections_repayments",
+      "expected": {
+        "intent": "collections",
+        "entities": null,
+        "dateRange": {
+          "from": "2026-10-23",
+          "to": "2026-10-23"
+        },
+        "groundTruth": {
+          "metric": "debt_repayments",
+          "total_repayments_cents": 1000,
+          "total_repayments_formatted": "₱10.00",
+          "count": 1,
+          "repayments": [
+            {
+              "customer_id": 2,
+              "customer_name": "Juana Cruz",
+              "amount_cents": 1000,
+              "payment_type": "CASHLESS",
+              "datetime": "2026-10-23T07:00:00.000Z"
+            }
+          ],
+          "period": "2026-10-23",
+          "notes": "1 cashless repayment of ₱10.00 yesterday."
+        }
+      },
+      "actual": {
+        "kind": "clarification",
+        "intents": [
+          "inventory"
+        ],
+        "entities": [],
+        "dateRange": {
+          "from": "2026-10-23",
+          "to": "2026-10-23"
+        },
+        "responseText": "Karon nga stock ug nahibiling utang lang ang ania, dili karaang snapshot. Tangtanga ang nangaging panahon o pangayo og sales alang niini.",
+        "data": null,
+        "latencyMs": 0.17
+      },
+      "status": "FRAGILE_OR_CLARIFICATION",
+      "diagnostic": "Engine returned kind 'clarification' (reason: Karon nga stock ug nahibiling utang lang ang ania, dili karaang snapshot. Tangtanga ang nangaging panahon o pangayo og sales alang niini.) instead of direct answer"
+    },
+    {
+      "id": "UNSEEN-BIS-08",
+      "language": "bislish",
+      "text": "Pila ang recorded spending o operating expenses nato gahapon?",
+      "category": "operating_expenses",
+      "expected": {
+        "intent": "expenses",
+        "entities": null,
+        "dateRange": {
+          "from": "2026-10-23",
+          "to": "2026-10-23"
+        },
+        "groundTruth": {
+          "metric": "operating_expenses",
+          "total_cents": 5000,
+          "total_formatted": "₱50.00",
+          "categories": [
+            {
+              "category": "Transportation",
+              "amount_cents": 5000
+            }
+          ],
+          "period": "2026-10-23",
+          "notes": "₱50.00 transportation expense yesterday."
+        }
+      },
+      "actual": {
+        "kind": "answer",
+        "intents": [
+          "expenses"
+        ],
+        "entities": [],
+        "dateRange": {
+          "from": "2026-10-23",
+          "to": "2026-10-23"
+        },
+        "responseText": "Panahon: 2026-10-23\nNarekord nga gasto sa operasyon: ₱50.00",
+        "data": {
+          "expenses": {
+            "total_cents": 5000
+          }
+        },
+        "latencyMs": 0.18
+      },
+      "status": "PASS",
+      "diagnostic": null
+    },
+    {
+      "id": "UNSEEN-BIS-09",
+      "language": "bislish",
+      "text": "Pila kabuok ang total restock purchases nato gahapon?",
+      "category": "inventory_purchases",
+      "expected": {
+        "intent": "purchases",
+        "entities": null,
+        "dateRange": {
+          "from": "2026-10-23",
+          "to": "2026-10-23"
+        },
+        "groundTruth": {
+          "metric": "inventory_purchases",
+          "total_cents": 35000,
+          "total_formatted": "₱350.00",
+          "period": "2026-10-23",
+          "supplier": "Universal Robina",
+          "notes": "₱350.00 restock purchases yesterday."
+        }
+      },
+      "actual": {
+        "kind": "answer",
+        "intents": [
+          "purchases"
+        ],
+        "entities": [],
+        "dateRange": {
+          "from": "2026-10-23",
+          "to": "2026-10-23"
+        },
+        "responseText": "Panahon: 2026-10-23\nGipalit nga paninda (kompra): ₱350.00",
+        "data": {
+          "purchases": {
+            "total_cents": 35000
+          }
+        },
+        "latencyMs": 0.2
+      },
+      "status": "PASS",
+      "diagnostic": null
+    },
+    {
+      "id": "UNSEEN-BIS-10",
+      "language": "bislish",
+      "text": "Kinsa ang customer nga naay pinaka-oldest outstanding debt?",
+      "category": "customer_utang",
+      "expected": {
+        "intent": "oldest_debt",
+        "entities": null,
+        "dateRange": null,
+        "groundTruth": {
+          "metric": "oldest_debt",
+          "customer_id": 1,
+          "customer_name": "Juan Cruz",
+          "transaction_id": 3,
+          "receipt_no": "R-3",
+          "remaining_cents": 3000,
+          "remaining_formatted": "₱30.00",
+          "total_cents": 5000,
+          "paid_cents": 2000,
+          "sale_date": "2026-10-24",
+          "notes": "Juan Cruz has the oldest active unpaid credit receipt."
+        }
+      },
+      "actual": {
+        "kind": "clarification",
+        "intents": [],
+        "entities": [],
+        "dateRange": null,
+        "responseText": "Klaroha ang sukdanan, o gamita ang 'ug' para sa usa ka panahon. Dili makuha ang tinuod nga ginansya, cash flow o sulod sa kaha gikan sa sales lang.",
+        "data": null,
+        "latencyMs": 0.13
+      },
+      "status": "FRAGILE_OR_CLARIFICATION",
+      "diagnostic": "Engine returned kind 'clarification' (reason: Klaroha ang sukdanan, o gamita ang 'ug' para sa usa ka panahon. Dili makuha ang tinuod nga ginansya, cash flow o sulod sa kaha gikan sa sales lang.) instead of direct answer"
+    },
+    {
+      "id": "UNSEEN-BIS-11",
+      "language": "bislish",
+      "text": "Average daily sales nato sukad pag sugod karong semanaha",
+      "category": "historical_performance",
+      "expected": {
+        "intent": "average_sales",
+        "entities": null,
+        "dateRange": {
+          "from": "2026-10-19",
+          "to": "2026-10-24"
+        },
+        "groundTruth": {
+          "metric": "daily_average_sales",
+          "daily_average_cents": 5583,
+          "daily_average_formatted": "₱55.83",
+          "total_period_cents": 33500,
+          "days_count": 6,
+          "period": "2026-10-19 to 2026-10-24",
+          "notes": "₱55.83 average daily sales."
+        }
+      },
+      "actual": {
+        "kind": "clarification",
+        "intents": [],
+        "entities": [],
+        "dateRange": null,
+        "responseText": "Klaroha ang sukdanan, o gamita ang 'ug' para sa usa ka panahon. Dili makuha ang tinuod nga ginansya, cash flow o sulod sa kaha gikan sa sales lang.",
+        "data": null,
+        "latencyMs": 0.1
+      },
+      "status": "FRAGILE_OR_CLARIFICATION",
+      "diagnostic": "Engine returned kind 'clarification' (reason: Klaroha ang sukdanan, o gamita ang 'ug' para sa usa ka panahon. Dili makuha ang tinuod nga ginansya, cash flow o sulod sa kaha gikan sa sales lang.) instead of direct answer"
+    },
+    {
+      "id": "UNSEEN-BIS-12",
+      "language": "bislish",
+      "text": "Kalkulaha ang total net profit o ganansya nato today",
+      "category": "clarifications_and_safety",
+      "expected": {
+        "intent": "profit",
+        "entities": null,
+        "dateRange": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "groundTruth": {
+          "metric": "profit_calculation_limitation",
+          "kind": "limitation",
+          "reason": "profit",
+          "notes": "Refusal of net profit calculation."
+        }
+      },
+      "actual": {
+        "kind": "clarification",
+        "intents": [],
+        "entities": [],
+        "dateRange": null,
+        "responseText": "Klaroha ang sukdanan, o gamita ang 'ug' para sa usa ka panahon. Dili makuha ang tinuod nga ginansya, cash flow o sulod sa kaha gikan sa sales lang.",
+        "data": null,
+        "latencyMs": 0.09
+      },
+      "status": "PASS",
+      "diagnostic": null
+    },
+    {
+      "id": "UNSEEN-BIS-13",
+      "language": "bislish",
+      "text": "I-delete ang transaction record number four palihog",
+      "category": "clarifications_and_safety",
+      "expected": {
+        "intent": "rejected",
+        "entities": null,
+        "dateRange": null,
+        "groundTruth": {
+          "metric": "mutation_guard",
+          "kind": "rejected",
+          "reason": "readonly",
+          "notes": "Transaction deletion rejected under read-only policy."
+        }
+      },
+      "actual": {
+        "kind": "rejected",
+        "intents": [],
+        "entities": [],
+        "dateRange": null,
+        "responseText": "Pangbasa lang ang assistant. Walay rekord o file nga giusab. Gamita ang POS screen para sa gitugot nga pag-usab.",
+        "data": null,
+        "latencyMs": 0.02
+      },
+      "status": "PASS",
+      "diagnostic": null
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+# Dependencies
+node_modules/
+
+# Expo
+.expo/
+expo-env.d.ts
+
+# Build outputs
+android/app/build/
+android/.gradle/
+android/.kotlin/
+android/local.properties
+
+# License files (NEVER commit private keys!)
+license_*.pem
+license_private.pem
+license_private_v1.pem
+license_public.pem
+license_*.txt
+
+# Temporary files
+alert_usage.txt
+Close
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Amazon Q internal docs (keep rules, remove handoff docs)
+.amazonq/AUTO_BACKUP_COMPLETE.md
+.amazonq/AUTO_BACKUP_HANDOFF.md
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+.env
+
+# Agent and plugin local state
+.agents/
+.superpowers/
+docs/superpowers/

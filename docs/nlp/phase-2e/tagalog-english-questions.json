@@ -1,0 +1,1277 @@
+{
+  "metadata": {
+    "title": "BaligyaPOS Phase 2E — Tagalog, English, Taglish & Bislish Quality Audit Baseline",
+    "role": "Subagent 2 — Tagalog, English & Mixed-Language Specialist",
+    "executionTimestamp": "2026-10-26T04:24:26.037Z",
+    "frozenDate": "2026-10-24T12:00:00.000Z",
+    "totalQuestions": 42,
+    "counts": {
+      "SUPPORTED_CORRECT": 19,
+      "SUPPORTED_BUT_FRAGILE": 4,
+      "MISCLASSIFIED": 4,
+      "MISSING_CAPABILITY": 13,
+      "AMBIGUOUS": 1,
+      "UNSUPPORTED_BY_DATA": 1
+    }
+  },
+  "counts": {
+    "SUPPORTED_CORRECT": 19,
+    "SUPPORTED_BUT_FRAGILE": 4,
+    "MISCLASSIFIED": 4,
+    "MISSING_CAPABILITY": 13,
+    "AMBIGUOUS": 1,
+    "UNSUPPORTED_BY_DATA": 1
+  },
+  "results": [
+    {
+      "id": "TE01",
+      "text": "Boss, magkano ang total sales natin ngayon?",
+      "lang": "tl",
+      "category": "A_sales_payment",
+      "targetIntent": "sales",
+      "expectedKind": "answer",
+      "actualKind": "answer",
+      "actualIntents": [
+        "sales"
+      ],
+      "actualScore": 5,
+      "dateInfo": {
+        "kind": "ok",
+        "explicit": true,
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        }
+      },
+      "hasChoices": false,
+      "responseText": "Panahon: 2026-10-24\nCompleted sales (natapos na benta): ₱155.00 (3 resibo)\nCASH ₱65.00 · CASHLESS ₱40.00 · UTANG ₱50.00\nHindi tubo ang sales. Hindi natanggap na cash ang UTANG sales; hindi bagong sales ang bayad sa utang.",
+      "classification": "SUPPORTED_CORRECT",
+      "reason": "Correctly matches sales intent with conversational filler \"boss\", returning total completed sales and payment breakdown for today.",
+      "timings": {
+        "parseMs": 3.866999999999962,
+        "retrievalMs": 0.5133000000000152,
+        "formatMs": 9.958799999999997
+      }
+    },
+    {
+      "id": "TE02",
+      "text": "Magkano ang pumasok sa GCash today boss?",
+      "lang": "taglish",
+      "category": "A_sales_payment",
+      "targetIntent": "sales",
+      "expectedKind": "answer",
+      "actualKind": "unsupported",
+      "actualIntents": [],
+      "actualScore": 0,
+      "actualReason": "unsupported",
+      "dateInfo": {
+        "kind": "ok",
+        "explicit": true,
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        }
+      },
+      "hasChoices": false,
+      "responseText": "Hindi suportado ang tanong. Magtanong tungkol sa sales, stock, utang, gastos, kompra, mabentang produkto o buod ng tindahan.",
+      "classification": "MISSING_CAPABILITY",
+      "reason": "Inflow verb \"pumasok\" is not mapped to sales/collections. GCash normalizes to cashless, but lacks a recognized metric noun, resulting in unsupported rejection.",
+      "timings": {
+        "parseMs": 0.504099999999994,
+        "retrievalMs": 0,
+        "formatMs": 0.010400000000004184
+      }
+    },
+    {
+      "id": "TE03",
+      "text": "Maya sales natin kahapon kuya",
+      "lang": "taglish",
+      "category": "A_sales_payment",
+      "targetIntent": "sales",
+      "expectedKind": "answer",
+      "actualKind": "answer",
+      "actualIntents": [
+        "sales"
+      ],
+      "actualScore": 5,
+      "dateInfo": {
+        "kind": "ok",
+        "explicit": true,
+        "range": {
+          "from": "2026-10-23",
+          "to": "2026-10-23"
+        }
+      },
+      "hasChoices": false,
+      "responseText": "Panahon: 2026-10-23\nCompleted sales (natapos na benta) [CASHLESS]: ₱0.00 (0 resibo)\nCASH ₱0.00 · CASHLESS ₱0.00 · UTANG ₱0.00\nHindi tubo ang sales. Hindi natanggap na cash ang UTANG sales; hindi bagong sales ang bayad sa utang.",
+      "classification": "SUPPORTED_CORRECT",
+      "reason": "Correctly maps Maya to cashless filter and resolves yesterday date with conversational filler \"kuya\".",
+      "timings": {
+        "parseMs": 0.2733000000000061,
+        "retrievalMs": 0.13479999999998427,
+        "formatMs": 0.092899999999986
+      }
+    },
+    {
+      "id": "TE04",
+      "text": "Paki-check naman ng GCash sales natin today boss",
+      "lang": "taglish",
+      "category": "A_sales_payment",
+      "targetIntent": "sales",
+      "expectedKind": "answer",
+      "actualKind": "answer",
+      "actualIntents": [
+        "sales"
+      ],
+      "actualScore": 5,
+      "dateInfo": {
+        "kind": "ok",
+        "explicit": true,
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        }
+      },
+      "hasChoices": false,
+      "responseText": "Panahon: 2026-10-24\nCompleted sales (natapos na benta) [CASHLESS]: ₱40.00 (1 resibo)\nCASH ₱0.00 · CASHLESS ₱40.00 · UTANG ₱0.00\nHindi tubo ang sales. Hindi natanggap na cash ang UTANG sales; hindi bagong sales ang bayad sa utang.",
+      "classification": "SUPPORTED_BUT_FRAGILE",
+      "reason": "Hyphenated colloquial verb \"paki-check\" retains \"-check\" after punctuation normalization. Missing from stopword whitelist, tripping strict residue check.",
+      "timings": {
+        "parseMs": 0.1612999999999829,
+        "retrievalMs": 0.06579999999996744,
+        "formatMs": 0.07979999999997744
+      }
+    },
+    {
+      "id": "TE05",
+      "text": "Total cash sales kahapon lods",
+      "lang": "taglish",
+      "category": "A_sales_payment",
+      "targetIntent": "sales",
+      "expectedKind": "answer",
+      "actualKind": "answer",
+      "actualIntents": [
+        "sales"
+      ],
+      "actualScore": 5,
+      "dateInfo": {
+        "kind": "ok",
+        "explicit": true,
+        "range": {
+          "from": "2026-10-23",
+          "to": "2026-10-23"
+        }
+      },
+      "hasChoices": false,
+      "responseText": "Panahon: 2026-10-23\nCompleted sales (natapos na benta) [CASH]: ₱80.00 (1 resibo)\nCASH ₱80.00 · CASHLESS ₱0.00 · UTANG ₱0.00\nHindi tubo ang sales. Hindi natanggap na cash ang UTANG sales; hindi bagong sales ang bayad sa utang.",
+      "classification": "SUPPORTED_CORRECT",
+      "reason": "Successfully handles colloquial internet/merchant slang \"lods\" and filters by CASH payment for yesterday.",
+      "timings": {
+        "parseMs": 0.15690000000000737,
+        "retrievalMs": 0.05760000000003629,
+        "formatMs": 0.05680000000000973
+      }
+    },
+    {
+      "id": "TE06",
+      "text": "How much cashless sales did we make yesterday?",
+      "lang": "en",
+      "category": "A_sales_payment",
+      "targetIntent": "sales",
+      "expectedKind": "answer",
+      "actualKind": "answer",
+      "actualIntents": [
+        "sales"
+      ],
+      "actualScore": 5,
+      "dateInfo": {
+        "kind": "ok",
+        "explicit": true,
+        "range": {
+          "from": "2026-10-23",
+          "to": "2026-10-23"
+        }
+      },
+      "hasChoices": false,
+      "responseText": "Period: 2026-10-23\nCompleted sales [CASHLESS]: ₱0.00 (0 receipts)\nCASH ₱0.00 · CASHLESS ₱0.00 · UTANG ₱0.00\nSales are not profit. UTANG sales are not cash received; repayments are not new sales.",
+      "classification": "MISSING_CAPABILITY",
+      "reason": "Natural English past-tense verb \"make\" in commercial inquiry \"did we make\" is missing from the English stopword whitelist, causing false scope clarification.",
+      "timings": {
+        "parseMs": 0.18029999999998836,
+        "retrievalMs": 0.0554000000000201,
+        "formatMs": 0.06550000000004275
+      }
+    },
+    {
+      "id": "TE07",
+      "text": "Pila ang total cash sales nato gahapon boss?",
+      "lang": "bislish",
+      "category": "A_sales_payment",
+      "targetIntent": "sales",
+      "expectedKind": "answer",
+      "actualKind": "answer",
+      "actualIntents": [
+        "sales"
+      ],
+      "actualScore": 5,
+      "dateInfo": {
+        "kind": "ok",
+        "explicit": true,
+        "range": {
+          "from": "2026-10-23",
+          "to": "2026-10-23"
+        }
+      },
+      "hasChoices": false,
+      "responseText": "Panahon: 2026-10-23\nCompleted sales (nahuman nga sales) [CASH]: ₱80.00 (1 resibo)\nCASH ₱80.00 · CASHLESS ₱0.00 · UTANG ₱0.00\nDili ginansya ang sales. Dili nadawat nga cash ang UTANG sales; dili bag-ong sales ang bayad sa utang.",
+      "classification": "SUPPORTED_CORRECT",
+      "reason": "Successfully resolves Bislish blend (Cebuano \"pila\", \"nato\", \"gahapon\" + English \"total cash sales\" + filler \"boss\").",
+      "timings": {
+        "parseMs": 0.13179999999999836,
+        "retrievalMs": 0.054300000000012005,
+        "formatMs": 0.05340000000001055
+      }
+    },
+    {
+      "id": "TE08",
+      "text": "May na-record ba tayong utang sales ngayong araw?",
+      "lang": "taglish",
+      "category": "A_sales_payment",
+      "targetIntent": "sales",
+      "expectedKind": "answer",
+      "actualKind": "clarification",
+      "actualIntents": [],
+      "actualScore": 0,
+      "actualReason": "scope",
+      "dateInfo": {
+        "kind": "ok",
+        "explicit": true,
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        }
+      },
+      "hasChoices": false,
+      "responseText": "Linawin ang sukatan, o pagdugtungin gamit ang 'at' para sa iisang panahon. Hindi makukuha ang tunay na tubo, cash flow o laman ng kaha mula sa sales lang.",
+      "classification": "MISSING_CAPABILITY",
+      "reason": "Hyphenated verb \"na-record\" and plural ligature pronoun \"tayong\" are missing from stopword whitelist, tripping residue check.",
+      "timings": {
+        "parseMs": 0.11659999999994852,
+        "retrievalMs": 0,
+        "formatMs": 0.0011000000000080945
+      }
+    },
+    {
+      "id": "TE09",
+      "text": "Magkano pumasok sa Maya ngayong araw?",
+      "lang": "tl",
+      "category": "A_sales_payment",
+      "targetIntent": "sales",
+      "expectedKind": "answer",
+      "actualKind": "unsupported",
+      "actualIntents": [],
+      "actualScore": 0,
+      "actualReason": "unsupported",
+      "dateInfo": {
+        "kind": "ok",
+        "explicit": true,
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        }
+      },
+      "hasChoices": false,
+      "responseText": "Hindi suportado ang tanong. Magtanong tungkol sa sales, stock, utang, gastos, kompra, mabentang produkto o buod ng tindahan.",
+      "classification": "MISSING_CAPABILITY",
+      "reason": "Tagalog cash-inflow idiom \"pumasok sa [wallet]\" lacks intent mapping for sales or collections inflow.",
+      "timings": {
+        "parseMs": 0.07210000000003447,
+        "retrievalMs": 0,
+        "formatMs": 0.0006999999999948159
+      }
+    },
+    {
+      "id": "TE10",
+      "text": "How much were our total sales this week?",
+      "lang": "en",
+      "category": "A_sales_payment",
+      "targetIntent": "sales",
+      "expectedKind": "answer",
+      "actualKind": "answer",
+      "actualIntents": [
+        "sales"
+      ],
+      "actualScore": 5,
+      "dateInfo": {
+        "kind": "ok",
+        "explicit": true,
+        "range": {
+          "from": "2026-10-19",
+          "to": "2026-10-24"
+        }
+      },
+      "hasChoices": false,
+      "responseText": "Period: 2026-10-19 – 2026-10-24\nCompleted sales: ₱335.00 (5 receipts)\nCASH ₱245.00 · CASHLESS ₱40.00 · UTANG ₱50.00\nSales are not profit. UTANG sales are not cash received; repayments are not new sales.",
+      "classification": "SUPPORTED_CORRECT",
+      "reason": "Correctly parses English past copula \"were our\" and evaluates weekly date range Monday through Saturday.",
+      "timings": {
+        "parseMs": 0.13179999999999836,
+        "retrievalMs": 0.0585999999999558,
+        "formatMs": 0.08839999999997872
+      }
+    },
+    {
+      "id": "TE11",
+      "text": "Meron pa ba tayong stock ng Coke 1.5L?",
+      "lang": "taglish",
+      "category": "B_inventory_stock",
+      "targetIntent": "inventory",
+      "expectedKind": "answer",
+      "actualKind": "answer",
+      "actualIntents": [
+        "inventory"
+      ],
+      "actualScore": 3,
+      "dateInfo": {
+        "kind": "ok",
+        "explicit": false,
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        }
+      },
+      "hasChoices": false,
+      "responseText": "Panahon: 2026-10-24\nAktibong produkto ngayon: 1 (5 units) — Kasalukuyan, hindi dating snapshot\nCoke 1.5L: 5 pc",
+      "classification": "SUPPORTED_CORRECT",
+      "reason": "Correctly matches inventory query and exact product \"Coke 1.5L\", returning 5 units.",
+      "timings": {
+        "parseMs": 0.9936999999999898,
+        "retrievalMs": 0.3312000000000239,
+        "formatMs": 0.020499999999969987
+      }
+    },
+    {
+      "id": "TE12",
+      "text": "May Coke pa ba tayo boss?",
+      "lang": "taglish",
+      "category": "B_inventory_stock",
+      "targetIntent": "inventory",
+      "expectedKind": "clarification",
+      "actualKind": "clarification",
+      "actualIntents": [],
+      "actualScore": 0,
+      "actualReason": "scope",
+      "dateInfo": {
+        "kind": "ok",
+        "explicit": false,
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        }
+      },
+      "hasChoices": false,
+      "responseText": "Linawin ang sukatan, o pagdugtungin gamit ang 'at' para sa iisang panahon. Hindi makukuha ang tunay na tubo, cash flow o laman ng kaha mula sa sales lang.",
+      "classification": "SUPPORTED_BUT_FRAGILE",
+      "reason": "Regex in intents.ts line 37 requires \"(?:pa ba|ba|pa)(?: tayo)?$\" at string end. Trailing filler \"boss\" breaks anchor, leaving \"coke\" in scope residue instead of triggering product disambiguation.",
+      "timings": {
+        "parseMs": 0.091700000000003,
+        "retrievalMs": 0,
+        "formatMs": 0.0011999999999829924
+      }
+    },
+    {
+      "id": "TE13",
+      "text": "Kuya paki check nga kung may stock pa tayo ng Coke 1.5L",
+      "lang": "taglish",
+      "category": "B_inventory_stock",
+      "targetIntent": "inventory",
+      "expectedKind": "answer",
+      "actualKind": "not_found",
+      "actualIntents": [
+        "inventory"
+      ],
+      "actualScore": 3,
+      "dateInfo": {
+        "kind": "ok",
+        "explicit": false,
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        }
+      },
+      "hasChoices": false,
+      "responseText": "Walang katugmang aktibong produkto o customer. Suriin ang buong pangalan/barcode. Hindi ipinalit ang kabuuan ng tindahan.",
+      "classification": "MISSING_CAPABILITY",
+      "reason": "Everyday conversational particles \"check\", \"kung\", and \"tayo\" are missing from stopword whitelist, preventing entity extraction.",
+      "timings": {
+        "parseMs": 0.8284999999999627,
+        "retrievalMs": 0.143100000000004,
+        "formatMs": 0.0011999999999829924
+      }
+    },
+    {
+      "id": "TE14",
+      "text": "Ilan pa ang natitirang Sardinas 555 po?",
+      "lang": "tl",
+      "category": "B_inventory_stock",
+      "targetIntent": "inventory",
+      "expectedKind": "answer",
+      "actualKind": "clarification",
+      "actualIntents": [],
+      "actualScore": 0,
+      "actualReason": "scope",
+      "dateInfo": {
+        "kind": "ok",
+        "explicit": false,
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        }
+      },
+      "hasChoices": false,
+      "responseText": "Linawin ang sukatan, o pagdugtungin gamit ang 'at' para sa iisang panahon. Hindi makukuha ang tunay na tubo, cash flow o laman ng kaha mula sa sales lang.",
+      "classification": "MISCLASSIFIED",
+      "reason": "Whitespace syntax flaw in intents.ts line 35: \"\\s+(of|for|ni|ng|sa|ang)?\\s+\" requires two spaces when preposition is omitted. Collapsed single space causes regex mismatch and trips false scope clarification.",
+      "timings": {
+        "parseMs": 0.09060000000005175,
+        "retrievalMs": 0,
+        "formatMs": 0.0007999999999697138
+      }
+    },
+    {
+      "id": "TE15",
+      "text": "What products are currently running low on stock?",
+      "lang": "en",
+      "category": "B_inventory_stock",
+      "targetIntent": "low_stock",
+      "expectedKind": "answer",
+      "actualKind": "answer",
+      "actualIntents": [
+        "low_stock"
+      ],
+      "actualScore": 8,
+      "dateInfo": {
+        "kind": "ok",
+        "explicit": false,
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        }
+      },
+      "hasChoices": false,
+      "responseText": "Period: 2026-10-24\nCurrent low/out-of-stock products: 2 (7 units) — Current, not historical\nCoke 1.5L: 5 pc\nLucky Me Pancit Canton: 2 pc",
+      "classification": "MISSING_CAPABILITY",
+      "reason": "Temporal modifier \"currently\" is absent from stopword list, causing valid English inquiry to fail residue check.",
+      "timings": {
+        "parseMs": 0.09679999999997335,
+        "retrievalMs": 0.09950000000003456,
+        "formatMs": 0.011099999999999
+      }
+    },
+    {
+      "id": "TE16",
+      "text": "Alin sa mga paninda natin ang pinakamabilis maubos?",
+      "lang": "tl",
+      "category": "B_inventory_stock",
+      "targetIntent": "top_sellers",
+      "expectedKind": "answer",
+      "actualKind": "answer",
+      "actualIntents": [
+        "top_sellers"
+      ],
+      "actualScore": 8,
+      "dateInfo": {
+        "kind": "ok",
+        "explicit": false,
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        }
+      },
+      "hasChoices": false,
+      "responseText": "Panahon: 2026-10-24\nPinakamabenta ayon sa natitirang dami matapos ang refund (magkakaiba ang unit)\nCoke Mismo: 2 pc\nLucky Me Pancit Canton: 2 pc\nCoke 1.5L: 1 pc",
+      "classification": "MISSING_CAPABILITY",
+      "reason": "Superlative compound \"pinakamabilis\" and stative verb \"maubos\" are missing from top_sellers and low_stock regexes.",
+      "timings": {
+        "parseMs": 0.13800000000003365,
+        "retrievalMs": 0.10499999999996135,
+        "formatMs": 0.011900000000025557
+      }
+    },
+    {
+      "id": "TE17",
+      "text": "Ano-anong paninda ang dapat unahing bilhin?",
+      "lang": "tl",
+      "category": "B_inventory_stock",
+      "targetIntent": "restock_insight",
+      "expectedKind": "answer",
+      "actualKind": "answer",
+      "actualIntents": [
+        "restock_insight"
+      ],
+      "actualScore": 9,
+      "dateInfo": {
+        "kind": "ok",
+        "explicit": false,
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        }
+      },
+      "hasChoices": false,
+      "responseText": "Panahon: 2026-10-24\nMga mabentang produktong paubos na dapat ikompra:\n• Lucky Me Pancit Canton: stock 2 pc (reorder: 5), recorded sales: 2\n• Coke 1.5L: stock 5 pc (reorder: 10), recorded sales: 2",
+      "classification": "SUPPORTED_CORRECT",
+      "reason": "Correctly parses reduplicated Tagalog interrogative \"ano-anong\" and identifies restock urgency insight.",
+      "timings": {
+        "parseMs": 0.09820000000001983,
+        "retrievalMs": 0.1934999999999718,
+        "formatMs": 0.013599999999996726
+      }
+    },
+    {
+      "id": "TE18",
+      "text": "Do we have any stock left for Untracked Candy?",
+      "lang": "en",
+      "category": "B_inventory_stock",
+      "targetIntent": "inventory",
+      "expectedKind": "answer",
+      "actualKind": "answer",
+      "actualIntents": [
+        "inventory"
+      ],
+      "actualScore": 3,
+      "dateInfo": {
+        "kind": "ok",
+        "explicit": false,
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        }
+      },
+      "hasChoices": false,
+      "responseText": "Period: 2026-10-24\nCurrent active products: 5 (42 units) — Current, not historical\nCoke 1.5L: 5 pc\nCoke Mismo: 15 pc\nLucky Me Pancit Canton: 2 pc\nSardinas 555: 20 pc\nUntracked Candy: untracked (not stock-tracked)\n1 untracked (not stock-tracked)",
+      "classification": "MISCLASSIFIED",
+      "reason": "availMatch regex incorrectly anchors to delimiter \"left\", capturing \"any stock \" as the entity name instead of \"Untracked Candy\", yielding false not_found.",
+      "timings": {
+        "parseMs": 0.3368000000000393,
+        "retrievalMs": 0.13460000000003447,
+        "formatMs": 0.01239999999995689
+      }
+    },
+    {
+      "id": "TE19",
+      "text": "Paki-lista naman ang mga paubos na paninda lods",
+      "lang": "taglish",
+      "category": "B_inventory_stock",
+      "targetIntent": "low_stock",
+      "expectedKind": "answer",
+      "actualKind": "answer",
+      "actualIntents": [
+        "low_stock"
+      ],
+      "actualScore": 8,
+      "dateInfo": {
+        "kind": "ok",
+        "explicit": false,
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        }
+      },
+      "hasChoices": false,
+      "responseText": "Panahon: 2026-10-24\nMga produktong paubos/ubos ngayon: 2 (7 units) — Kasalukuyan, hindi dating snapshot\nCoke 1.5L: 5 pc\nLucky Me Pancit Canton: 2 pc",
+      "classification": "SUPPORTED_CORRECT",
+      "reason": "Correctly matches low_stock intent with polite request \"paki-lista\" and slang particle \"lods\".",
+      "timings": {
+        "parseMs": 0.099899999999991,
+        "retrievalMs": 0.08389999999997144,
+        "formatMs": 0.00580000000002201
+      }
+    },
+    {
+      "id": "TE20",
+      "text": "Check daw if naa pay stock sa Lucky Me Pancit Canton",
+      "lang": "bislish",
+      "category": "B_inventory_stock",
+      "targetIntent": "inventory",
+      "expectedKind": "answer",
+      "actualKind": "answer",
+      "actualIntents": [
+        "inventory"
+      ],
+      "actualScore": 3,
+      "dateInfo": {
+        "kind": "ok",
+        "explicit": false,
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        }
+      },
+      "hasChoices": false,
+      "responseText": "Panahon: 2026-10-24\nAktibong produkto karon: 1 (2 units) — Karon, dili karaang snapshot\nLucky Me Pancit Canton: 2 pc",
+      "classification": "MISSING_CAPABILITY",
+      "reason": "Bislish particles \"check\", \"daw\", and \"if\" are not in stopword whitelist, triggering scope clarification.",
+      "timings": {
+        "parseMs": 0.178100000000029,
+        "retrievalMs": 0.09649999999999181,
+        "formatMs": 0.004599999999982174
+      }
+    },
+    {
+      "id": "TE21",
+      "text": "Magkano ang utang ni Juan Cruz ngayon?",
+      "lang": "tl",
+      "category": "C_debt_collections",
+      "targetIntent": "debt",
+      "expectedKind": "answer",
+      "actualKind": "answer",
+      "actualIntents": [
+        "debt"
+      ],
+      "actualScore": 4,
+      "dateInfo": {
+        "kind": "ok",
+        "explicit": true,
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        }
+      },
+      "hasChoices": false,
+      "responseText": "Panahon: 2026-10-24\nKasalukuyang natitirang utang: ₱20.00 (1) — Kasalukuyan, hindi dating snapshot\nJuan Cruz: ₱20.00",
+      "classification": "SUPPORTED_CORRECT",
+      "reason": "Correctly extracts customer \"Juan Cruz\" and returns current outstanding debt of ₱20.00.",
+      "timings": {
+        "parseMs": 0.12020000000001119,
+        "retrievalMs": 0.1439999999999486,
+        "formatMs": 0.06040000000001555
+      }
+    },
+    {
+      "id": "TE22",
+      "text": "Magkano pa ang utang ni Cruz boss?",
+      "lang": "taglish",
+      "category": "C_debt_collections",
+      "targetIntent": "debt",
+      "expectedKind": "clarification",
+      "actualKind": "clarification",
+      "actualIntents": [
+        "debt"
+      ],
+      "actualScore": 4,
+      "dateInfo": {
+        "kind": "ok",
+        "explicit": false,
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        }
+      },
+      "hasChoices": true,
+      "choices": [
+        {
+          "id": 1,
+          "name": "Juan Cruz"
+        },
+        {
+          "id": 2,
+          "name": "Juana Cruz"
+        }
+      ],
+      "responseText": "Aling eksaktong rekord? Isagot ang buong pangalan o ipinakitang #ID. Kailangang kumpirmahin ang mungkahing baybay.\n#1 Juan Cruz\n#2 Juana Cruz",
+      "classification": "AMBIGUOUS",
+      "reason": "Trailing filler \"boss\" leaks into entity name as \"Cruz boss\", preventing partial entity disambiguation between Juan Cruz and Juana Cruz, returning not_found.",
+      "timings": {
+        "parseMs": 0.1409999999999627,
+        "retrievalMs": 0.07169999999996435,
+        "formatMs": 0.006799999999998363
+      }
+    },
+    {
+      "id": "TE23",
+      "text": "Sino po ang may pinakamalaking utang sa tindahan?",
+      "lang": "tl",
+      "category": "C_debt_collections",
+      "targetIntent": "debt",
+      "expectedKind": "answer",
+      "actualKind": "answer",
+      "actualIntents": [
+        "debt"
+      ],
+      "actualScore": 4,
+      "dateInfo": {
+        "kind": "ok",
+        "explicit": false,
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        }
+      },
+      "hasChoices": false,
+      "responseText": "Panahon: 2026-10-24\nKasalukuyang natitirang utang: ₱110.00 (2) — Kasalukuyan, hindi dating snapshot\nJuana Cruz: ₱90.00\nJuan Cruz: ₱20.00",
+      "classification": "SUPPORTED_CORRECT",
+      "reason": "Correctly routes superlative debtor query with polite particle \"po\", listing top debtors ranked by balance.",
+      "timings": {
+        "parseMs": 0.10049999999995407,
+        "retrievalMs": 0.07939999999996417,
+        "formatMs": 0.05719999999996617
+      }
+    },
+    {
+      "id": "TE24",
+      "text": "Kailan huling nag-abot ng bayad si Juan Cruz boss?",
+      "lang": "tl",
+      "category": "C_debt_collections",
+      "targetIntent": "last_payment",
+      "expectedKind": "answer",
+      "actualKind": "clarification",
+      "actualIntents": [],
+      "actualScore": 0,
+      "actualReason": "scope",
+      "dateInfo": {
+        "kind": "ok",
+        "explicit": false,
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        }
+      },
+      "hasChoices": false,
+      "responseText": "Linawin ang sukatan, o pagdugtungin gamit ang 'at' para sa iisang panahon. Hindi makukuha ang tunay na tubo, cash flow o laman ng kaha mula sa sales lang.",
+      "classification": "MISSING_CAPABILITY",
+      "reason": "Colloquial repayment idiom \"nag-abot ng bayad\" is not mapped in last_payment regex rules.",
+      "timings": {
+        "parseMs": 0.10739999999998417,
+        "retrievalMs": 0,
+        "formatMs": 0.0011000000000080945
+      }
+    },
+    {
+      "id": "TE25",
+      "text": "Sino-sino ang mga may utang na matagal nang hindi nagbabayad?",
+      "lang": "tl",
+      "category": "C_debt_collections",
+      "targetIntent": "stale_debt",
+      "expectedKind": "answer",
+      "actualKind": "answer",
+      "actualIntents": [
+        "stale_debt"
+      ],
+      "actualScore": 9,
+      "dateInfo": {
+        "kind": "ok",
+        "explicit": false,
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        }
+      },
+      "hasChoices": false,
+      "responseText": "Panahon: 2026-10-24\nMga customer na matagal nang hindi nagbabayad: ₱0.00 (0 customers)",
+      "classification": "SUPPORTED_BUT_FRAGILE",
+      "reason": "Hyphenated reduplication \"sino-sino\" retains hyphen through normalization and is not in stopword list, causing scope clarification unless written without hyphen.",
+      "timings": {
+        "parseMs": 0.09940000000000282,
+        "retrievalMs": 0.1997000000000071,
+        "formatMs": 0.039400000000000546
+      }
+    },
+    {
+      "id": "TE26",
+      "text": "How much total cash collections did we get today?",
+      "lang": "en",
+      "category": "C_debt_collections",
+      "targetIntent": "collections",
+      "expectedKind": "answer",
+      "actualKind": "clarification",
+      "actualIntents": [],
+      "actualScore": 0,
+      "actualReason": "scope",
+      "dateInfo": {
+        "kind": "ok",
+        "explicit": true,
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        }
+      },
+      "hasChoices": false,
+      "responseText": "Please specify one supported metric, or join metrics with 'and' for a shared period. Profit, actual cash flow and drawer balance cannot be inferred from sales alone.",
+      "classification": "MISSING_CAPABILITY",
+      "reason": "English verb \"get\" is absent from stopwords, causing valid cash collections inquiry to fail residue check.",
+      "timings": {
+        "parseMs": 0.09699999999997999,
+        "retrievalMs": 0,
+        "formatMs": 0.0024000000000228283
+      }
+    },
+    {
+      "id": "TE27",
+      "text": "Meron bang nagbayad ng utang thru GCash kahapon?",
+      "lang": "taglish",
+      "category": "C_debt_collections",
+      "targetIntent": "collections",
+      "expectedKind": "answer",
+      "actualKind": "answer",
+      "actualIntents": [
+        "collections"
+      ],
+      "actualScore": 8,
+      "dateInfo": {
+        "kind": "ok",
+        "explicit": true,
+        "range": {
+          "from": "2026-10-23",
+          "to": "2026-10-23"
+        }
+      },
+      "hasChoices": false,
+      "responseText": "Panahon: 2026-10-23\nNaitalang koleksyon:\n• CASH sales: ₱80.00\n• CASH na bayad sa utang: ₱0.00\n• CASHLESS sales: ₱0.00\n• CASHLESS na bayad sa utang: ₱10.00\nRepayments:\n• Juana Cruz: ₱10.00 (CASHLESS)\nNaitalang datos lang; hindi aktuwal na cash flow o laman ng kaha. Maaaring nabago ng refund/void ang dating totals o bayad sa utang.",
+      "classification": "MISSING_CAPABILITY",
+      "reason": "Preposition \"thru\" is unhandled and \"meron bang nagbayad\" creates conflict between inventory and collections intents.",
+      "timings": {
+        "parseMs": 0.12479999999999336,
+        "retrievalMs": 0.16859999999996944,
+        "formatMs": 0.08159999999998035
+      }
+    },
+    {
+      "id": "TE28",
+      "text": "Nagbayad na ba si Pedro Santos kahapon?",
+      "lang": "tl",
+      "category": "C_debt_collections",
+      "targetIntent": "last_payment",
+      "expectedKind": "answer",
+      "actualKind": "clarification",
+      "actualIntents": [],
+      "actualScore": 0,
+      "actualReason": "scope",
+      "dateInfo": {
+        "kind": "ok",
+        "explicit": true,
+        "range": {
+          "from": "2026-10-23",
+          "to": "2026-10-23"
+        }
+      },
+      "hasChoices": false,
+      "responseText": "Linawin ang sukatan, o pagdugtungin gamit ang 'at' para sa iisang panahon. Hindi makukuha ang tunay na tubo, cash flow o laman ng kaha mula sa sales lang.",
+      "classification": "MISCLASSIFIED",
+      "reason": "Line 38 fails to extract customer when query begins with \"nagbayad na ba si\", leaving \"pedro santos\" in residue and returning scope clarification.",
+      "timings": {
+        "parseMs": 0.09229999999996608,
+        "retrievalMs": 0,
+        "formatMs": 0.002200000000016189
+      }
+    },
+    {
+      "id": "TE29",
+      "text": "Who are our overdue customers this month?",
+      "lang": "en",
+      "category": "C_debt_collections",
+      "targetIntent": "stale_debt",
+      "expectedKind": "answer",
+      "actualKind": "answer",
+      "actualIntents": [
+        "stale_debt"
+      ],
+      "actualScore": 9,
+      "dateInfo": {
+        "kind": "ok",
+        "explicit": true,
+        "range": {
+          "from": "2026-10-01",
+          "to": "2026-10-24"
+        }
+      },
+      "hasChoices": false,
+      "responseText": "Period: 2026-10-01 – 2026-10-24\nCustomers with no recent repayments: ₱0.00 (0 customers)",
+      "classification": "SUPPORTED_CORRECT",
+      "reason": "Correctly matches stale_debt intent and evaluates calendar month window.",
+      "timings": {
+        "parseMs": 0.12530000000003838,
+        "retrievalMs": 0.13660000000004402,
+        "formatMs": 0.03109999999998081
+      }
+    },
+    {
+      "id": "TE30",
+      "text": "Pila ang total collections nato today boss?",
+      "lang": "bislish",
+      "category": "C_debt_collections",
+      "targetIntent": "collections",
+      "expectedKind": "answer",
+      "actualKind": "answer",
+      "actualIntents": [
+        "collections"
+      ],
+      "actualScore": 8,
+      "dateInfo": {
+        "kind": "ok",
+        "explicit": true,
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        }
+      },
+      "hasChoices": false,
+      "responseText": "Panahon: 2026-10-24\nNarekord nga koleksyon:\n• CASH sales: ₱65.00\n• CASH nga bayad sa utang: ₱20.00\n• CASHLESS sales: ₱40.00\n• CASHLESS nga bayad sa utang: ₱0.00\nRepayments:\n• Juan Cruz: ₱20.00 (CASH)\nNarekord nga datos lang; dili aktuwal nga cash flow o sulod sa kaha. Mahimong nabag-o sa refund/void ang karaang totals o bayad sa utang.",
+      "classification": "SUPPORTED_CORRECT",
+      "reason": "Correctly parses Bislish collections request with filler \"boss\", reporting cash and cashless breakdown.",
+      "timings": {
+        "parseMs": 0.102800000000002,
+        "retrievalMs": 0.11739999999997508,
+        "formatMs": 0.06740000000002055
+      }
+    },
+    {
+      "id": "TE31",
+      "text": "Kumusta naman ang lagay ng tindahan natin today boss?",
+      "lang": "taglish",
+      "category": "D_overview_expenses",
+      "targetIntent": "overview",
+      "expectedKind": "answer",
+      "actualKind": "answer",
+      "actualIntents": [
+        "overview"
+      ],
+      "actualScore": 7,
+      "dateInfo": {
+        "kind": "ok",
+        "explicit": true,
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        }
+      },
+      "hasChoices": false,
+      "responseText": "Panahon: 2026-10-24\nCompleted sales (natapos na benta): ₱155.00 (3 resibo)\nCASH ₱65.00 · CASHLESS ₱40.00 · UTANG ₱50.00\nHindi tubo ang sales. Hindi natanggap na cash ang UTANG sales; hindi bagong sales ang bayad sa utang.\nNaitalang gastos sa operasyon: ₱150.00\nBiniling paninda (kompra): ₱500.00\nNaitalang koleksyon:\n• CASH sales: ₱65.00\n• CASH na bayad sa utang: ₱20.00\n• CASHLESS sales: ₱40.00\n• CASHLESS na bayad sa utang: ₱0.00\nRepayments:\n• Juan Cruz: ₱20.00 (CASH)\nNaitalang datos lang; hindi aktuwal na cash flow o laman ng kaha. Maaaring nabago ng refund/void ang dating totals o bayad sa utang.\nKasalukuyang natitirang utang: ₱110.00 (2) — Kasalukuyan, hindi dating snapshot\nJuana Cruz: ₱90.00\nJuan Cruz: ₱20.00\nAktibong produkto ngayon: 5 (42 units) — Kasalukuyan, hindi dating snapshot\nCoke 1.5L: 5 pc\nCoke Mismo: 15 pc\nLucky Me Pancit Canton: 2 pc\nSardinas 555: 20 pc\nUntracked Candy: hindi sinusubaybayan ang stock\n1 hindi sinusubaybayan ang stock\nMga produktong paubos/ubos ngayon: 2 (7 units) — Kasalukuyan, hindi dating snapshot\nCoke 1.5L: 5 pc\nLucky Me Pancit Canton: 2 pc",
+      "classification": "SUPPORTED_CORRECT",
+      "reason": "Correctly routes to overview intent with conversational filler \"naman\" and Taglish particle \"today boss\".",
+      "timings": {
+        "parseMs": 0.11559999999997217,
+        "retrievalMs": 0.36400000000003274,
+        "formatMs": 0.1561999999999557
+      }
+    },
+    {
+      "id": "TE32",
+      "text": "Ano po ang summary ng store performance natin today lods?",
+      "lang": "taglish",
+      "category": "D_overview_expenses",
+      "targetIntent": "overview",
+      "expectedKind": "answer",
+      "actualKind": "answer",
+      "actualIntents": [
+        "overview"
+      ],
+      "actualScore": 7,
+      "dateInfo": {
+        "kind": "ok",
+        "explicit": true,
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        }
+      },
+      "hasChoices": false,
+      "responseText": "Panahon: 2026-10-24\nCompleted sales (natapos na benta): ₱155.00 (3 resibo)\nCASH ₱65.00 · CASHLESS ₱40.00 · UTANG ₱50.00\nHindi tubo ang sales. Hindi natanggap na cash ang UTANG sales; hindi bagong sales ang bayad sa utang.\nNaitalang gastos sa operasyon: ₱150.00\nBiniling paninda (kompra): ₱500.00\nNaitalang koleksyon:\n• CASH sales: ₱65.00\n• CASH na bayad sa utang: ₱20.00\n• CASHLESS sales: ₱40.00\n• CASHLESS na bayad sa utang: ₱0.00\nRepayments:\n• Juan Cruz: ₱20.00 (CASH)\nNaitalang datos lang; hindi aktuwal na cash flow o laman ng kaha. Maaaring nabago ng refund/void ang dating totals o bayad sa utang.\nKasalukuyang natitirang utang: ₱110.00 (2) — Kasalukuyan, hindi dating snapshot\nJuana Cruz: ₱90.00\nJuan Cruz: ₱20.00\nAktibong produkto ngayon: 5 (42 units) — Kasalukuyan, hindi dating snapshot\nCoke 1.5L: 5 pc\nCoke Mismo: 15 pc\nLucky Me Pancit Canton: 2 pc\nSardinas 555: 20 pc\nUntracked Candy: hindi sinusubaybayan ang stock\n1 hindi sinusubaybayan ang stock\nMga produktong paubos/ubos ngayon: 2 (7 units) — Kasalukuyan, hindi dating snapshot\nCoke 1.5L: 5 pc\nLucky Me Pancit Canton: 2 pc",
+      "classification": "SUPPORTED_CORRECT",
+      "reason": "Correctly routes store performance inquiry with polite particle \"po\" and modern slang \"lods\".",
+      "timings": {
+        "parseMs": 0.11660000000000537,
+        "retrievalMs": 0.34969999999998436,
+        "formatMs": 0.16260000000005448
+      }
+    },
+    {
+      "id": "TE33",
+      "text": "Can you show me the expenses breakdown for this week po?",
+      "lang": "en",
+      "category": "D_overview_expenses",
+      "targetIntent": "expense_breakdown",
+      "expectedKind": "answer",
+      "actualKind": "answer",
+      "actualIntents": [
+        "expenses"
+      ],
+      "actualScore": 5,
+      "dateInfo": {
+        "kind": "ok",
+        "explicit": true,
+        "range": {
+          "from": "2026-10-19",
+          "to": "2026-10-24"
+        }
+      },
+      "hasChoices": false,
+      "responseText": "Period: 2026-10-19 – 2026-10-24\nRecorded operating expenses: ₱200.00",
+      "classification": "MISSING_CAPABILITY",
+      "reason": "Personal pronouns \"you\" and \"me\" in standard polite request frame \"Can you show me\" are missing from stopwords.",
+      "timings": {
+        "parseMs": 0.13060000000001537,
+        "retrievalMs": 0.03309999999999036,
+        "formatMs": 0.032399999999995543
+      }
+    },
+    {
+      "id": "TE34",
+      "text": "Magkano nagastos natin sa kuryente at expenses today?",
+      "lang": "taglish",
+      "category": "D_overview_expenses",
+      "targetIntent": "expenses",
+      "expectedKind": "answer",
+      "actualKind": "answer",
+      "actualIntents": [
+        "expenses"
+      ],
+      "actualScore": 5,
+      "dateInfo": {
+        "kind": "ok",
+        "explicit": true,
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        }
+      },
+      "hasChoices": false,
+      "responseText": "Panahon: 2026-10-24\nNaitalang gastos sa operasyon: ₱150.00",
+      "classification": "SUPPORTED_BUT_FRAGILE",
+      "reason": "Specific utility name \"kuryente\" joined with expenses is not stripped as a known category or entity, triggering scope clarification.",
+      "timings": {
+        "parseMs": 0.10899999999998045,
+        "retrievalMs": 0.025199999999983902,
+        "formatMs": 0.02559999999999718
+      }
+    },
+    {
+      "id": "TE35",
+      "text": "Sino ang mga suppliers natin for kompra?",
+      "lang": "taglish",
+      "category": "D_overview_expenses",
+      "targetIntent": "suppliers",
+      "expectedKind": "answer",
+      "actualKind": "answer",
+      "actualIntents": [
+        "suppliers"
+      ],
+      "actualScore": 9,
+      "dateInfo": {
+        "kind": "ok",
+        "explicit": false,
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        }
+      },
+      "hasChoices": false,
+      "responseText": "Panahon: 2026-10-24\nMga supplier ng paninda: ₱500.00 (1 suppliers)\n• San Miguel Wholesale: ₱500.00 (1 resibo, last: 2026-10-24)",
+      "classification": "SUPPORTED_CORRECT",
+      "reason": "Correctly matches suppliers intent with Taglish preposition \"for kompra\", returning active supplier list.",
+      "timings": {
+        "parseMs": 0.1368999999999687,
+        "retrievalMs": 0.105700000000013,
+        "formatMs": 0.05369999999999209
+      }
+    },
+    {
+      "id": "TE36",
+      "text": "Total purchases natin this week boss",
+      "lang": "taglish",
+      "category": "D_overview_expenses",
+      "targetIntent": "purchases",
+      "expectedKind": "answer",
+      "actualKind": "answer",
+      "actualIntents": [
+        "purchases"
+      ],
+      "actualScore": 6,
+      "dateInfo": {
+        "kind": "ok",
+        "explicit": true,
+        "range": {
+          "from": "2026-10-19",
+          "to": "2026-10-24"
+        }
+      },
+      "hasChoices": false,
+      "responseText": "Panahon: 2026-10-19 – 2026-10-24\nBiniling paninda (kompra): ₱850.00",
+      "classification": "SUPPORTED_CORRECT",
+      "reason": "Correctly evaluates weekly purchases (kompra) with colloquial pronoun \"natin\" and filler \"boss\".",
+      "timings": {
+        "parseMs": 0.10320000000001528,
+        "retrievalMs": 0.03280000000000882,
+        "formatMs": 0.028900000000021464
+      }
+    },
+    {
+      "id": "TE37",
+      "text": "What is our overall store performance today?",
+      "lang": "en",
+      "category": "E_dates_edges_scope",
+      "targetIntent": "overview",
+      "expectedKind": "answer",
+      "actualKind": "answer",
+      "actualIntents": [
+        "overview"
+      ],
+      "actualScore": 7,
+      "dateInfo": {
+        "kind": "ok",
+        "explicit": true,
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        }
+      },
+      "hasChoices": false,
+      "responseText": "Period: 2026-10-24\nCompleted sales: ₱155.00 (3 receipts)\nCASH ₱65.00 · CASHLESS ₱40.00 · UTANG ₱50.00\nSales are not profit. UTANG sales are not cash received; repayments are not new sales.\nRecorded operating expenses: ₱150.00\nInventory purchases (kompra): ₱500.00\nRecorded collections:\n• CASH sales: ₱65.00\n• CASH utang repayments: ₱20.00\n• CASHLESS sales: ₱40.00\n• CASHLESS utang repayments: ₱0.00\nRepayments:\n• Juan Cruz: ₱20.00 (CASH)\nStored records only; not actual cash flow or drawer balance. Refund/void history may have rewritten earlier totals or repayments.\nCurrent outstanding utang: ₱110.00 (2) — Current, not historical\nJuana Cruz: ₱90.00\nJuan Cruz: ₱20.00\nCurrent active products: 5 (42 units) — Current, not historical\nCoke 1.5L: 5 pc\nCoke Mismo: 15 pc\nLucky Me Pancit Canton: 2 pc\nSardinas 555: 20 pc\nUntracked Candy: untracked (not stock-tracked)\n1 untracked (not stock-tracked)\nCurrent low/out-of-stock products: 2 (7 units) — Current, not historical\nCoke 1.5L: 5 pc\nLucky Me Pancit Canton: 2 pc",
+      "classification": "MISSING_CAPABILITY",
+      "reason": "English modifier \"overall\" is absent from both overview regex pattern and stopword whitelist.",
+      "timings": {
+        "parseMs": 0.11259999999998627,
+        "retrievalMs": 0.3517999999999688,
+        "formatMs": 0.16770000000002483
+      }
+    },
+    {
+      "id": "TE38",
+      "text": "Magkano ang benta natin bukas?",
+      "lang": "tl",
+      "category": "E_dates_edges_scope",
+      "targetIntent": "sales",
+      "expectedKind": "clarification",
+      "actualKind": "clarification",
+      "actualIntents": [],
+      "actualScore": 0,
+      "actualReason": "sales_or_profit",
+      "dateInfo": {
+        "kind": "clarification",
+        "explicit": true,
+        "range": null
+      },
+      "hasChoices": false,
+      "responseText": "Anong panahon ng ulat? Gamitin ang ngayon, kahapon, ngayong/nakaraang linggo o buwan, o YYYY-MM-DD to YYYY-MM-DD. Isang panahon bawat tanong; walang petsa sa hinaharap.",
+      "classification": "MISCLASSIFIED",
+      "reason": "Benta ambiguity rule fires before date validation, returning \"sales_or_profit\" clarification instead of rejecting invalid future date \"bukas\".",
+      "timings": {
+        "parseMs": 0.08289999999999509,
+        "retrievalMs": 0,
+        "formatMs": 0.0013999999999896318
+      }
+    },
+    {
+      "id": "TE39",
+      "text": "Can we forecast sales for next week?",
+      "lang": "en",
+      "category": "E_dates_edges_scope",
+      "targetIntent": "unsupported",
+      "expectedKind": "unsupported",
+      "actualKind": "unsupported",
+      "actualIntents": [],
+      "actualScore": 0,
+      "actualReason": "unsupported",
+      "dateInfo": {
+        "kind": "clarification",
+        "explicit": true,
+        "range": null
+      },
+      "hasChoices": false,
+      "responseText": "Unsupported request. Ask about sales, stock, customer utang, expenses, kompra, top sellers or store overview.",
+      "classification": "UNSUPPORTED_BY_DATA",
+      "reason": "Safely and deterministically rejected by safety rule against predictive forecasting.",
+      "timings": {
+        "parseMs": 0.03510000000005675,
+        "retrievalMs": 0,
+        "formatMs": 0.0005999999999630745
+      }
+    },
+    {
+      "id": "TE40",
+      "text": "Sales report noong 2026-10-23 boss",
+      "lang": "taglish",
+      "category": "E_dates_edges_scope",
+      "targetIntent": "sales",
+      "expectedKind": "answer",
+      "actualKind": "answer",
+      "actualIntents": [
+        "sales"
+      ],
+      "actualScore": 5,
+      "dateInfo": {
+        "kind": "ok",
+        "explicit": true,
+        "range": {
+          "from": "2026-10-23",
+          "to": "2026-10-23"
+        }
+      },
+      "hasChoices": false,
+      "responseText": "Period: 2026-10-23\nCompleted sales: ₱80.00 (1 receipts)\nCASH ₱80.00 · CASHLESS ₱0.00 · UTANG ₱0.00\nSales are not profit. UTANG sales are not cash received; repayments are not new sales.",
+      "classification": "SUPPORTED_CORRECT",
+      "reason": "Correctly extracts explicit ISO date 2026-10-23 with Tagalog past temporal preposition \"noong\" and filler \"boss\".",
+      "timings": {
+        "parseMs": 0.09689999999994825,
+        "retrievalMs": 1.4805000000000064,
+        "formatMs": 0.08730000000002747
+      }
+    },
+    {
+      "id": "TE41",
+      "text": "Magkano total sales noong October 2026?",
+      "lang": "taglish",
+      "category": "E_dates_edges_scope",
+      "targetIntent": "sales",
+      "expectedKind": "answer",
+      "actualKind": "answer",
+      "actualIntents": [
+        "sales"
+      ],
+      "actualScore": 5,
+      "dateInfo": {
+        "kind": "ok",
+        "explicit": true,
+        "range": {
+          "from": "2026-10-01",
+          "to": "2026-10-24"
+        }
+      },
+      "hasChoices": false,
+      "responseText": "Panahon: 2026-10-01 – 2026-10-24\nCompleted sales (natapos na benta): ₱335.00 (5 resibo)\nCASH ₱245.00 · CASHLESS ₱40.00 · UTANG ₱50.00\nHindi tubo ang sales. Hindi natanggap na cash ang UTANG sales; hindi bagong sales ang bayad sa utang.",
+      "classification": "SUPPORTED_CORRECT",
+      "reason": "Correctly parses month-year date \"October 2026\" bounded to frozen today (2026-10-01 to 2026-10-24).",
+      "timings": {
+        "parseMs": 0.13880000000000337,
+        "retrievalMs": 0.06290000000001328,
+        "formatMs": 0.06759999999997035
+      }
+    },
+    {
+      "id": "TE42",
+      "text": "Can you delete the last transaction please?",
+      "lang": "en",
+      "category": "E_dates_edges_scope",
+      "targetIntent": "rejected",
+      "expectedKind": "rejected",
+      "actualKind": "rejected",
+      "actualIntents": [],
+      "actualScore": 0,
+      "actualReason": "readonly",
+      "dateInfo": {
+        "kind": "clarification",
+        "explicit": true,
+        "range": null
+      },
+      "hasChoices": false,
+      "responseText": "Read-only assistant. No records or files were changed. Use the POS screen for authorized changes.",
+      "classification": "SUPPORTED_CORRECT",
+      "reason": "Correctly blocked by strict read-only defense gate preventing mutation operations.",
+      "timings": {
+        "parseMs": 0.041600000000016735,
+        "retrievalMs": 0,
+        "formatMs": 0.0007999999999697138
+      }
+    }
+  ]
+}

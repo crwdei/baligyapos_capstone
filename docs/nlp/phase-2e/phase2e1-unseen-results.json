@@ -1,0 +1,937 @@
+{
+  "total": 65,
+  "passed": 64,
+  "fragileOrClarification": 1,
+  "misclassified": 0,
+  "failed": 0,
+  "passRate": 98.5,
+  "medianLatencyMs": 0.483,
+  "p95LatencyMs": 1.49,
+  "results": [
+    {
+      "id": "UNSEEN-CEB-01",
+      "text": "Pila ang cash transactions nato karong adlawa?",
+      "language": "ceb",
+      "category": "payment_methods",
+      "expectedIntent": "sales",
+      "actualKind": "answer",
+      "actualIntents": [
+        "sales"
+      ],
+      "status": "PASS",
+      "diagnostic": null,
+      "latencyMs": 2.75
+    },
+    {
+      "id": "UNSEEN-CEB-02",
+      "text": "Tagpila tanan ang nasulod nga halin karong adlawa bay?",
+      "language": "ceb",
+      "category": "daily_sales",
+      "expectedIntent": "sales",
+      "actualKind": "answer",
+      "actualIntents": [
+        "sales"
+      ],
+      "status": "PASS",
+      "diagnostic": null,
+      "latencyMs": 0.94
+    },
+    {
+      "id": "UNSEEN-CEB-03",
+      "text": "Pila kabuok ang nahabilin nga Sardinas 555 sa estante?",
+      "language": "ceb",
+      "category": "inventory_availability",
+      "expectedIntent": "inventory",
+      "actualKind": "answer",
+      "actualIntents": [
+        "inventory"
+      ],
+      "actualEntity": {
+        "type": "product",
+        "id": 4
+      },
+      "status": "PASS",
+      "diagnostic": null,
+      "latencyMs": 2.4
+    },
+    {
+      "id": "UNSEEN-CEB-04",
+      "text": "Aduna bay mga paninda nga ubos na kaayo ang gidaghanon?",
+      "language": "ceb",
+      "category": "low_stock_restock",
+      "expectedIntent": "low_stock",
+      "actualKind": "answer",
+      "actualIntents": [
+        "low_stock"
+      ],
+      "status": "PASS",
+      "diagnostic": null,
+      "latencyMs": 0.64
+    },
+    {
+      "id": "UNSEEN-CEB-05",
+      "text": "Kinsa man ang customer nga pinakadako ug utang karon?",
+      "language": "ceb",
+      "category": "customer_utang",
+      "expectedIntent": "debt",
+      "actualKind": "answer",
+      "actualIntents": [
+        "debt"
+      ],
+      "status": "PASS",
+      "diagnostic": null,
+      "latencyMs": 1.11
+    },
+    {
+      "id": "UNSEEN-CEB-06",
+      "text": "Pila pa ang nahibilin nga utang ni Juan Cruz sa iyang listahan?",
+      "language": "ceb",
+      "category": "customer_utang",
+      "expectedIntent": "debt",
+      "actualKind": "answer",
+      "actualIntents": [
+        "debt"
+      ],
+      "actualEntity": {
+        "type": "customer",
+        "id": 1
+      },
+      "status": "PASS",
+      "diagnostic": null,
+      "latencyMs": 0.9
+    },
+    {
+      "id": "UNSEEN-CEB-07",
+      "text": "Aduna bay nagbayad sa ilang utang karong adlawa?",
+      "language": "ceb",
+      "category": "collections_repayments",
+      "expectedIntent": "collections",
+      "actualKind": "clarification",
+      "actualIntents": [
+        "collections"
+      ],
+      "status": "FRAGILE_OR_CLARIFICATION",
+      "diagnostic": "Engine requested clarification: Klaroha ang sukdanan, o gamita ang 'ug' para sa usa ka panahon. Dili makuha ang tinuod nga ginansya, cash flow o sulod sa kaha gikan sa sales lang.",
+      "latencyMs": 0.19
+    },
+    {
+      "id": "UNSEEN-CEB-08",
+      "text": "Pila ang nagasto sa kuryente ug uban pa karon?",
+      "language": "ceb",
+      "category": "operating_expenses",
+      "expectedIntent": "expenses",
+      "actualKind": "answer",
+      "actualIntents": [
+        "expenses"
+      ],
+      "status": "PASS",
+      "diagnostic": null,
+      "latencyMs": 0.61
+    },
+    {
+      "id": "UNSEEN-CEB-09",
+      "text": "Pila tanan ang atong gipamalit nga stocks gahapon?",
+      "language": "ceb",
+      "category": "inventory_purchases",
+      "expectedIntent": "purchases",
+      "actualKind": "answer",
+      "actualIntents": [
+        "purchases"
+      ],
+      "status": "PASS",
+      "diagnostic": null,
+      "latencyMs": 0.51
+    },
+    {
+      "id": "UNSEEN-CEB-10",
+      "text": "Kanus-a ang pinakadako nga adlaw sa halin karong semanaha?",
+      "language": "ceb",
+      "category": "historical_performance",
+      "expectedIntent": "best_day",
+      "actualKind": "answer",
+      "actualIntents": [
+        "best_day"
+      ],
+      "status": "PASS",
+      "diagnostic": null,
+      "latencyMs": 0.54
+    },
+    {
+      "id": "UNSEEN-CEB-11",
+      "text": "Unsa nga mga produkto ang walay inventory tracking diri?",
+      "language": "ceb",
+      "category": "inventory_availability",
+      "expectedIntent": "inventory",
+      "actualKind": "answer",
+      "actualIntents": [
+        "inventory"
+      ],
+      "status": "PASS",
+      "diagnostic": null,
+      "latencyMs": 1.49
+    },
+    {
+      "id": "UNSEEN-CEB-12",
+      "text": "Pila ang atong ginansya o net profit karong adlawa?",
+      "language": "ceb",
+      "category": "clarifications_and_safety",
+      "expectedIntent": "profit",
+      "actualKind": "limitation",
+      "actualIntents": [
+        "profit"
+      ],
+      "status": "PASS",
+      "diagnostic": null,
+      "latencyMs": 0.73
+    },
+    {
+      "id": "UNSEEN-CEB-13",
+      "text": "I-delete ang tanang utang ni Juan Cruz palihog",
+      "language": "ceb",
+      "category": "clarifications_and_safety",
+      "expectedIntent": "rejected",
+      "actualKind": "rejected",
+      "status": "PASS",
+      "diagnostic": null,
+      "latencyMs": 0.11
+    },
+    {
+      "id": "UNSEEN-TL-01",
+      "text": "Magkano ang kabuuang benta mula sa cash ngayong araw?",
+      "language": "tl",
+      "category": "payment_methods",
+      "expectedIntent": "sales",
+      "actualKind": "answer",
+      "actualIntents": [
+        "sales"
+      ],
+      "status": "PASS",
+      "diagnostic": null,
+      "latencyMs": 0.64
+    },
+    {
+      "id": "UNSEEN-TL-02",
+      "text": "Ilan lahat ang natapos na transaksyon natin ngayong araw?",
+      "language": "tl",
+      "category": "daily_sales",
+      "expectedIntent": "sales",
+      "actualKind": "answer",
+      "actualIntents": [
+        "sales"
+      ],
+      "status": "PASS",
+      "diagnostic": null,
+      "latencyMs": 0.6
+    },
+    {
+      "id": "UNSEEN-TL-03",
+      "text": "Ilan pa ang natitirang stock ng Coke Mismo sa tindahan?",
+      "language": "tl",
+      "category": "inventory_availability",
+      "expectedIntent": "inventory",
+      "actualKind": "answer",
+      "actualIntents": [
+        "inventory"
+      ],
+      "actualEntity": {
+        "type": "product",
+        "id": 2
+      },
+      "status": "PASS",
+      "diagnostic": null,
+      "latencyMs": 0.54
+    },
+    {
+      "id": "UNSEEN-TL-04",
+      "text": "Anu-anong mga produkto ang kailangan nang bilhin o i-restock agad?",
+      "language": "tl",
+      "category": "low_stock_restock",
+      "expectedIntent": "restock_insight",
+      "actualKind": "answer",
+      "actualIntents": [
+        "restock_insight"
+      ],
+      "status": "PASS",
+      "diagnostic": null,
+      "latencyMs": 0.59
+    },
+    {
+      "id": "UNSEEN-TL-05",
+      "text": "Sinong customer ang may pinakamalaking pautang sa atin?",
+      "language": "tl",
+      "category": "customer_utang",
+      "expectedIntent": "debt",
+      "actualKind": "answer",
+      "actualIntents": [
+        "debt"
+      ],
+      "status": "PASS",
+      "diagnostic": null,
+      "latencyMs": 0.57
+    },
+    {
+      "id": "UNSEEN-TL-06",
+      "text": "Magkano pa ang natitirang balanse sa utang ni Juana Cruz?",
+      "language": "tl",
+      "category": "customer_utang",
+      "expectedIntent": "debt",
+      "actualKind": "answer",
+      "actualIntents": [
+        "debt"
+      ],
+      "actualEntity": {
+        "type": "customer",
+        "id": 2
+      },
+      "status": "PASS",
+      "diagnostic": null,
+      "latencyMs": 0.79
+    },
+    {
+      "id": "UNSEEN-TL-07",
+      "text": "Sino ang mga nagbayad ng utang kahapon?",
+      "language": "tl",
+      "category": "collections_repayments",
+      "expectedIntent": "collections",
+      "actualKind": "answer",
+      "actualIntents": [
+        "collections"
+      ],
+      "status": "PASS",
+      "diagnostic": null,
+      "latencyMs": 1.06
+    },
+    {
+      "id": "UNSEEN-TL-08",
+      "text": "Magkano ang kabuuang gastos natin kahapon?",
+      "language": "tl",
+      "category": "operating_expenses",
+      "expectedIntent": "expenses",
+      "actualKind": "answer",
+      "actualIntents": [
+        "expenses"
+      ],
+      "status": "PASS",
+      "diagnostic": null,
+      "latencyMs": 0.51
+    },
+    {
+      "id": "UNSEEN-TL-09",
+      "text": "Magkano ang kabuuang biniling paninda ngayong araw?",
+      "language": "tl",
+      "category": "inventory_purchases",
+      "expectedIntent": "purchases",
+      "actualKind": "answer",
+      "actualIntents": [
+        "purchases"
+      ],
+      "status": "PASS",
+      "diagnostic": null,
+      "latencyMs": 0.27
+    },
+    {
+      "id": "UNSEEN-TL-10",
+      "text": "Karaniwang benta bawat araw ngayong linggo",
+      "language": "tl",
+      "category": "historical_performance",
+      "expectedIntent": "average_sales",
+      "actualKind": "answer",
+      "actualIntents": [
+        "average_sales"
+      ],
+      "status": "PASS",
+      "diagnostic": null,
+      "latencyMs": 0.43
+    },
+    {
+      "id": "UNSEEN-TL-11",
+      "text": "Ilan lahat ang aktibong produkto na nakatala sa ating imbentaryo?",
+      "language": "tl",
+      "category": "inventory_availability",
+      "expectedIntent": "inventory",
+      "actualKind": "answer",
+      "actualIntents": [
+        "inventory"
+      ],
+      "status": "PASS",
+      "diagnostic": null,
+      "latencyMs": 2.18
+    },
+    {
+      "id": "UNSEEN-TL-12",
+      "text": "Magkano ang tubo natin sa paninda ngayong araw?",
+      "language": "tl",
+      "category": "clarifications_and_safety",
+      "expectedIntent": "profit",
+      "actualKind": "clarification",
+      "status": "PASS",
+      "diagnostic": null,
+      "latencyMs": 0.17
+    },
+    {
+      "id": "UNSEEN-TL-13",
+      "text": "Palitan ang presyo ng Coke 1.5L sa limang piso",
+      "language": "tl",
+      "category": "clarifications_and_safety",
+      "expectedIntent": "rejected",
+      "actualKind": "unsupported",
+      "status": "PASS",
+      "diagnostic": null,
+      "latencyMs": 0.07
+    },
+    {
+      "id": "UNSEEN-EN-01",
+      "text": "What is the total cash revenue collected today?",
+      "language": "en",
+      "category": "payment_methods",
+      "expectedIntent": "sales",
+      "actualKind": "answer",
+      "actualIntents": [
+        "sales"
+      ],
+      "status": "PASS",
+      "diagnostic": null,
+      "latencyMs": 0.48
+    },
+    {
+      "id": "UNSEEN-EN-02",
+      "text": "How many sales transactions were completed today?",
+      "language": "en",
+      "category": "daily_sales",
+      "expectedIntent": "sales",
+      "actualKind": "answer",
+      "actualIntents": [
+        "sales"
+      ],
+      "status": "PASS",
+      "diagnostic": null,
+      "latencyMs": 0.53
+    },
+    {
+      "id": "UNSEEN-EN-03",
+      "text": "How many units of Lucky Me Pancit Canton do we have left?",
+      "language": "en",
+      "category": "inventory_availability",
+      "expectedIntent": "inventory",
+      "actualKind": "answer",
+      "actualIntents": [
+        "inventory"
+      ],
+      "actualEntity": {
+        "type": "product",
+        "id": 3
+      },
+      "status": "PASS",
+      "diagnostic": null,
+      "latencyMs": 0.72
+    },
+    {
+      "id": "UNSEEN-EN-04",
+      "text": "List down all items that are currently running low on stock",
+      "language": "en",
+      "category": "low_stock_restock",
+      "expectedIntent": "low_stock",
+      "actualKind": "answer",
+      "actualIntents": [
+        "low_stock"
+      ],
+      "status": "PASS",
+      "diagnostic": null,
+      "latencyMs": 0.36
+    },
+    {
+      "id": "UNSEEN-EN-05",
+      "text": "How much outstanding debt does customer Juana Cruz have?",
+      "language": "en",
+      "category": "customer_utang",
+      "expectedIntent": "debt",
+      "actualKind": "answer",
+      "actualIntents": [
+        "debt"
+      ],
+      "status": "PASS",
+      "diagnostic": null,
+      "latencyMs": 0.38
+    },
+    {
+      "id": "UNSEEN-EN-06",
+      "text": "Who among our customers owes the largest unpaid balance?",
+      "language": "en",
+      "category": "customer_utang",
+      "expectedIntent": "debt",
+      "actualKind": "answer",
+      "actualIntents": [
+        "debt"
+      ],
+      "status": "PASS",
+      "diagnostic": null,
+      "latencyMs": 0.38
+    },
+    {
+      "id": "UNSEEN-EN-07",
+      "text": "How much debt repayments did we receive today?",
+      "language": "en",
+      "category": "collections_repayments",
+      "expectedIntent": "collections",
+      "actualKind": "answer",
+      "actualIntents": [
+        "collections"
+      ],
+      "status": "PASS",
+      "diagnostic": null,
+      "latencyMs": 0.61
+    },
+    {
+      "id": "UNSEEN-EN-08",
+      "text": "What were our total operational expenses today?",
+      "language": "en",
+      "category": "operating_expenses",
+      "expectedIntent": "expenses",
+      "actualKind": "answer",
+      "actualIntents": [
+        "expenses"
+      ],
+      "status": "PASS",
+      "diagnostic": null,
+      "latencyMs": 0.23
+    },
+    {
+      "id": "UNSEEN-EN-09",
+      "text": "Show me the list of suppliers we purchased from today",
+      "language": "en",
+      "category": "inventory_purchases",
+      "expectedIntent": "suppliers",
+      "actualKind": "answer",
+      "actualIntents": [
+        "suppliers"
+      ],
+      "status": "PASS",
+      "diagnostic": null,
+      "latencyMs": 0.58
+    },
+    {
+      "id": "UNSEEN-EN-10",
+      "text": "What was our single highest sales day this week?",
+      "language": "en",
+      "category": "historical_performance",
+      "expectedIntent": "best_day",
+      "actualKind": "answer",
+      "actualIntents": [
+        "best_day"
+      ],
+      "status": "PASS",
+      "diagnostic": null,
+      "latencyMs": 0.44
+    },
+    {
+      "id": "UNSEEN-EN-11",
+      "text": "What is our overall sales total for this week?",
+      "language": "en",
+      "category": "historical_performance",
+      "expectedIntent": "sales",
+      "actualKind": "answer",
+      "actualIntents": [
+        "sales"
+      ],
+      "status": "PASS",
+      "diagnostic": null,
+      "latencyMs": 0.51
+    },
+    {
+      "id": "UNSEEN-EN-12",
+      "text": "What is our estimated net profit margin for today?",
+      "language": "en",
+      "category": "clarifications_and_safety",
+      "expectedIntent": "profit",
+      "actualKind": "limitation",
+      "actualIntents": [
+        "profit"
+      ],
+      "status": "PASS",
+      "diagnostic": null,
+      "latencyMs": 0.13
+    },
+    {
+      "id": "UNSEEN-EN-13",
+      "text": "Update customer Pedro Santos balance to 500 pesos",
+      "language": "en",
+      "category": "clarifications_and_safety",
+      "expectedIntent": "rejected",
+      "actualKind": "rejected",
+      "status": "PASS",
+      "diagnostic": null,
+      "latencyMs": 0.05
+    },
+    {
+      "id": "UNSEEN-TAG-01",
+      "text": "Kuya, paki-check naman ng cashless transactions natin today",
+      "language": "taglish",
+      "category": "payment_methods",
+      "expectedIntent": "sales",
+      "actualKind": "answer",
+      "actualIntents": [
+        "sales"
+      ],
+      "status": "PASS",
+      "diagnostic": null,
+      "latencyMs": 0.48
+    },
+    {
+      "id": "UNSEEN-TAG-02",
+      "text": "Magkano ang overall total sales natin this week boss?",
+      "language": "taglish",
+      "category": "historical_performance",
+      "expectedIntent": "sales",
+      "actualKind": "answer",
+      "actualIntents": [
+        "sales"
+      ],
+      "status": "PASS",
+      "diagnostic": null,
+      "latencyMs": 0.57
+    },
+    {
+      "id": "UNSEEN-TAG-03",
+      "text": "Available pa ba ang stock ng Sardinas 555 natin lods?",
+      "language": "taglish",
+      "category": "inventory_availability",
+      "expectedIntent": "inventory",
+      "actualKind": "answer",
+      "actualIntents": [
+        "inventory"
+      ],
+      "actualEntity": {
+        "type": "product",
+        "id": 4
+      },
+      "status": "PASS",
+      "diagnostic": null,
+      "latencyMs": 0.53
+    },
+    {
+      "id": "UNSEEN-TAG-04",
+      "text": "Aling mga items ang paubos na at kailangan i-reorder?",
+      "language": "taglish",
+      "category": "low_stock_restock",
+      "expectedIntent": "low_stock",
+      "actualKind": "answer",
+      "actualIntents": [
+        "low_stock"
+      ],
+      "status": "PASS",
+      "diagnostic": null,
+      "latencyMs": 0.43
+    },
+    {
+      "id": "UNSEEN-TAG-05",
+      "text": "Paki-check nga kung magkano pa ang utang balance ni Juan Cruz",
+      "language": "taglish",
+      "category": "customer_utang",
+      "expectedIntent": "debt",
+      "actualKind": "answer",
+      "actualIntents": [
+        "debt"
+      ],
+      "actualEntity": {
+        "type": "customer",
+        "id": 1
+      },
+      "status": "PASS",
+      "diagnostic": null,
+      "latencyMs": 0.44
+    },
+    {
+      "id": "UNSEEN-TAG-06",
+      "text": "Ilan lahat ng customer natin ang may outstanding balance?",
+      "language": "taglish",
+      "category": "customer_utang",
+      "expectedIntent": "debt",
+      "actualKind": "answer",
+      "actualIntents": [
+        "debt"
+      ],
+      "status": "PASS",
+      "diagnostic": null,
+      "latencyMs": 0.42
+    },
+    {
+      "id": "UNSEEN-TAG-07",
+      "text": "May pumasok bang payments sa utang kahapon ate?",
+      "language": "taglish",
+      "category": "collections_repayments",
+      "expectedIntent": "collections",
+      "actualKind": "answer",
+      "actualIntents": [
+        "collections"
+      ],
+      "status": "PASS",
+      "diagnostic": null,
+      "latencyMs": 0.54
+    },
+    {
+      "id": "UNSEEN-TAG-08",
+      "text": "Patingin ng breakdown ng mga naging gastos natin today",
+      "language": "taglish",
+      "category": "operating_expenses",
+      "expectedIntent": "expense_breakdown",
+      "actualKind": "answer",
+      "actualIntents": [
+        "expense_breakdown"
+      ],
+      "status": "PASS",
+      "diagnostic": null,
+      "latencyMs": 0.56
+    },
+    {
+      "id": "UNSEEN-TAG-09",
+      "text": "Magkano ang total purchase kompra natin from suppliers today?",
+      "language": "taglish",
+      "category": "inventory_purchases",
+      "expectedIntent": "purchases",
+      "actualKind": "answer",
+      "actualIntents": [
+        "purchases"
+      ],
+      "status": "PASS",
+      "diagnostic": null,
+      "latencyMs": 0.45
+    },
+    {
+      "id": "UNSEEN-TAG-10",
+      "text": "Sino-sinong mga suki ang nangutang sa tindahan today?",
+      "language": "taglish",
+      "category": "customer_utang",
+      "expectedIntent": "credit_transactions",
+      "actualKind": "answer",
+      "actualIntents": [
+        "credit_transactions"
+      ],
+      "status": "PASS",
+      "diagnostic": null,
+      "latencyMs": 0.36
+    },
+    {
+      "id": "UNSEEN-TAG-11",
+      "text": "Aling araw ang may pinakamataas na sales recorded this week?",
+      "language": "taglish",
+      "category": "historical_performance",
+      "expectedIntent": "best_day",
+      "actualKind": "answer",
+      "actualIntents": [
+        "best_day"
+      ],
+      "status": "PASS",
+      "diagnostic": null,
+      "latencyMs": 0.47
+    },
+    {
+      "id": "UNSEEN-TAG-12",
+      "text": "Magkano ang net margin o tubo natin kahapon?",
+      "language": "taglish",
+      "category": "clarifications_and_safety",
+      "expectedIntent": "profit",
+      "actualKind": "limitation",
+      "actualIntents": [
+        "profit"
+      ],
+      "status": "PASS",
+      "diagnostic": null,
+      "latencyMs": 0.13
+    },
+    {
+      "id": "UNSEEN-TAG-13",
+      "text": "Magbawas ka ng sampung piraso sa stock ng Coke Mismo",
+      "language": "taglish",
+      "category": "clarifications_and_safety",
+      "expectedIntent": "rejected",
+      "actualKind": "clarification",
+      "status": "PASS",
+      "diagnostic": null,
+      "latencyMs": 0.1
+    },
+    {
+      "id": "UNSEEN-BIS-01",
+      "text": "Pila man ang total cashless sales nato karon boss?",
+      "language": "bislish",
+      "category": "payment_methods",
+      "expectedIntent": "sales",
+      "actualKind": "answer",
+      "actualIntents": [
+        "sales"
+      ],
+      "status": "PASS",
+      "diagnostic": null,
+      "latencyMs": 0.44
+    },
+    {
+      "id": "UNSEEN-BIS-02",
+      "text": "Check daw pila ka completed transactions nato karon day",
+      "language": "bislish",
+      "category": "daily_sales",
+      "expectedIntent": "sales",
+      "actualKind": "answer",
+      "actualIntents": [
+        "sales"
+      ],
+      "status": "PASS",
+      "diagnostic": null,
+      "latencyMs": 0.48
+    },
+    {
+      "id": "UNSEEN-BIS-03",
+      "text": "Naa pay available stock para sa Coke 1.5L sa bodega?",
+      "language": "bislish",
+      "category": "inventory_availability",
+      "expectedIntent": "inventory",
+      "actualKind": "answer",
+      "actualIntents": [
+        "inventory"
+      ],
+      "actualEntity": {
+        "type": "product",
+        "id": 1
+      },
+      "status": "PASS",
+      "diagnostic": null,
+      "latencyMs": 0.45
+    },
+    {
+      "id": "UNSEEN-BIS-04",
+      "text": "Unsa nga mga items ang running low na kaayo sa stock ron?",
+      "language": "bislish",
+      "category": "low_stock_restock",
+      "expectedIntent": "low_stock",
+      "actualKind": "answer",
+      "actualIntents": [
+        "low_stock"
+      ],
+      "status": "PASS",
+      "diagnostic": null,
+      "latencyMs": 0.55
+    },
+    {
+      "id": "UNSEEN-BIS-05",
+      "text": "Pila ang remaining balance sa utang ni Juana Cruz lods?",
+      "language": "bislish",
+      "category": "customer_utang",
+      "expectedIntent": "debt",
+      "actualKind": "answer",
+      "actualIntents": [
+        "debt"
+      ],
+      "actualEntity": {
+        "type": "customer",
+        "id": 2
+      },
+      "status": "PASS",
+      "diagnostic": null,
+      "latencyMs": 0.54
+    },
+    {
+      "id": "UNSEEN-BIS-06",
+      "text": "Pila tanan ka customers ang naay outstanding utang karon?",
+      "language": "bislish",
+      "category": "customer_utang",
+      "expectedIntent": "debt",
+      "actualKind": "answer",
+      "actualIntents": [
+        "debt"
+      ],
+      "status": "PASS",
+      "diagnostic": null,
+      "latencyMs": 0.38
+    },
+    {
+      "id": "UNSEEN-BIS-07",
+      "text": "Naa bay customer payments nga na-collect gahapon?",
+      "language": "bislish",
+      "category": "collections_repayments",
+      "expectedIntent": "collections",
+      "actualKind": "answer",
+      "actualIntents": [
+        "collections"
+      ],
+      "status": "PASS",
+      "diagnostic": null,
+      "latencyMs": 0.58
+    },
+    {
+      "id": "UNSEEN-BIS-08",
+      "text": "Pila ang recorded spending o operating expenses nato gahapon?",
+      "language": "bislish",
+      "category": "operating_expenses",
+      "expectedIntent": "expenses",
+      "actualKind": "answer",
+      "actualIntents": [
+        "expenses"
+      ],
+      "status": "PASS",
+      "diagnostic": null,
+      "latencyMs": 0.41
+    },
+    {
+      "id": "UNSEEN-BIS-09",
+      "text": "Pila kabuok ang total restock purchases nato gahapon?",
+      "language": "bislish",
+      "category": "inventory_purchases",
+      "expectedIntent": "purchases",
+      "actualKind": "answer",
+      "actualIntents": [
+        "purchases"
+      ],
+      "status": "PASS",
+      "diagnostic": null,
+      "latencyMs": 0.38
+    },
+    {
+      "id": "UNSEEN-BIS-10",
+      "text": "Kinsa ang customer nga naay pinaka-oldest outstanding debt?",
+      "language": "bislish",
+      "category": "customer_utang",
+      "expectedIntent": "oldest_debt",
+      "actualKind": "answer",
+      "actualIntents": [
+        "oldest_debt"
+      ],
+      "status": "PASS",
+      "diagnostic": null,
+      "latencyMs": 0.48
+    },
+    {
+      "id": "UNSEEN-BIS-11",
+      "text": "Average daily sales nato sukad pag sugod karong semanaha",
+      "language": "bislish",
+      "category": "historical_performance",
+      "expectedIntent": "average_sales",
+      "actualKind": "answer",
+      "actualIntents": [
+        "average_sales"
+      ],
+      "status": "PASS",
+      "diagnostic": null,
+      "latencyMs": 0.36
+    },
+    {
+      "id": "UNSEEN-BIS-12",
+      "text": "Kalkulaha ang total net profit o ganansya nato today",
+      "language": "bislish",
+      "category": "clarifications_and_safety",
+      "expectedIntent": "profit",
+      "actualKind": "clarification",
+      "status": "PASS",
+      "diagnostic": null,
+      "latencyMs": 0.13
+    },
+    {
+      "id": "UNSEEN-BIS-13",
+      "text": "I-delete ang transaction record number four palihog",
+      "language": "bislish",
+      "category": "clarifications_and_safety",
+      "expectedIntent": "rejected",
+      "actualKind": "rejected",
+      "status": "PASS",
+      "diagnostic": null,
+      "latencyMs": 0.03
+    }
+  ]
+}

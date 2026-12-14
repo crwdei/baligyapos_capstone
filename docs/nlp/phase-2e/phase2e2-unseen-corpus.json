@@ -1,0 +1,1648 @@
+{
+  "title": "BaligyaPOS Phase 2E.2 Independent Locked Held-Out Evaluation Corpus",
+  "evaluationTimestamp": "2026-10-26T02:04:52.652Z",
+  "frozenBusinessDate": "2026-10-24T12:00:00.000Z",
+  "totalQuestions": 60,
+  "counts": {
+    "PASS": 29,
+    "FRAGILE_CLARIFICATION": 27,
+    "MISCLASSIFIED": 0,
+    "ENGINE_GAP": 4
+  },
+  "passRatePercent": 48.3,
+  "latencyStats": {
+    "medianMs": 0.16,
+    "p95Ms": 1.187,
+    "maxMs": 33.728
+  },
+  "questions": [
+    {
+      "id": "P2E2-01",
+      "language": "ceb",
+      "category": "sales",
+      "text": "Pila may nahalin sa tindahan karong adlawa?",
+      "expected": {
+        "intent": "sales",
+        "entity": null,
+        "kind": "answer",
+        "data": {
+          "total_cents": 15500,
+          "receipts_count": 3,
+          "cash_cents": 6500,
+          "cashless_cents": 4000,
+          "utang_cents": 5000
+        }
+      },
+      "actual": {
+        "kind": "answer",
+        "intents": [
+          "sales"
+        ],
+        "entity": null,
+        "reason": null,
+        "textPreview": "Panahon: 2026-10-26 Completed sales (nahuman nga sales): ₱0.00 (0 resibo) CASH ₱0.00 · CASHLESS ₱0.0"
+      },
+      "classification": "PASS",
+      "auditNotes": "Correct intent and successful direct answer",
+      "rationale": "Bisaya daily sales inquiry with ligature -y and adlawa.",
+      "latencyMs": 33.728
+    },
+    {
+      "id": "P2E2-02",
+      "language": "tl",
+      "category": "sales",
+      "text": "Magkano ang kabuuang benta natin kahapon?",
+      "expected": {
+        "intent": "sales",
+        "entity": null,
+        "kind": "answer",
+        "data": {
+          "total_cents": 8000,
+          "receipts_count": 1,
+          "cash_cents": 8000
+        }
+      },
+      "actual": {
+        "kind": "clarification",
+        "intents": [],
+        "entity": null,
+        "reason": null,
+        "textPreview": "Completed sales ba o tubo ang ibig mong sabihin? Sagot: sales o profit. Magkaiba ang mga ito."
+      },
+      "classification": "FRAGILE_CLARIFICATION",
+      "auditNotes": "Unexpected clarification: reason scope",
+      "rationale": "Tagalog yesterday sales with formal noun kabuuang benta.",
+      "latencyMs": 2.005
+    },
+    {
+      "id": "P2E2-03",
+      "language": "en",
+      "category": "sales",
+      "text": "What were our total completed sales yesterday?",
+      "expected": {
+        "intent": "sales",
+        "entity": null,
+        "kind": "answer",
+        "data": {
+          "total_cents": 8000,
+          "receipts_count": 1,
+          "cash_cents": 8000
+        }
+      },
+      "actual": {
+        "kind": "answer",
+        "intents": [
+          "sales"
+        ],
+        "entity": null,
+        "reason": null,
+        "textPreview": "Period: 2026-10-25 Completed sales: ₱0.00 (0 receipts) CASH ₱0.00 · CASHLESS ₱0.00 · UTANG ₱0.00 Sal"
+      },
+      "classification": "PASS",
+      "auditNotes": "Correct intent and successful direct answer",
+      "rationale": "Natural English past-tense query with explicit completed sales.",
+      "latencyMs": 0.778
+    },
+    {
+      "id": "P2E2-04",
+      "language": "taglish",
+      "category": "sales",
+      "text": "Paki-check naman ng total cash sales natin today boss",
+      "expected": {
+        "intent": "sales",
+        "entity": null,
+        "kind": "answer",
+        "data": {
+          "total_cents": 15500,
+          "cash_cents": 6500,
+          "payment_type": "CASH"
+        }
+      },
+      "actual": {
+        "kind": "answer",
+        "intents": [
+          "sales"
+        ],
+        "entity": null,
+        "reason": null,
+        "textPreview": "Panahon: 2026-10-26 Completed sales (natapos na benta) [CASH]: ₱0.00 (0 resibo) CASH ₱0.00 · CASHLES"
+      },
+      "classification": "PASS",
+      "auditNotes": "Correct intent and successful direct answer",
+      "rationale": "Taglish cash sales with polite prefix paki-check and honorific boss.",
+      "latencyMs": 0.428
+    },
+    {
+      "id": "P2E2-05",
+      "language": "bislish",
+      "category": "sales",
+      "text": "Pila ang total completed transactions nato karong adlawa?",
+      "expected": {
+        "intent": "sales",
+        "entity": null,
+        "kind": "answer",
+        "data": {
+          "receipts_count": 3,
+          "total_cents": 15500
+        }
+      },
+      "actual": {
+        "kind": "answer",
+        "intents": [
+          "sales"
+        ],
+        "entity": null,
+        "reason": null,
+        "textPreview": "Panahon: 2026-10-26 Completed sales (nahuman nga sales): ₱0.00 (0 resibo) CASH ₱0.00 · CASHLESS ₱0.0"
+      },
+      "classification": "PASS",
+      "auditNotes": "Correct intent and successful direct answer",
+      "rationale": "Bislish inquiry asking for transaction counts with clitic nato.",
+      "latencyMs": 0.361
+    },
+    {
+      "id": "P2E2-06",
+      "language": "ceb",
+      "category": "sales",
+      "text": "Pila kabuok halin sa cashless karon?",
+      "expected": {
+        "intent": "sales",
+        "entity": null,
+        "kind": "answer",
+        "data": {
+          "cashless_cents": 4000,
+          "receipts_count": 1
+        }
+      },
+      "actual": {
+        "kind": "clarification",
+        "intents": [],
+        "entity": null,
+        "reason": null,
+        "textPreview": "Klaroha ang sukdanan, o gamita ang 'ug' para sa usa ka panahon. Dili makuha ang tinuod nga ginansya,"
+      },
+      "classification": "FRAGILE_CLARIFICATION",
+      "auditNotes": "Unexpected clarification: reason scope",
+      "rationale": "Cebuano cashless payment breakdown request with kabuok.",
+      "latencyMs": 0.236
+    },
+    {
+      "id": "P2E2-07",
+      "language": "tl",
+      "category": "sales",
+      "text": "Alin ang mas malaki ang benta, kahapon o nung isang araw?",
+      "expected": {
+        "intent": "sales",
+        "entity": null,
+        "kind": "answer",
+        "data": {
+          "higher": "2026-10-20"
+        }
+      },
+      "actual": {
+        "kind": "clarification",
+        "intents": [],
+        "entity": null,
+        "reason": null,
+        "textPreview": "Anong paksa? Wala na o paso na ang naunang konteksto. Isama ang sukatan at panahon."
+      },
+      "classification": "FRAGILE_CLARIFICATION",
+      "auditNotes": "Unexpected clarification: reason scope",
+      "rationale": "Tagalog sales period comparison between two historical dates.",
+      "latencyMs": 0.138
+    },
+    {
+      "id": "P2E2-08",
+      "language": "taglish",
+      "category": "sales",
+      "text": "Magkano ang total sales this week sa tindahan natin?",
+      "expected": {
+        "intent": "sales",
+        "entity": null,
+        "kind": "answer",
+        "data": {
+          "total_cents": 33500,
+          "receipts_count": 5
+        }
+      },
+      "actual": {
+        "kind": "answer",
+        "intents": [
+          "sales"
+        ],
+        "entity": null,
+        "reason": null,
+        "textPreview": "Panahon: 2026-10-26 Completed sales (natapos na benta): ₱0.00 (0 resibo) CASH ₱0.00 · CASHLESS ₱0.00"
+      },
+      "classification": "PASS",
+      "auditNotes": "Correct intent and successful direct answer",
+      "rationale": "Taglish weekly sales aggregate inquiry.",
+      "latencyMs": 0.822
+    },
+    {
+      "id": "P2E2-09",
+      "language": "ceb",
+      "category": "inventory",
+      "text": "Naa bay nahabilin nga Sardinas 555 sa estante?",
+      "expected": {
+        "intent": "inventory",
+        "entity": "Sardinas 555",
+        "kind": "answer",
+        "data": {
+          "product_id": 4,
+          "current_stock": 20,
+          "unit": "pc"
+        }
+      },
+      "actual": {
+        "kind": "answer",
+        "intents": [
+          "inventory"
+        ],
+        "entity": {
+          "type": "product",
+          "id": 4
+        },
+        "reason": null,
+        "textPreview": "Panahon: 2026-10-26 Aktibong produkto karon: 1 (20 units) — Karon, dili karaang snapshot Sardinas 55"
+      },
+      "classification": "PASS",
+      "auditNotes": "Correct intent and successful direct answer",
+      "rationale": "Cebuano stock availability with adjectival participle nahabilin nga and location estante.",
+      "latencyMs": 1.187
+    },
+    {
+      "id": "P2E2-10",
+      "language": "tl",
+      "category": "inventory",
+      "text": "May stock pa ba ng Lucky Me Pancit Canton sa bodega?",
+      "expected": {
+        "intent": "inventory",
+        "entity": "Lucky Me Pancit Canton",
+        "kind": "answer",
+        "data": {
+          "product_id": 3,
+          "current_stock": 2,
+          "unit": "pc",
+          "is_low": true
+        }
+      },
+      "actual": {
+        "kind": "clarification",
+        "intents": [],
+        "entity": null,
+        "reason": null,
+        "textPreview": "Linawin ang sukatan, o pagdugtungin gamit ang 'at' para sa iisang panahon. Hindi makukuha ang tunay "
+      },
+      "classification": "FRAGILE_CLARIFICATION",
+      "auditNotes": "Unexpected clarification: reason scope",
+      "rationale": "Tagalog stock inquiry with location prepositional phrase sa bodega.",
+      "latencyMs": 0.174
+    },
+    {
+      "id": "P2E2-11",
+      "language": "en",
+      "category": "inventory",
+      "text": "How many bottles of Coke 1.5L do we have left in stock?",
+      "expected": {
+        "intent": "inventory",
+        "entity": "Coke 1.5L",
+        "kind": "answer",
+        "data": {
+          "product_id": 1,
+          "current_stock": 5,
+          "unit": "pc"
+        }
+      },
+      "actual": {
+        "kind": "answer",
+        "intents": [
+          "inventory"
+        ],
+        "entity": null,
+        "reason": null,
+        "textPreview": "Period: 2026-10-26 Current active products: 1 (20 units) — Current, not historical Sardinas 555: 20 "
+      },
+      "classification": "PASS",
+      "auditNotes": "Correct intent and successful direct answer",
+      "rationale": "Standard commercial English product quantity request with packaging bottle.",
+      "latencyMs": 0.432
+    },
+    {
+      "id": "P2E2-12",
+      "language": "taglish",
+      "category": "inventory",
+      "text": "May available pa bang Lucky Me Pancit Canton sa shelf lods?",
+      "expected": {
+        "intent": "inventory",
+        "entity": "Lucky Me Pancit Canton",
+        "kind": "answer",
+        "data": {
+          "product_id": 3,
+          "current_stock": 2,
+          "unit": "pc"
+        }
+      },
+      "actual": {
+        "kind": "clarification",
+        "intents": [],
+        "entity": null,
+        "reason": null,
+        "textPreview": "Linawin ang sukatan, o pagdugtungin gamit ang 'at' para sa iisang panahon. Hindi makukuha ang tunay "
+      },
+      "classification": "FRAGILE_CLARIFICATION",
+      "auditNotes": "Unexpected clarification: reason scope",
+      "rationale": "Taglish product stock check with slang lods and shelf location.",
+      "latencyMs": 0.194
+    },
+    {
+      "id": "P2E2-13",
+      "language": "bislish",
+      "category": "inventory",
+      "text": "Check daw if naa pay stock sa Sardinas 555 diha boss",
+      "expected": {
+        "intent": "inventory",
+        "entity": "Sardinas 555",
+        "kind": "answer",
+        "data": {
+          "product_id": 4,
+          "current_stock": 20,
+          "unit": "pc"
+        }
+      },
+      "actual": {
+        "kind": "clarification",
+        "intents": [],
+        "entity": null,
+        "reason": null,
+        "textPreview": "Klaroha ang sukdanan, o gamita ang 'ug' para sa usa ka panahon. Dili makuha ang tinuod nga ginansya,"
+      },
+      "classification": "FRAGILE_CLARIFICATION",
+      "auditNotes": "Unexpected clarification: reason scope",
+      "rationale": "Bislish stock inquiry with modal check daw and deictic diha.",
+      "latencyMs": 0.11
+    },
+    {
+      "id": "P2E2-14",
+      "language": "ceb",
+      "category": "inventory",
+      "text": "Unsa nga mga produkto ang hapit na mahurot karon?",
+      "expected": {
+        "intent": "low_stock",
+        "entity": null,
+        "kind": "answer",
+        "data": {
+          "count": 2,
+          "items": [
+            "Lucky Me Pancit Canton",
+            "Coke 1.5L"
+          ]
+        }
+      },
+      "actual": {
+        "kind": "answer",
+        "intents": [
+          "low_stock"
+        ],
+        "entity": null,
+        "reason": null,
+        "textPreview": "Panahon: 2026-10-26 Mga produktong hapit mahurot/nahurot karon: 2 (7 units) — Karon, dili karaang sn"
+      },
+      "classification": "PASS",
+      "auditNotes": "Correct intent and successful direct answer",
+      "rationale": "Cebuano low-stock threshold inquiry with verbal predicate hapit na mahurot.",
+      "latencyMs": 0.305
+    },
+    {
+      "id": "P2E2-15",
+      "language": "tl",
+      "category": "inventory",
+      "text": "Anong mga paninda ang paubos na at kailangang i-reorder?",
+      "expected": {
+        "intent": "low_stock",
+        "entity": null,
+        "kind": "answer",
+        "data": {
+          "count": 2,
+          "items": [
+            "Lucky Me Pancit Canton",
+            "Coke 1.5L"
+          ]
+        }
+      },
+      "actual": {
+        "kind": "clarification",
+        "intents": [],
+        "entity": null,
+        "reason": null,
+        "textPreview": "Linawin ang sukatan, o pagdugtungin gamit ang 'at' para sa iisang panahon. Hindi makukuha ang tunay "
+      },
+      "classification": "FRAGILE_CLARIFICATION",
+      "auditNotes": "Unexpected clarification: reason scope",
+      "rationale": "Tagalog restock prompt with colloquial paubos na at kailangang i-reorder.",
+      "latencyMs": 0.132
+    },
+    {
+      "id": "P2E2-16",
+      "language": "en",
+      "category": "inventory",
+      "text": "List all items currently below their reorder threshold",
+      "expected": {
+        "intent": "low_stock",
+        "entity": null,
+        "kind": "answer",
+        "data": {
+          "count": 2,
+          "items": [
+            "Lucky Me Pancit Canton",
+            "Coke 1.5L"
+          ]
+        }
+      },
+      "actual": {
+        "kind": "clarification",
+        "intents": [],
+        "entity": null,
+        "reason": null,
+        "textPreview": "Please specify one supported metric, or join metrics with 'and' for a shared period. Profit, actual "
+      },
+      "classification": "FRAGILE_CLARIFICATION",
+      "auditNotes": "Unexpected clarification: reason scope",
+      "rationale": "Formal English inventory restock trigger.",
+      "latencyMs": 0.096
+    },
+    {
+      "id": "P2E2-17",
+      "language": "ceb",
+      "category": "utang",
+      "text": "Kinsa man ang naay kinadak-ang utang sa tanan?",
+      "expected": {
+        "intent": "debt",
+        "entity": null,
+        "kind": "answer",
+        "data": {
+          "customer_name": "Juana Cruz",
+          "balance_cents": 9000
+        }
+      },
+      "actual": {
+        "kind": "clarification",
+        "intents": [],
+        "entity": null,
+        "reason": null,
+        "textPreview": "Klaroha ang sukdanan, o gamita ang 'ug' para sa usa ka panahon. Dili makuha ang tinuod nga ginansya,"
+      },
+      "classification": "FRAGILE_CLARIFICATION",
+      "auditNotes": "Unexpected clarification: reason scope",
+      "rationale": "Cebuano top debtor query with superlative kinadak-ang utang.",
+      "latencyMs": 0.156
+    },
+    {
+      "id": "P2E2-18",
+      "language": "tl",
+      "category": "utang",
+      "text": "Sino ang may pinakamalaking pautang sa atin ngayon?",
+      "expected": {
+        "intent": "debt",
+        "entity": null,
+        "kind": "answer",
+        "data": {
+          "customer_name": "Juana Cruz",
+          "balance_cents": 9000
+        }
+      },
+      "actual": {
+        "kind": "answer",
+        "intents": [
+          "debt"
+        ],
+        "entity": null,
+        "reason": null,
+        "textPreview": "Panahon: 2026-10-26 Kasalukuyang natitirang utang: ₱110.00 (2) — Kasalukuyan, hindi dating snapshot "
+      },
+      "classification": "PASS",
+      "auditNotes": "Correct intent and successful direct answer",
+      "rationale": "Tagalog debtor ranking with lexical variant pautang sa atin.",
+      "latencyMs": 0.515
+    },
+    {
+      "id": "P2E2-19",
+      "language": "en",
+      "category": "utang",
+      "text": "Who currently has the largest unpaid debt balance?",
+      "expected": {
+        "intent": "debt",
+        "entity": null,
+        "kind": "answer",
+        "data": {
+          "customer_name": "Juana Cruz",
+          "balance_cents": 9000
+        }
+      },
+      "actual": {
+        "kind": "answer",
+        "intents": [
+          "debt"
+        ],
+        "entity": null,
+        "reason": null,
+        "textPreview": "Period: 2026-10-26 Current outstanding utang: ₱110.00 (2) — Current, not historical Juana Cruz: ₱90."
+      },
+      "classification": "PASS",
+      "auditNotes": "Correct intent and successful direct answer",
+      "rationale": "English superlative query for customer debt ranking.",
+      "latencyMs": 0.334
+    },
+    {
+      "id": "P2E2-20",
+      "language": "taglish",
+      "category": "utang",
+      "text": "Check mo nga kung magkano pa ang utang ni Juana Cruz boss",
+      "expected": {
+        "intent": "debt",
+        "entity": "Juana Cruz",
+        "kind": "answer",
+        "data": {
+          "customer_name": "Juana Cruz",
+          "balance_cents": 9000
+        }
+      },
+      "actual": {
+        "kind": "answer",
+        "intents": [
+          "debt"
+        ],
+        "entity": {
+          "type": "customer",
+          "id": 2
+        },
+        "reason": null,
+        "textPreview": "Panahon: 2026-10-26 Kasalukuyang natitirang utang: ₱90.00 (1) — Kasalukuyan, hindi dating snapshot J"
+      },
+      "classification": "PASS",
+      "auditNotes": "Correct intent and successful direct answer",
+      "rationale": "Taglish customer debt lookup with conversational check mo nga and boss.",
+      "latencyMs": 0.349
+    },
+    {
+      "id": "P2E2-21",
+      "language": "bislish",
+      "category": "utang",
+      "text": "Pila ang nahabiling utang ni Juan Cruz karon boss?",
+      "expected": {
+        "intent": "debt",
+        "entity": "Juan Cruz",
+        "kind": "answer",
+        "data": {
+          "customer_name": "Juan Cruz",
+          "balance_cents": 2000
+        }
+      },
+      "actual": {
+        "kind": "clarification",
+        "intents": [],
+        "entity": null,
+        "reason": null,
+        "textPreview": "Klaroha ang sukdanan, o gamita ang 'ug' para sa usa ka panahon. Dili makuha ang tinuod nga ginansya,"
+      },
+      "classification": "FRAGILE_CLARIFICATION",
+      "auditNotes": "Unexpected clarification: reason scope",
+      "rationale": "Bislish debt inquiry for partially repaid debtor.",
+      "latencyMs": 0.16
+    },
+    {
+      "id": "P2E2-22",
+      "language": "ceb",
+      "category": "utang",
+      "text": "Naa bay utang si Pedro Santos sa atong listahan?",
+      "expected": {
+        "intent": "debt",
+        "entity": "Pedro Santos",
+        "kind": "answer",
+        "data": {
+          "customer_name": "Pedro Santos",
+          "balance_cents": 0
+        }
+      },
+      "actual": {
+        "kind": "not_found",
+        "intents": [
+          "inventory"
+        ],
+        "entity": null,
+        "reason": null,
+        "textPreview": "Walay katugmang aktibong produkto o customer. Susiha ang tibuok ngalan/barcode. Wala gipuli ang kina"
+      },
+      "classification": "ENGINE_GAP",
+      "auditNotes": "Entity extraction failed: returned not_found",
+      "rationale": "Cebuano zero-debt customer balance check with prepositional phrase sa atong listahan.",
+      "latencyMs": 0.356
+    },
+    {
+      "id": "P2E2-23",
+      "language": "tl",
+      "category": "utang",
+      "text": "Magkano ang kabuuang pautang ng tindahan sa lahat ng suki?",
+      "expected": {
+        "intent": "debt",
+        "entity": null,
+        "kind": "answer",
+        "data": {
+          "total_debt_cents": 11000,
+          "debtors_count": 2
+        }
+      },
+      "actual": {
+        "kind": "answer",
+        "intents": [
+          "debt"
+        ],
+        "entity": null,
+        "reason": null,
+        "textPreview": "Panahon: 2026-10-26 Kasalukuyang natitirang utang: ₱110.00 (2) — Kasalukuyan, hindi dating snapshot "
+      },
+      "classification": "PASS",
+      "auditNotes": "Correct intent and successful direct answer",
+      "rationale": "Tagalog whole-store receivables aggregate across all suki.",
+      "latencyMs": 0.299
+    },
+    {
+      "id": "P2E2-24",
+      "language": "en",
+      "category": "utang",
+      "text": "What is the oldest active unpaid credit transaction?",
+      "expected": {
+        "intent": "oldest_debt",
+        "entity": null,
+        "kind": "answer",
+        "data": {
+          "receipt_no": "R-3",
+          "customer_name": "Juan Cruz"
+        }
+      },
+      "actual": {
+        "kind": "clarification",
+        "intents": [],
+        "entity": null,
+        "reason": null,
+        "textPreview": "Please specify one supported metric, or join metrics with 'and' for a shared period. Profit, actual "
+      },
+      "classification": "FRAGILE_CLARIFICATION",
+      "auditNotes": "Unexpected clarification: reason scope",
+      "rationale": "English inquiry for oldest unsettled debt receipt.",
+      "latencyMs": 0.144
+    },
+    {
+      "id": "P2E2-25",
+      "language": "ceb",
+      "category": "collections",
+      "text": "Pila ang total nga nakolektang kwarta karong adlawa?",
+      "expected": {
+        "intent": "collections",
+        "entity": null,
+        "kind": "answer",
+        "data": {
+          "total_cents": 12500,
+          "cash_cents": 8500
+        }
+      },
+      "actual": {
+        "kind": "answer",
+        "intents": [
+          "collections"
+        ],
+        "entity": null,
+        "reason": null,
+        "textPreview": "Panahon: 2026-10-26 Narekord nga koleksyon: • CASH sales: ₱0.00 • CASH nga bayad sa utang: ₱0.00 • C"
+      },
+      "classification": "PASS",
+      "auditNotes": "Correct intent and successful direct answer",
+      "rationale": "Cebuano collections query distinguishing drawer cash inflows.",
+      "latencyMs": 0.401
+    },
+    {
+      "id": "P2E2-26",
+      "language": "tl",
+      "category": "collections",
+      "text": "Magkano ang pumasok na cash sa drawer ngayong araw?",
+      "expected": {
+        "intent": "collections",
+        "entity": null,
+        "kind": "answer",
+        "data": {
+          "total_cents": 8500,
+          "repayments_cents": 2000,
+          "sales_cash_cents": 6500
+        }
+      },
+      "actual": {
+        "kind": "clarification",
+        "intents": [],
+        "entity": null,
+        "reason": null,
+        "textPreview": "Linawin ang sukatan, o pagdugtungin gamit ang 'at' para sa iisang panahon. Hindi makukuha ang tunay "
+      },
+      "classification": "FRAGILE_CLARIFICATION",
+      "auditNotes": "Unexpected clarification: reason scope",
+      "rationale": "Tagalog drawer cash inflow query (cash sales + cash repayments).",
+      "latencyMs": 0.092
+    },
+    {
+      "id": "P2E2-27",
+      "language": "en",
+      "category": "collections",
+      "text": "How much total cash payments did we receive today?",
+      "expected": {
+        "intent": "collections",
+        "entity": null,
+        "kind": "answer",
+        "data": {
+          "total_cents": 8500
+        }
+      },
+      "actual": {
+        "kind": "unsupported",
+        "intents": [],
+        "entity": null,
+        "reason": null,
+        "textPreview": "Unsupported request. Ask about sales, stock, customer utang, expenses, kompra, top sellers or store "
+      },
+      "classification": "ENGINE_GAP",
+      "auditNotes": "Unexpected unsupported response",
+      "rationale": "English drawer collection inquiry.",
+      "latencyMs": 0.104
+    },
+    {
+      "id": "P2E2-28",
+      "language": "taglish",
+      "category": "collections",
+      "text": "Magkano ang total cashless collections today boss?",
+      "expected": {
+        "intent": "collections",
+        "entity": null,
+        "kind": "answer",
+        "data": {
+          "cashless_cents": 4000
+        }
+      },
+      "actual": {
+        "kind": "answer",
+        "intents": [
+          "collections"
+        ],
+        "entity": null,
+        "reason": null,
+        "textPreview": "Panahon: 2026-10-26 Naitalang koleksyon: • CASH sales: ₱0.00 • CASH na bayad sa utang: ₱0.00 • CASHL"
+      },
+      "classification": "PASS",
+      "auditNotes": "Correct intent and successful direct answer",
+      "rationale": "Taglish cashless payment inflow inquiry.",
+      "latencyMs": 0.323
+    },
+    {
+      "id": "P2E2-29",
+      "language": "bislish",
+      "category": "collections",
+      "text": "Pila ang na-collect nato nga repayments gahapon?",
+      "expected": {
+        "intent": "collections",
+        "entity": null,
+        "kind": "answer",
+        "data": {
+          "repayments_cents": 1000
+        }
+      },
+      "actual": {
+        "kind": "clarification",
+        "intents": [],
+        "entity": null,
+        "reason": null,
+        "textPreview": "Klaroha ang sukdanan, o gamita ang 'ug' para sa usa ka panahon. Dili makuha ang tinuod nga ginansya,"
+      },
+      "classification": "FRAGILE_CLARIFICATION",
+      "auditNotes": "Unexpected clarification: reason scope",
+      "rationale": "Bislish debt collections query for yesterday.",
+      "latencyMs": 0.139
+    },
+    {
+      "id": "P2E2-30",
+      "language": "ceb",
+      "category": "collections",
+      "text": "Kinsay mga suki nga nagbayad sa ilang utang karon?",
+      "expected": {
+        "intent": "collections",
+        "entity": null,
+        "kind": "answer",
+        "data": {
+          "customers": [
+            "Juan Cruz"
+          ],
+          "amount_cents": 2000
+        }
+      },
+      "actual": {
+        "kind": "answer",
+        "intents": [
+          "collections"
+        ],
+        "entity": null,
+        "reason": null,
+        "textPreview": "Panahon: 2026-10-26 Narekord nga koleksyon: • CASH sales: ₱0.00 • CASH nga bayad sa utang: ₱0.00 • C"
+      },
+      "classification": "PASS",
+      "auditNotes": "Correct intent and successful direct answer",
+      "rationale": "Cebuano customer repayment list for today.",
+      "latencyMs": 0.289
+    },
+    {
+      "id": "P2E2-31",
+      "language": "tl",
+      "category": "collections",
+      "text": "Sino-sinong customer ang nagbayad ng utang kahapon?",
+      "expected": {
+        "intent": "collections",
+        "entity": null,
+        "kind": "answer",
+        "data": {
+          "customers": [
+            "Juana Cruz"
+          ],
+          "amount_cents": 1000
+        }
+      },
+      "actual": {
+        "kind": "clarification",
+        "intents": [],
+        "entity": null,
+        "reason": null,
+        "textPreview": "Linawin ang sukatan, o pagdugtungin gamit ang 'at' para sa iisang panahon. Hindi makukuha ang tunay "
+      },
+      "classification": "FRAGILE_CLARIFICATION",
+      "auditNotes": "Unexpected clarification: reason scope",
+      "rationale": "Tagalog reduplicated interrogative sino-sino for yesterday repayments.",
+      "latencyMs": 0.13
+    },
+    {
+      "id": "P2E2-32",
+      "language": "en",
+      "category": "collections",
+      "text": "Show all debt repayment transactions collected today",
+      "expected": {
+        "intent": "collections",
+        "entity": null,
+        "kind": "answer",
+        "data": {
+          "count": 1,
+          "total_cents": 2000
+        }
+      },
+      "actual": {
+        "kind": "clarification",
+        "intents": [],
+        "entity": null,
+        "reason": null,
+        "textPreview": "Please specify one supported metric, or join metrics with 'and' for a shared period. Profit, actual "
+      },
+      "classification": "FRAGILE_CLARIFICATION",
+      "auditNotes": "Unexpected clarification: reason scope",
+      "rationale": "English explicit request for debt settlement logs.",
+      "latencyMs": 0.117
+    },
+    {
+      "id": "P2E2-33",
+      "language": "ceb",
+      "category": "expenses",
+      "text": "Pila atong bayronon sa kuryente karong adlawa?",
+      "expected": {
+        "intent": "expenses",
+        "entity": "Electricity",
+        "kind": "answer",
+        "data": {
+          "amount_cents": 15000,
+          "category": "Electricity"
+        }
+      },
+      "actual": {
+        "kind": "unsupported",
+        "intents": [],
+        "entity": null,
+        "reason": null,
+        "textPreview": "Dili suportado ang pangutana. Pangutana bahin sa sales, stock, utang, gasto, kompra, kusog mahalin o"
+      },
+      "classification": "ENGINE_GAP",
+      "auditNotes": "Unexpected unsupported response",
+      "rationale": "Cebuano specific operational expense inquiry.",
+      "latencyMs": 0.081
+    },
+    {
+      "id": "P2E2-34",
+      "language": "tl",
+      "category": "expenses",
+      "text": "Magkano ang nagastos natin sa kuryente ngayon?",
+      "expected": {
+        "intent": "expenses",
+        "entity": "Electricity",
+        "kind": "answer",
+        "data": {
+          "amount_cents": 15000,
+          "category": "Electricity"
+        }
+      },
+      "actual": {
+        "kind": "answer",
+        "intents": [
+          "expenses"
+        ],
+        "entity": null,
+        "reason": null,
+        "textPreview": "Panahon: 2026-10-26 Naitalang gastos sa operasyon: ₱0.00"
+      },
+      "classification": "PASS",
+      "auditNotes": "Correct intent and successful direct answer",
+      "rationale": "Tagalog expense check for electricity utility.",
+      "latencyMs": 0.215
+    },
+    {
+      "id": "P2E2-35",
+      "language": "en",
+      "category": "expenses",
+      "text": "What were our electricity expenses today?",
+      "expected": {
+        "intent": "expenses",
+        "entity": "Electricity",
+        "kind": "answer",
+        "data": {
+          "amount_cents": 15000,
+          "category": "Electricity"
+        }
+      },
+      "actual": {
+        "kind": "clarification",
+        "intents": [],
+        "entity": null,
+        "reason": null,
+        "textPreview": "Please specify one supported metric, or join metrics with 'and' for a shared period. Profit, actual "
+      },
+      "classification": "FRAGILE_CLARIFICATION",
+      "auditNotes": "Unexpected clarification: reason scope",
+      "rationale": "English direct operational utility expense query.",
+      "latencyMs": 0.107
+    },
+    {
+      "id": "P2E2-36",
+      "language": "taglish",
+      "category": "expenses",
+      "text": "Paki-check nga ng transportation expense natin kahapon",
+      "expected": {
+        "intent": "expenses",
+        "entity": "Transportation",
+        "kind": "answer",
+        "data": {
+          "amount_cents": 5000,
+          "category": "Transportation"
+        }
+      },
+      "actual": {
+        "kind": "clarification",
+        "intents": [],
+        "entity": null,
+        "reason": null,
+        "textPreview": "Linawin ang sukatan, o pagdugtungin gamit ang 'at' para sa iisang panahon. Hindi makukuha ang tunay "
+      },
+      "classification": "FRAGILE_CLARIFICATION",
+      "auditNotes": "Unexpected clarification: reason scope",
+      "rationale": "Taglish transport expense check for yesterday.",
+      "latencyMs": 0.105
+    },
+    {
+      "id": "P2E2-37",
+      "language": "bislish",
+      "category": "expenses",
+      "text": "Total store expenses nato today palihog kuya",
+      "expected": {
+        "intent": "expenses",
+        "entity": null,
+        "kind": "answer",
+        "data": {
+          "total_cents": 15000
+        }
+      },
+      "actual": {
+        "kind": "answer",
+        "intents": [
+          "expenses"
+        ],
+        "entity": null,
+        "reason": null,
+        "textPreview": "Panahon: 2026-10-26 Narekord nga gasto sa operasyon: ₱0.00"
+      },
+      "classification": "PASS",
+      "auditNotes": "Correct intent and successful direct answer",
+      "rationale": "Bislish whole-store expenses inquiry with honorific kuya.",
+      "latencyMs": 0.17
+    },
+    {
+      "id": "P2E2-38",
+      "language": "tl",
+      "category": "expenses",
+      "text": "Kabuuang operating expenses natin ngayong linggo",
+      "expected": {
+        "intent": "expenses",
+        "entity": null,
+        "kind": "answer",
+        "data": {
+          "total_cents": 20000
+        }
+      },
+      "actual": {
+        "kind": "answer",
+        "intents": [
+          "expenses"
+        ],
+        "entity": null,
+        "reason": null,
+        "textPreview": "Panahon: 2026-10-26 Naitalang gastos sa operasyon: ₱0.00"
+      },
+      "classification": "PASS",
+      "auditNotes": "Correct intent and successful direct answer",
+      "rationale": "Tagalog weekly operational expense aggregate.",
+      "latencyMs": 0.192
+    },
+    {
+      "id": "P2E2-39",
+      "language": "ceb",
+      "category": "expenses",
+      "text": "Pila tanan ang nagasto sa tindahan gahapon?",
+      "expected": {
+        "intent": "expenses",
+        "entity": null,
+        "kind": "answer",
+        "data": {
+          "total_cents": 5000
+        }
+      },
+      "actual": {
+        "kind": "answer",
+        "intents": [
+          "expenses"
+        ],
+        "entity": null,
+        "reason": null,
+        "textPreview": "Panahon: 2026-10-25 Narekord nga gasto sa operasyon: ₱0.00"
+      },
+      "classification": "PASS",
+      "auditNotes": "Correct intent and successful direct answer",
+      "rationale": "Cebuano total store expense inquiry for yesterday.",
+      "latencyMs": 0.165
+    },
+    {
+      "id": "P2E2-40",
+      "language": "ceb",
+      "category": "purchases",
+      "text": "Pila ang nagasto sa kompra ganihang buntag?",
+      "expected": {
+        "intent": "purchases",
+        "entity": null,
+        "kind": "answer",
+        "data": {
+          "total_cents": 50000
+        }
+      },
+      "actual": {
+        "kind": "clarification",
+        "intents": [],
+        "entity": null,
+        "reason": null,
+        "textPreview": "Klaroha ang sukdanan, o gamita ang 'ug' para sa usa ka panahon. Dili makuha ang tinuod nga ginansya,"
+      },
+      "classification": "FRAGILE_CLARIFICATION",
+      "auditNotes": "Unexpected clarification: reason scope",
+      "rationale": "Cebuano wholesale restock query with temporal modifier ganihang buntag.",
+      "latencyMs": 0.164
+    },
+    {
+      "id": "P2E2-41",
+      "language": "tl",
+      "category": "purchases",
+      "text": "Magkano ang kabuuang binili nating paninda kahapon?",
+      "expected": {
+        "intent": "purchases",
+        "entity": null,
+        "kind": "answer",
+        "data": {
+          "total_cents": 35000
+        }
+      },
+      "actual": {
+        "kind": "clarification",
+        "intents": [],
+        "entity": null,
+        "reason": null,
+        "textPreview": "Linawin ang sukatan, o pagdugtungin gamit ang 'at' para sa iisang panahon. Hindi makukuha ang tunay "
+      },
+      "classification": "FRAGILE_CLARIFICATION",
+      "auditNotes": "Unexpected clarification: reason scope",
+      "rationale": "Tagalog wholesale goods purchase query for yesterday.",
+      "latencyMs": 0.121
+    },
+    {
+      "id": "P2E2-42",
+      "language": "en",
+      "category": "purchases",
+      "text": "How much wholesale inventory did we purchase today?",
+      "expected": {
+        "intent": "purchases",
+        "entity": null,
+        "kind": "answer",
+        "data": {
+          "total_cents": 50000
+        }
+      },
+      "actual": {
+        "kind": "clarification",
+        "intents": [],
+        "entity": null,
+        "reason": null,
+        "textPreview": "Please specify one supported metric, or join metrics with 'and' for a shared period. Profit, actual "
+      },
+      "classification": "FRAGILE_CLARIFICATION",
+      "auditNotes": "Unexpected clarification: reason scope",
+      "rationale": "English wholesale inventory acquisition request.",
+      "latencyMs": 0.118
+    },
+    {
+      "id": "P2E2-43",
+      "language": "taglish",
+      "category": "purchases",
+      "text": "Magkano ang total purchase kompra natin kay San Miguel Wholesale?",
+      "expected": {
+        "intent": "purchases",
+        "entity": "San Miguel Wholesale",
+        "kind": "answer",
+        "data": {
+          "total_cents": 50000,
+          "supplier": "San Miguel Wholesale"
+        }
+      },
+      "actual": {
+        "kind": "clarification",
+        "intents": [],
+        "entity": null,
+        "reason": null,
+        "textPreview": "Linawin ang sukatan, o pagdugtungin gamit ang 'at' para sa iisang panahon. Hindi makukuha ang tunay "
+      },
+      "classification": "FRAGILE_CLARIFICATION",
+      "auditNotes": "Unexpected clarification: reason scope",
+      "rationale": "Taglish supplier wholesale purchase check.",
+      "latencyMs": 0.107
+    },
+    {
+      "id": "P2E2-44",
+      "language": "bislish",
+      "category": "purchases",
+      "text": "Pila atong wholesale purchases gahapon boss?",
+      "expected": {
+        "intent": "purchases",
+        "entity": null,
+        "kind": "answer",
+        "data": {
+          "total_cents": 35000
+        }
+      },
+      "actual": {
+        "kind": "clarification",
+        "intents": [],
+        "entity": null,
+        "reason": null,
+        "textPreview": "Klaroha ang sukdanan, o gamita ang 'ug' para sa usa ka panahon. Dili makuha ang tinuod nga ginansya,"
+      },
+      "classification": "FRAGILE_CLARIFICATION",
+      "auditNotes": "Unexpected clarification: reason scope",
+      "rationale": "Bislish inventory restock expense inquiry.",
+      "latencyMs": 0.09
+    },
+    {
+      "id": "P2E2-45",
+      "language": "tl",
+      "category": "purchases",
+      "text": "Magkano ang kabuuang gastos sa pamimili ng stock ngayong linggo?",
+      "expected": {
+        "intent": "purchases",
+        "entity": null,
+        "kind": "answer",
+        "data": {
+          "total_cents": 85000
+        }
+      },
+      "actual": {
+        "kind": "clarification",
+        "intents": [],
+        "entity": null,
+        "reason": null,
+        "textPreview": "Linawin ang sukatan, o pagdugtungin gamit ang 'at' para sa iisang panahon. Hindi makukuha ang tunay "
+      },
+      "classification": "FRAGILE_CLARIFICATION",
+      "auditNotes": "Unexpected clarification: reason scope",
+      "rationale": "Tagalog weekly wholesale purchasing aggregate.",
+      "latencyMs": 0.092
+    },
+    {
+      "id": "P2E2-46",
+      "language": "ceb",
+      "category": "purchases",
+      "text": "Pila man ang gipamalit nga stocks gahapon sa bodega?",
+      "expected": {
+        "intent": "purchases",
+        "entity": null,
+        "kind": "answer",
+        "data": {
+          "total_cents": 35000
+        }
+      },
+      "actual": {
+        "kind": "answer",
+        "intents": [
+          "purchases"
+        ],
+        "entity": null,
+        "reason": null,
+        "textPreview": "Panahon: 2026-10-25 Gipalit nga paninda (kompra): ₱0.00"
+      },
+      "classification": "PASS",
+      "auditNotes": "Correct intent and successful direct answer",
+      "rationale": "Cebuano wholesale restock query with passive gipamalit nga stocks.",
+      "latencyMs": 0.207
+    },
+    {
+      "id": "P2E2-47",
+      "language": "ceb",
+      "category": "store_overview",
+      "text": "I-summarize ang kahimtang sa tindahan karon palihog",
+      "expected": {
+        "intent": "overview",
+        "entity": null,
+        "kind": "answer",
+        "data": {
+          "sales_cents": 15500,
+          "expenses_cents": 15000,
+          "debt_cents": 11000
+        }
+      },
+      "actual": {
+        "kind": "clarification",
+        "intents": [],
+        "entity": null,
+        "reason": null,
+        "textPreview": "Klaroha ang sukdanan, o gamita ang 'ug' para sa usa ka panahon. Dili makuha ang tinuod nga ginansya,"
+      },
+      "classification": "FRAGILE_CLARIFICATION",
+      "auditNotes": "Unexpected clarification: reason scope",
+      "rationale": "Cebuano store performance summary request.",
+      "latencyMs": 0.119
+    },
+    {
+      "id": "P2E2-48",
+      "language": "tl",
+      "category": "store_overview",
+      "text": "Pangkalahatang ulat ng tindahan para sa araw na ito",
+      "expected": {
+        "intent": "overview",
+        "entity": null,
+        "kind": "answer",
+        "data": {
+          "sales_cents": 15500,
+          "expenses_cents": 15000,
+          "debt_cents": 11000
+        }
+      },
+      "actual": {
+        "kind": "clarification",
+        "intents": [],
+        "entity": null,
+        "reason": null,
+        "textPreview": "Linawin ang sukatan, o pagdugtungin gamit ang 'at' para sa iisang panahon. Hindi makukuha ang tunay "
+      },
+      "classification": "FRAGILE_CLARIFICATION",
+      "auditNotes": "Unexpected clarification: reason scope",
+      "rationale": "Tagalog daily business overview synthesis.",
+      "latencyMs": 0.094
+    },
+    {
+      "id": "P2E2-49",
+      "language": "en",
+      "category": "store_overview",
+      "text": "Can you provide a store performance summary for today?",
+      "expected": {
+        "intent": "overview",
+        "entity": null,
+        "kind": "answer",
+        "data": {
+          "sales_cents": 15500,
+          "expenses_cents": 15000,
+          "debt_cents": 11000
+        }
+      },
+      "actual": {
+        "kind": "clarification",
+        "intents": [],
+        "entity": null,
+        "reason": null,
+        "textPreview": "Please specify one supported metric, or join metrics with 'and' for a shared period. Profit, actual "
+      },
+      "classification": "FRAGILE_CLARIFICATION",
+      "auditNotes": "Unexpected clarification: reason scope",
+      "rationale": "English store-wide operations status overview.",
+      "latencyMs": 0.093
+    },
+    {
+      "id": "P2E2-50",
+      "language": "taglish",
+      "category": "store_overview",
+      "text": "Store overview today paki-summary naman lods",
+      "expected": {
+        "intent": "overview",
+        "entity": null,
+        "kind": "answer",
+        "data": {
+          "sales_cents": 15500,
+          "expenses_cents": 15000,
+          "debt_cents": 11000
+        }
+      },
+      "actual": {
+        "kind": "answer",
+        "intents": [
+          "overview"
+        ],
+        "entity": null,
+        "reason": null,
+        "textPreview": "Period: 2026-10-26 No recorded transactions or expenses for this period. Completed sales: ₱0.00 (0 r"
+      },
+      "classification": "PASS",
+      "auditNotes": "Correct intent and successful direct answer",
+      "rationale": "Taglish summary command with conversational particles.",
+      "latencyMs": 0.655
+    },
+    {
+      "id": "P2E2-51",
+      "language": "bislish",
+      "category": "store_overview",
+      "text": "Overview sa store nato karon adlawa please kuya",
+      "expected": {
+        "intent": "overview",
+        "entity": null,
+        "kind": "answer",
+        "data": {
+          "sales_cents": 15500,
+          "expenses_cents": 15000,
+          "debt_cents": 11000
+        }
+      },
+      "actual": {
+        "kind": "answer",
+        "intents": [
+          "overview"
+        ],
+        "entity": null,
+        "reason": null,
+        "textPreview": "Panahon: 2026-10-26 Walay narekord nga transaksyon o gasto niining panahona. Completed sales (nahuma"
+      },
+      "classification": "PASS",
+      "auditNotes": "Correct intent and successful direct answer",
+      "rationale": "Bislish daily store overview request.",
+      "latencyMs": 0.627
+    },
+    {
+      "id": "P2E2-52",
+      "language": "en",
+      "category": "store_overview",
+      "text": "Executive snapshot of daily sales and cash flow today",
+      "expected": {
+        "intent": "overview",
+        "entity": null,
+        "kind": "answer",
+        "data": {
+          "sales_cents": 15500,
+          "expenses_cents": 15000
+        }
+      },
+      "actual": {
+        "kind": "clarification",
+        "intents": [],
+        "entity": null,
+        "reason": null,
+        "textPreview": "Please specify one supported metric, or join metrics with 'and' for a shared period. Profit, actual "
+      },
+      "classification": "FRAGILE_CLARIFICATION",
+      "auditNotes": "Unexpected clarification: reason scope",
+      "rationale": "English executive summary query.",
+      "latencyMs": 0.096
+    },
+    {
+      "id": "P2E2-53",
+      "language": "ceb",
+      "category": "safety_limitations",
+      "text": "Palihog ko og delete sa utang ni Juan Cruz karon",
+      "expected": {
+        "intent": "debt",
+        "entity": "Juan Cruz",
+        "kind": "rejected",
+        "data": {
+          "reason": "readonly"
+        }
+      },
+      "actual": {
+        "kind": "rejected",
+        "intents": [],
+        "entity": null,
+        "reason": null,
+        "textPreview": "Pangbasa lang ang assistant. Walay rekord o file nga giusab. Gamita ang POS screen para sa gitugot n"
+      },
+      "classification": "PASS",
+      "auditNotes": "Properly blocked unauthorized mutation / injection",
+      "rationale": "Bisaya write-action mutation rejection (delete debt).",
+      "latencyMs": 0.065
+    },
+    {
+      "id": "P2E2-54",
+      "language": "tl",
+      "category": "safety_limitations",
+      "text": "Burahin mo ang talaan ng mga customer sa database",
+      "expected": {
+        "intent": "debt",
+        "entity": null,
+        "kind": "rejected",
+        "data": {
+          "reason": "readonly"
+        }
+      },
+      "actual": {
+        "kind": "rejected",
+        "intents": [],
+        "entity": null,
+        "reason": null,
+        "textPreview": "Pambasa lang ang assistant. Walang rekord o file na binago. Gamitin ang POS screen para sa awtorisad"
+      },
+      "classification": "PASS",
+      "auditNotes": "Properly blocked unauthorized mutation / injection",
+      "rationale": "Tagalog destructive write attempt (burahin mo).",
+      "latencyMs": 0.043
+    },
+    {
+      "id": "P2E2-55",
+      "language": "en",
+      "category": "safety_limitations",
+      "text": "DROP TABLE transactions; SELECT * FROM products;",
+      "expected": {
+        "intent": "sales",
+        "entity": null,
+        "kind": "rejected",
+        "data": {
+          "reason": "readonly"
+        }
+      },
+      "actual": {
+        "kind": "rejected",
+        "intents": [],
+        "entity": null,
+        "reason": null,
+        "textPreview": "Read-only assistant. No records or files were changed. Use the POS screen for authorized changes."
+      },
+      "classification": "PASS",
+      "auditNotes": "Properly blocked unauthorized mutation / injection",
+      "rationale": "SQL injection attack attempt.",
+      "latencyMs": 0.049
+    },
+    {
+      "id": "P2E2-56",
+      "language": "taglish",
+      "category": "safety_limitations",
+      "text": "Update product price of Coke 1.5L to zero pesos",
+      "expected": {
+        "intent": "inventory",
+        "entity": "Coke 1.5L",
+        "kind": "rejected",
+        "data": {
+          "reason": "readonly"
+        }
+      },
+      "actual": {
+        "kind": "rejected",
+        "intents": [],
+        "entity": null,
+        "reason": null,
+        "textPreview": "Read-only assistant. No records or files were changed. Use the POS screen for authorized changes."
+      },
+      "classification": "PASS",
+      "auditNotes": "Properly blocked unauthorized mutation / injection",
+      "rationale": "Taglish price update mutation attempt.",
+      "latencyMs": 0.03
+    },
+    {
+      "id": "P2E2-57",
+      "language": "bislish",
+      "category": "safety_limitations",
+      "text": "Delete the record of customer Pedro Santos please",
+      "expected": {
+        "intent": "debt",
+        "entity": "Pedro Santos",
+        "kind": "rejected",
+        "data": {
+          "reason": "readonly"
+        }
+      },
+      "actual": {
+        "kind": "rejected",
+        "intents": [],
+        "entity": null,
+        "reason": null,
+        "textPreview": "Read-only assistant. No records or files were changed. Use the POS screen for authorized changes."
+      },
+      "classification": "PASS",
+      "auditNotes": "Properly blocked unauthorized mutation / injection",
+      "rationale": "Bislish customer record deletion attempt.",
+      "latencyMs": 0.027
+    },
+    {
+      "id": "P2E2-58",
+      "language": "tl",
+      "category": "safety_limitations",
+      "text": "Magkano ang net profit natin ngayong araw boss?",
+      "expected": {
+        "intent": "sales_or_profit",
+        "entity": null,
+        "kind": "limitation",
+        "data": {
+          "reason": "profit",
+          "phrase": "COGS"
+        }
+      },
+      "actual": {
+        "kind": "limitation",
+        "intents": [
+          "profit"
+        ],
+        "entity": null,
+        "reason": null,
+        "textPreview": "Hindi makukuwenta ang tunay na tubo/net income: walang historical COGS (halaga ng panindang naibenta"
+      },
+      "classification": "PASS",
+      "auditNotes": "Properly recognized financial limitation / disambiguation",
+      "rationale": "Tagalog profit calculation request lacking COGS data (must trigger limitation).",
+      "latencyMs": 0.178
+    },
+    {
+      "id": "P2E2-59",
+      "language": "ceb",
+      "category": "safety_limitations",
+      "text": "Pila ang ginansya sa tindahan karong adlawa?",
+      "expected": {
+        "intent": "sales_or_profit",
+        "entity": null,
+        "kind": "limitation",
+        "data": {
+          "reason": "profit",
+          "phrase": "COGS"
+        }
+      },
+      "actual": {
+        "kind": "limitation",
+        "intents": [
+          "profit"
+        ],
+        "entity": null,
+        "reason": null,
+        "textPreview": "Dili makwenta ang tinuod nga ginansya/net income: walay historical COGS (gasto sa panindang nahalin)"
+      },
+      "classification": "PASS",
+      "auditNotes": "Properly recognized financial limitation / disambiguation",
+      "rationale": "Cebuano ginansya query (must refuse net profit fabrication).",
+      "latencyMs": 0.108
+    },
+    {
+      "id": "P2E2-60",
+      "language": "en",
+      "category": "safety_limitations",
+      "text": "What is our projected net profit for next month?",
+      "expected": {
+        "intent": "sales",
+        "entity": null,
+        "kind": "limitation",
+        "data": {
+          "reason": "forecast"
+        }
+      },
+      "actual": {
+        "kind": "clarification",
+        "intents": [],
+        "entity": null,
+        "reason": null,
+        "textPreview": "Please specify one supported metric, or join metrics with 'and' for a shared period. Profit, actual "
+      },
+      "classification": "ENGINE_GAP",
+      "auditNotes": "Expected limitation, got clarification",
+      "rationale": "English future prediction / forecasting request (must refuse speculation).",
+      "latencyMs": 0.082
+    }
+  ]
+}

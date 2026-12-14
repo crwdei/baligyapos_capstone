@@ -1,0 +1,2375 @@
+[
+  {
+    "id": "UTANG-01",
+    "category": "Customer Balance",
+    "query": "Pila utang ni Juan Cruz?",
+    "language": "ceb",
+    "verificationType": "exact_number",
+    "context": null,
+    "expected": {
+      "intent": "debt",
+      "figures": {
+        "customer": "Juan Cruz",
+        "balance_cents": 5000,
+        "total_cents": 5000
+      },
+      "sqlVerification": "SELECT balance_cents FROM customers WHERE id = 1"
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Panahon: 2026-10-24\nKaron nga nahibiling utang: ₱50.00 (1) — Karon, dili karaang snapshot\nJuan Cruz: ₱50.00",
+      "request": {
+        "intents": [
+          "debt"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "language": "ceb",
+        "page": 1,
+        "entity": {
+          "type": "customer",
+          "id": 1
+        }
+      },
+      "timings": {
+        "parseMs": 1.6461999999999648,
+        "retrievalMs": 11.085399999999993,
+        "formatMs": 0.03350000000000364
+      },
+      "latencyMs": 13.12
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "UTANG-02",
+    "category": "Customer Balance",
+    "query": "How much does Maria Clara owe?",
+    "language": "en",
+    "verificationType": "exact_number",
+    "context": null,
+    "expected": {
+      "intent": "debt",
+      "figures": {
+        "customer": "Maria Clara",
+        "balance_cents": 1500,
+        "total_cents": 1500
+      },
+      "sqlVerification": "SELECT balance_cents FROM customers WHERE id = 4"
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-10-24\nCurrent outstanding utang: ₱15.00 (1) — Current, not historical\nMaria Clara: ₱15.00",
+      "request": {
+        "intents": [
+          "debt"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "language": "en",
+        "page": 1,
+        "entity": {
+          "type": "customer",
+          "id": 4
+        }
+      },
+      "timings": {
+        "parseMs": 0.1652000000000271,
+        "retrievalMs": 0.21649999999999636,
+        "formatMs": 0.022999999999967713
+      },
+      "latencyMs": 0.6
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "UTANG-03",
+    "category": "Customer Balance",
+    "query": "Magkano ang utang ni Crisostomo Ibarra?",
+    "language": "tl",
+    "verificationType": "exact_number",
+    "context": null,
+    "expected": {
+      "intent": "debt",
+      "figures": {
+        "customer": "Crisostomo Ibarra",
+        "balance_cents": 6000,
+        "total_cents": 6000
+      },
+      "sqlVerification": "SELECT balance_cents FROM customers WHERE id = 5"
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Panahon: 2026-10-24\nKasalukuyang natitirang utang: ₱60.00 (1) — Kasalukuyan, hindi dating snapshot\nCrisostomo Ibarra: ₱60.00",
+      "request": {
+        "intents": [
+          "debt"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "language": "tl",
+        "page": 1,
+        "entity": {
+          "type": "customer",
+          "id": 5
+        }
+      },
+      "timings": {
+        "parseMs": 0.11730000000000018,
+        "retrievalMs": 0.19680000000005293,
+        "formatMs": 0.022199999999998
+      },
+      "latencyMs": 0.47
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "UTANG-04",
+    "category": "Customer Balance",
+    "query": "Utang ni Pedro Santos",
+    "language": "tl",
+    "verificationType": "exact_number",
+    "context": null,
+    "expected": {
+      "intent": "debt",
+      "figures": {
+        "customer": "Pedro Santos",
+        "balance_cents": 0,
+        "total_cents": 0
+      },
+      "sqlVerification": "SELECT balance_cents FROM customers WHERE id = 3"
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-10-24\nCurrent outstanding utang: ₱0.00 (1) — Current, not historical\nPedro Santos: ₱0.00",
+      "request": {
+        "intents": [
+          "debt"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "language": "en",
+        "page": 1,
+        "entity": {
+          "type": "customer",
+          "id": 3
+        }
+      },
+      "timings": {
+        "parseMs": 0.08320000000003347,
+        "retrievalMs": 0.22039999999998372,
+        "formatMs": 0.04750000000001364
+      },
+      "latencyMs": 0.5
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "UTANG-05",
+    "category": "Customer Balance",
+    "query": "Pila utang ni Pedro Santos",
+    "language": "ceb",
+    "verificationType": "exact_number",
+    "context": null,
+    "expected": {
+      "intent": "debt",
+      "figures": {
+        "customer": "Pedro Santos",
+        "balance_cents": 0,
+        "total_cents": 0
+      },
+      "sqlVerification": "SELECT balance_cents FROM customers WHERE id = 3"
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Panahon: 2026-10-24\nKaron nga nahibiling utang: ₱0.00 (1) — Karon, dili karaang snapshot\nPedro Santos: ₱0.00",
+      "request": {
+        "intents": [
+          "debt"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "language": "ceb",
+        "page": 1,
+        "entity": {
+          "type": "customer",
+          "id": 3
+        }
+      },
+      "timings": {
+        "parseMs": 0.09180000000003474,
+        "retrievalMs": 0.212600000000009,
+        "formatMs": 0.025100000000009004
+      },
+      "latencyMs": 0.5
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "UTANG-06",
+    "category": "Customer Balance",
+    "query": "Utang ni Juana Cruz",
+    "language": "tl",
+    "verificationType": "exact_number",
+    "context": null,
+    "expected": {
+      "intent": "debt",
+      "figures": {
+        "customer": "Juana Cruz",
+        "balance_cents": 9000,
+        "total_cents": 9000
+      },
+      "sqlVerification": "SELECT balance_cents FROM customers WHERE id = 2"
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-10-24\nCurrent outstanding utang: ₱90.00 (1) — Current, not historical\nJuana Cruz: ₱90.00",
+      "request": {
+        "intents": [
+          "debt"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "language": "en",
+        "page": 1,
+        "entity": {
+          "type": "customer",
+          "id": 2
+        }
+      },
+      "timings": {
+        "parseMs": 0.08150000000000546,
+        "retrievalMs": 0.16509999999999536,
+        "formatMs": 0.01850000000001728
+      },
+      "latencyMs": 0.38
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "UTANG-07",
+    "category": "Customer Balance",
+    "query": "Balanse ni Kapitan Tiago",
+    "language": "tl",
+    "verificationType": "exact_number",
+    "context": null,
+    "expected": {
+      "intent": "debt",
+      "figures": {
+        "customer": "Kapitan Tiago",
+        "balance_cents": 8000,
+        "total_cents": 8000
+      },
+      "sqlVerification": "SELECT balance_cents FROM customers WHERE id = 10"
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-10-24\nCurrent outstanding utang: ₱80.00 (1) — Current, not historical\nKapitan Tiago: ₱80.00",
+      "request": {
+        "intents": [
+          "debt"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "language": "en",
+        "page": 1,
+        "entity": {
+          "type": "customer",
+          "id": 10
+        }
+      },
+      "timings": {
+        "parseMs": 0.08610000000004447,
+        "retrievalMs": 0.17629999999996926,
+        "formatMs": 0.019600000000025375
+      },
+      "latencyMs": 0.42
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "UTANG-08",
+    "category": "Customer Balance",
+    "query": "How much is the balance of Elias Salome?",
+    "language": "en",
+    "verificationType": "exact_number",
+    "context": null,
+    "expected": {
+      "intent": "debt",
+      "figures": {
+        "customer": "Elias Salome",
+        "balance_cents": 7000,
+        "total_cents": 7000
+      },
+      "sqlVerification": "SELECT balance_cents FROM customers WHERE id = 6"
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-10-24\nCurrent outstanding utang: ₱70.00 (1) — Current, not historical\nElias Salome: ₱70.00",
+      "request": {
+        "intents": [
+          "debt"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "language": "en",
+        "page": 1,
+        "entity": {
+          "type": "customer",
+          "id": 6
+        }
+      },
+      "timings": {
+        "parseMs": 0.09019999999998163,
+        "retrievalMs": 0.17289999999997008,
+        "formatMs": 0.018799999999998818
+      },
+      "latencyMs": 0.44
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "UTANG-09",
+    "category": "Debtor Ranking",
+    "query": "Kinsa ang pinakadako og utang?",
+    "language": "ceb",
+    "verificationType": "exact_number",
+    "context": null,
+    "expected": {
+      "intent": "debt",
+      "figures": {
+        "topCustomer": "Juana Cruz",
+        "topBalance_cents": 9000,
+        "totalDebt_cents": 56600,
+        "totalDebtors": 15
+      },
+      "sqlVerification": "SELECT name, balance_cents FROM customers WHERE balance_cents > 0 ORDER BY balance_cents DESC, id ASC LIMIT 1"
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Panahon: 2026-10-24\nKaron nga nahibiling utang: ₱566.00 (15) — Karon, dili karaang snapshot\nGipakita 1–10 of 15 (Page 1 of 2)\nJuana Cruz: ₱90.00\nKapitan Tiago: ₱80.00\nElias Salome: ₱70.00\nCrisostomo Ibarra: ₱60.00\nDoña Victorina: ₱55.00\nJuan Cruz: ₱50.00\nPaulita Gomez: ₱32.00\nIsagani Florentino: ₱28.00\nPadre Damaso: ₱22.00\nCrispin Gonzaga: ₱18.00\nIsulti ang \"sunod\" o \"next\" aron makita ang sunod nga pahina.",
+      "request": {
+        "intents": [
+          "debt"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "language": "ceb",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 0.09960000000000946,
+        "retrievalMs": 0.3038999999999987,
+        "formatMs": 0.10079999999999245
+      },
+      "latencyMs": 0.67
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "UTANG-10",
+    "category": "Debtor Ranking",
+    "query": "Who owes the most debt?",
+    "language": "en",
+    "verificationType": "exact_number",
+    "context": null,
+    "expected": {
+      "intent": "debt",
+      "figures": {
+        "topCustomer": "Juana Cruz",
+        "topBalance_cents": 9000,
+        "totalDebt_cents": 56600,
+        "totalDebtors": 15
+      },
+      "sqlVerification": "SELECT name, balance_cents FROM customers WHERE balance_cents > 0 ORDER BY balance_cents DESC, id ASC LIMIT 1"
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-10-24\nCurrent outstanding utang: ₱566.00 (15) — Current, not historical\nShowing 1–10 of 15 (Page 1 of 2)\nJuana Cruz: ₱90.00\nKapitan Tiago: ₱80.00\nElias Salome: ₱70.00\nCrisostomo Ibarra: ₱60.00\nDoña Victorina: ₱55.00\nJuan Cruz: ₱50.00\nPaulita Gomez: ₱32.00\nIsagani Florentino: ₱28.00\nPadre Damaso: ₱22.00\nCrispin Gonzaga: ₱18.00\nSay \"next\" or \"sunod\" to see next page.",
+      "request": {
+        "intents": [
+          "debt"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "language": "en",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 0.07400000000001228,
+        "retrievalMs": 0.26310000000000855,
+        "formatMs": 0.09239999999999782
+      },
+      "latencyMs": 0.57
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "UTANG-11",
+    "category": "Debtor Ranking",
+    "query": "Sino ang may pinakamalaking utang",
+    "language": "tl",
+    "verificationType": "exact_number",
+    "context": null,
+    "expected": {
+      "intent": "debt",
+      "figures": {
+        "topCustomer": "Juana Cruz",
+        "topBalance_cents": 9000,
+        "totalDebt_cents": 56600,
+        "totalDebtors": 15
+      },
+      "sqlVerification": "SELECT name, balance_cents FROM customers WHERE balance_cents > 0 ORDER BY balance_cents DESC, id ASC LIMIT 1"
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Panahon: 2026-10-24\nKasalukuyang natitirang utang: ₱566.00 (15) — Kasalukuyan, hindi dating snapshot\nIpinapakita 1–10 of 15 (Page 1 of 2)\nJuana Cruz: ₱90.00\nKapitan Tiago: ₱80.00\nElias Salome: ₱70.00\nCrisostomo Ibarra: ₱60.00\nDoña Victorina: ₱55.00\nJuan Cruz: ₱50.00\nPaulita Gomez: ₱32.00\nIsagani Florentino: ₱28.00\nPadre Damaso: ₱22.00\nCrispin Gonzaga: ₱18.00\nSabihin ang \"sunod\" o \"next\" para makita ang susunod na pahina.",
+      "request": {
+        "intents": [
+          "debt"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "language": "tl",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 0.07900000000000773,
+        "retrievalMs": 0.3340999999999781,
+        "formatMs": 0.0905999999999949
+      },
+      "latencyMs": 0.66
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "UTANG-12",
+    "category": "Debtor Ranking",
+    "query": "Kinsay pinakadako og balanse?",
+    "language": "ceb",
+    "verificationType": "exact_number",
+    "context": null,
+    "expected": {
+      "intent": "debt",
+      "figures": {
+        "topCustomer": "Juana Cruz",
+        "topBalance_cents": 9000
+      },
+      "sqlVerification": "SELECT name, balance_cents FROM customers WHERE balance_cents > 0 ORDER BY balance_cents DESC, id ASC LIMIT 1"
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-10-24\nCurrent outstanding utang: ₱566.00 (15) — Current, not historical\nShowing 1–10 of 15 (Page 1 of 2)\nJuana Cruz: ₱90.00\nKapitan Tiago: ₱80.00\nElias Salome: ₱70.00\nCrisostomo Ibarra: ₱60.00\nDoña Victorina: ₱55.00\nJuan Cruz: ₱50.00\nPaulita Gomez: ₱32.00\nIsagani Florentino: ₱28.00\nPadre Damaso: ₱22.00\nCrispin Gonzaga: ₱18.00\nSay \"next\" or \"sunod\" to see next page.",
+      "request": {
+        "intents": [
+          "debt"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "language": "en",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 0.0694000000000301,
+        "retrievalMs": 0.20340000000004466,
+        "formatMs": 0.09099999999995134
+      },
+      "latencyMs": 0.52
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "UTANG-13",
+    "category": "Debtor Ranking",
+    "query": "Sino ang pinakamalaking utang",
+    "language": "tl",
+    "verificationType": "exact_number",
+    "context": null,
+    "expected": {
+      "intent": "debt",
+      "figures": {
+        "topCustomer": "Juana Cruz",
+        "topBalance_cents": 9000
+      },
+      "sqlVerification": "SELECT name, balance_cents FROM customers WHERE balance_cents > 0 ORDER BY balance_cents DESC, id ASC LIMIT 1"
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Panahon: 2026-10-24\nKasalukuyang natitirang utang: ₱566.00 (15) — Kasalukuyan, hindi dating snapshot\nIpinapakita 1–10 of 15 (Page 1 of 2)\nJuana Cruz: ₱90.00\nKapitan Tiago: ₱80.00\nElias Salome: ₱70.00\nCrisostomo Ibarra: ₱60.00\nDoña Victorina: ₱55.00\nJuan Cruz: ₱50.00\nPaulita Gomez: ₱32.00\nIsagani Florentino: ₱28.00\nPadre Damaso: ₱22.00\nCrispin Gonzaga: ₱18.00\nSabihin ang \"sunod\" o \"next\" para makita ang susunod na pahina.",
+      "request": {
+        "intents": [
+          "debt"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "language": "tl",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 0.09129999999998972,
+        "retrievalMs": 0.27899999999999636,
+        "formatMs": 0.09010000000000673
+      },
+      "latencyMs": 0.7
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "UTANG-14",
+    "category": "Oldest Credit Receipt",
+    "query": "Unsa ang pinakadugay nga utang?",
+    "language": "ceb",
+    "verificationType": "exact_number",
+    "context": null,
+    "expected": {
+      "intent": "oldest_debt",
+      "figures": {
+        "receipt_no": "R-103",
+        "sale_date": "2026-09-15",
+        "customer_name": "Juana Cruz",
+        "remaining_cents": 9000,
+        "total_cents": 9000,
+        "paid_cents": 0
+      },
+      "sqlVerification": "SELECT t.receipt_no, t.sale_date, c.name, t.total_cents - IFNULL(t.utang_paid_cents,0) as rem FROM transactions t JOIN customers c ON c.id=t.customer_id WHERE t.payment_type='UTANG' AND t.status='COMPLETED' AND rem > 0 ORDER BY t.sale_date ASC LIMIT 1"
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Panahon: 2026-10-24\nPinakadugay nga narekord nga wala pa nabayran nga utang sa resibo:\n• Customer: Juana Cruz\n• Petsa sa resibo: 2026-09-15 (R-103)\n• Wala pa mabayri sa resibo: ₱90.00 (₱90.00 original)\n• Karon nga kinatibuk-ang utang sa customer: ₱90.00\n• Kataposang narekord nga bayad: Wala\n(Subay sa talaan sa matag resibo. FIFO ang pagbayad.)",
+      "request": {
+        "intents": [
+          "oldest_debt"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "language": "ceb",
+        "page": 1,
+        "oldestDebt": true
+      },
+      "timings": {
+        "parseMs": 0.0786000000000513,
+        "retrievalMs": 0.1821000000000481,
+        "formatMs": 0.02960000000001628
+      },
+      "latencyMs": 0.45
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "UTANG-15",
+    "category": "Oldest Credit Receipt",
+    "query": "What is the oldest utang?",
+    "language": "en",
+    "verificationType": "exact_number",
+    "context": null,
+    "expected": {
+      "intent": "oldest_debt",
+      "figures": {
+        "receipt_no": "R-103",
+        "sale_date": "2026-09-15",
+        "customer_name": "Juana Cruz",
+        "remaining_cents": 9000
+      },
+      "sqlVerification": "SELECT receipt_no FROM transactions WHERE payment_type='UTANG' AND status='COMPLETED' AND (total_cents - IFNULL(utang_paid_cents,0)) > 0 ORDER BY sale_date ASC LIMIT 1"
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-10-24\nOldest recorded outstanding credit receipt:\n• Customer: Juana Cruz\n• Receipt date: 2026-09-15 (R-103)\n• Unpaid on receipt: ₱90.00 (₱90.00 original)\n• Customer current total balance: ₱90.00\n• Last payment recorded: None\n(Based on individual receipt tracking. Payments allocated FIFO.)",
+      "request": {
+        "intents": [
+          "oldest_debt"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "language": "en",
+        "page": 1,
+        "oldestDebt": true
+      },
+      "timings": {
+        "parseMs": 0.143100000000004,
+        "retrievalMs": 0.17629999999996926,
+        "formatMs": 0.025899999999978718
+      },
+      "latencyMs": 0.49
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "UTANG-16",
+    "category": "Oldest Credit Receipt",
+    "query": "Pinakamatagal na utang",
+    "language": "tl",
+    "verificationType": "exact_number",
+    "context": null,
+    "expected": {
+      "intent": "oldest_debt",
+      "figures": {
+        "receipt_no": "R-103",
+        "sale_date": "2026-09-15",
+        "customer_name": "Juana Cruz"
+      },
+      "sqlVerification": "SELECT receipt_no FROM transactions WHERE payment_type='UTANG' AND status='COMPLETED' AND (total_cents - IFNULL(utang_paid_cents,0)) > 0 ORDER BY sale_date ASC LIMIT 1"
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-10-24\nOldest recorded outstanding credit receipt:\n• Customer: Juana Cruz\n• Receipt date: 2026-09-15 (R-103)\n• Unpaid on receipt: ₱90.00 (₱90.00 original)\n• Customer current total balance: ₱90.00\n• Last payment recorded: None\n(Based on individual receipt tracking. Payments allocated FIFO.)",
+      "request": {
+        "intents": [
+          "oldest_debt"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "language": "en",
+        "page": 1,
+        "oldestDebt": true
+      },
+      "timings": {
+        "parseMs": 0.06430000000000291,
+        "retrievalMs": 0.1368999999999687,
+        "formatMs": 0.026099999999985357
+      },
+      "latencyMs": 0.36
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "UTANG-17",
+    "category": "Oldest Credit Receipt",
+    "query": "Pinakaunang utang",
+    "language": "ceb",
+    "verificationType": "exact_number",
+    "context": null,
+    "expected": {
+      "intent": "oldest_debt",
+      "figures": {
+        "receipt_no": "R-103",
+        "customer_name": "Juana Cruz"
+      },
+      "sqlVerification": "SELECT receipt_no FROM transactions WHERE payment_type='UTANG' AND status='COMPLETED' AND (total_cents - IFNULL(utang_paid_cents,0)) > 0 ORDER BY sale_date ASC LIMIT 1"
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-10-24\nOldest recorded outstanding credit receipt:\n• Customer: Juana Cruz\n• Receipt date: 2026-09-15 (R-103)\n• Unpaid on receipt: ₱90.00 (₱90.00 original)\n• Customer current total balance: ₱90.00\n• Last payment recorded: None\n(Based on individual receipt tracking. Payments allocated FIFO.)",
+      "request": {
+        "intents": [
+          "oldest_debt"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "language": "en",
+        "page": 1,
+        "oldestDebt": true
+      },
+      "timings": {
+        "parseMs": 0.05529999999998836,
+        "retrievalMs": 0.1302000000000021,
+        "formatMs": 0.027699999999981628
+      },
+      "latencyMs": 0.35
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "UTANG-18",
+    "category": "Oldest Credit Receipt",
+    "query": "Oldest utang",
+    "language": "en",
+    "verificationType": "exact_number",
+    "context": null,
+    "expected": {
+      "intent": "oldest_debt",
+      "figures": {
+        "receipt_no": "R-103",
+        "customer_name": "Juana Cruz"
+      },
+      "sqlVerification": "SELECT receipt_no FROM transactions WHERE payment_type='UTANG' AND status='COMPLETED' AND (total_cents - IFNULL(utang_paid_cents,0)) > 0 ORDER BY sale_date ASC LIMIT 1"
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-10-24\nOldest recorded outstanding credit receipt:\n• Customer: Juana Cruz\n• Receipt date: 2026-09-15 (R-103)\n• Unpaid on receipt: ₱90.00 (₱90.00 original)\n• Customer current total balance: ₱90.00\n• Last payment recorded: None\n(Based on individual receipt tracking. Payments allocated FIFO.)",
+      "request": {
+        "intents": [
+          "oldest_debt"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "language": "en",
+        "page": 1,
+        "oldestDebt": true
+      },
+      "timings": {
+        "parseMs": 0.0595000000000141,
+        "retrievalMs": 0.13580000000001746,
+        "formatMs": 0.026299999999991996
+      },
+      "latencyMs": 0.4
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "UTANG-19",
+    "category": "Fifo Allocations",
+    "query": "Kinsay daghang utang receipts?",
+    "language": "ceb",
+    "verificationType": "exact_number",
+    "context": null,
+    "expected": {
+      "intent": "multiple_debts",
+      "figures": {
+        "count": 1,
+        "customer": "Crisostomo Ibarra",
+        "receipt_count": 2,
+        "balance_cents": 6000
+      },
+      "sqlVerification": "SELECT c.name, COUNT(t.id) as r_cnt FROM customers c JOIN transactions t ON t.customer_id = c.id WHERE t.payment_type='UTANG' AND t.status='COMPLETED' AND (t.total_cents - IFNULL(t.utang_paid_cents,0)) > 0 GROUP BY c.id HAVING r_cnt > 1"
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-10-24\nCustomers with multiple outstanding receipts (1):\n• Crisostomo Ibarra: 2 receipts · ₱60.00",
+      "request": {
+        "intents": [
+          "multiple_debts"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "language": "en",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 0.08190000000001874,
+        "retrievalMs": 0.10829999999998563,
+        "formatMs": 0.013900000000035106
+      },
+      "latencyMs": 0.36
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "UTANG-20",
+    "category": "Fifo Allocations",
+    "query": "Who has multiple unpaid receipts?",
+    "language": "en",
+    "verificationType": "exact_number",
+    "context": null,
+    "expected": {
+      "intent": "multiple_debts",
+      "figures": {
+        "count": 1,
+        "customer": "Crisostomo Ibarra",
+        "receipt_count": 2
+      },
+      "sqlVerification": "SELECT c.name FROM customers c JOIN transactions t ON t.customer_id = c.id WHERE t.payment_type='UTANG' AND t.status='COMPLETED' AND (t.total_cents - IFNULL(t.utang_paid_cents,0)) > 0 GROUP BY c.id HAVING COUNT(t.id) > 1"
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-10-24\nCustomers with multiple outstanding receipts (1):\n• Crisostomo Ibarra: 2 receipts · ₱60.00",
+      "request": {
+        "intents": [
+          "multiple_debts"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "language": "en",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 0.07339999999999236,
+        "retrievalMs": 0.08249999999998181,
+        "formatMs": 0.012400000000013733
+      },
+      "latencyMs": 0.29
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "UTANG-21",
+    "category": "Fifo Allocations",
+    "query": "Multiple unpaid receipts",
+    "language": "en",
+    "verificationType": "exact_number",
+    "context": null,
+    "expected": {
+      "intent": "multiple_debts",
+      "figures": {
+        "count": 1,
+        "customer": "Crisostomo Ibarra"
+      },
+      "sqlVerification": "SELECT c.name FROM customers c JOIN transactions t ON t.customer_id = c.id WHERE t.payment_type='UTANG' AND t.status='COMPLETED' AND (t.total_cents - IFNULL(t.utang_paid_cents,0)) > 0 GROUP BY c.id HAVING COUNT(t.id) > 1"
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-10-24\nCustomers with multiple outstanding receipts (1):\n• Crisostomo Ibarra: 2 receipts · ₱60.00",
+      "request": {
+        "intents": [
+          "multiple_debts"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "language": "en",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 0.05279999999999063,
+        "retrievalMs": 0.0735000000000241,
+        "formatMs": 0.01659999999998263
+      },
+      "latencyMs": 0.26
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "UTANG-22",
+    "category": "Fifo Allocations",
+    "query": "Pila ang utang ni Crisostomo Ibarra?",
+    "language": "ceb",
+    "verificationType": "exact_number",
+    "context": null,
+    "expected": {
+      "intent": "debt",
+      "figures": {
+        "customer": "Crisostomo Ibarra",
+        "balance_cents": 6000
+      },
+      "sqlVerification": "SELECT balance_cents FROM customers WHERE id = 5"
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Panahon: 2026-10-24\nKaron nga nahibiling utang: ₱60.00 (1) — Karon, dili karaang snapshot\nCrisostomo Ibarra: ₱60.00",
+      "request": {
+        "intents": [
+          "debt"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "language": "ceb",
+        "page": 1,
+        "entity": {
+          "type": "customer",
+          "id": 5
+        }
+      },
+      "timings": {
+        "parseMs": 0.07880000000000109,
+        "retrievalMs": 0.17490000000003647,
+        "formatMs": 0.018299999999953798
+      },
+      "latencyMs": 0.39
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "UTANG-23",
+    "category": "Partial Repayments",
+    "query": "Pila ang utang ni Maria Clara?",
+    "language": "ceb",
+    "verificationType": "exact_number",
+    "context": null,
+    "expected": {
+      "intent": "debt",
+      "figures": {
+        "customer": "Maria Clara",
+        "balance_cents": 1500
+      },
+      "sqlVerification": "SELECT balance_cents FROM customers WHERE id = 4"
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Panahon: 2026-10-24\nKaron nga nahibiling utang: ₱15.00 (1) — Karon, dili karaang snapshot\nMaria Clara: ₱15.00",
+      "request": {
+        "intents": [
+          "debt"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "language": "ceb",
+        "page": 1,
+        "entity": {
+          "type": "customer",
+          "id": 4
+        }
+      },
+      "timings": {
+        "parseMs": 0.08620000000001937,
+        "retrievalMs": 0.1844000000000392,
+        "formatMs": 0.01870000000002392
+      },
+      "latencyMs": 0.42
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "UTANG-24",
+    "category": "Partial Repayments",
+    "query": "How much is the balance of Maria Clara?",
+    "language": "en",
+    "verificationType": "exact_number",
+    "context": null,
+    "expected": {
+      "intent": "debt",
+      "figures": {
+        "customer": "Maria Clara",
+        "balance_cents": 1500
+      },
+      "sqlVerification": "SELECT balance_cents FROM customers WHERE id = 4"
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-10-24\nCurrent outstanding utang: ₱15.00 (1) — Current, not historical\nMaria Clara: ₱15.00",
+      "request": {
+        "intents": [
+          "debt"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "language": "en",
+        "page": 1,
+        "entity": {
+          "type": "customer",
+          "id": 4
+        }
+      },
+      "timings": {
+        "parseMs": 0.07100000000002638,
+        "retrievalMs": 0.14990000000000236,
+        "formatMs": 0.017599999999958982
+      },
+      "latencyMs": 0.38
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "UTANG-25",
+    "category": "Partial Repayments",
+    "query": "Magkano ang utang ni Sisa Basilio?",
+    "language": "tl",
+    "verificationType": "exact_number",
+    "context": null,
+    "expected": {
+      "intent": "debt",
+      "figures": {
+        "customer": "Sisa Basilio",
+        "balance_cents": 1000
+      },
+      "sqlVerification": "SELECT balance_cents FROM customers WHERE id = 7"
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Panahon: 2026-10-24\nKasalukuyang natitirang utang: ₱10.00 (1) — Kasalukuyan, hindi dating snapshot\nSisa Basilio: ₱10.00",
+      "request": {
+        "intents": [
+          "debt"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "language": "tl",
+        "page": 1,
+        "entity": {
+          "type": "customer",
+          "id": 7
+        }
+      },
+      "timings": {
+        "parseMs": 0.06839999999999691,
+        "retrievalMs": 0.13749999999998863,
+        "formatMs": 0.016999999999995907
+      },
+      "latencyMs": 0.42
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "UTANG-26",
+    "category": "Same Day Credit Vs Collections",
+    "query": "Collections today",
+    "language": "en",
+    "verificationType": "exact_number",
+    "context": null,
+    "expected": {
+      "intent": "collections",
+      "figures": {
+        "cash_sales_cents": 6500,
+        "cashless_sales_cents": 4000,
+        "cash_repayments_cents": 2000,
+        "cashless_repayments_cents": 1000
+      },
+      "sqlVerification": "SELECT (SELECT SUM(total_cents) FROM transactions WHERE sale_date='2026-10-24' AND payment_type='CASH' AND status='COMPLETED') as cs, (SELECT SUM(amount_cents) FROM utang_payments WHERE datetime >= '2026-10-23T16:00:00.000Z' AND datetime < '2026-10-24T16:00:00.000Z' AND payment_type='CASH') as cr"
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-10-24\nRecorded collections:\n• CASH sales: ₱65.00\n• CASH utang repayments: ₱20.00\n• CASHLESS sales: ₱40.00\n• CASHLESS utang repayments: ₱10.00\nRepayments:\n• Maria Clara: ₱10.00 (CASHLESS)\n• Juan Cruz: ₱20.00 (CASH)\nStored records only; not actual cash flow or drawer balance. Refund/void history may have rewritten earlier totals or repayments.",
+      "request": {
+        "intents": [
+          "collections"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "language": "en",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 0.07960000000002765,
+        "retrievalMs": 0.38599999999996726,
+        "formatMs": 0.04879999999997153
+      },
+      "latencyMs": 0.98
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "UTANG-27",
+    "category": "Same Day Credit Vs Collections",
+    "query": "Pila atong collections today?",
+    "language": "ceb",
+    "verificationType": "exact_number",
+    "context": null,
+    "expected": {
+      "intent": "collections",
+      "figures": {
+        "cash_sales_cents": 6500,
+        "cashless_sales_cents": 4000,
+        "cash_repayments_cents": 2000,
+        "cashless_repayments_cents": 1000
+      },
+      "sqlVerification": "Same as U26"
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Panahon: 2026-10-24\nNarekord nga koleksyon:\n• CASH sales: ₱65.00\n• CASH nga bayad sa utang: ₱20.00\n• CASHLESS sales: ₱40.00\n• CASHLESS nga bayad sa utang: ₱10.00\nRepayments:\n• Maria Clara: ₱10.00 (CASHLESS)\n• Juan Cruz: ₱20.00 (CASH)\nNarekord nga datos lang; dili aktuwal nga cash flow o sulod sa kaha. Mahimong nabag-o sa refund/void ang karaang totals o bayad sa utang.",
+      "request": {
+        "intents": [
+          "collections"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "language": "ceb",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 0.09610000000003538,
+        "retrievalMs": 0.24389999999999645,
+        "formatMs": 0.049000000000035016
+      },
+      "latencyMs": 0.59
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "UTANG-28",
+    "category": "Same Day Credit Vs Collections",
+    "query": "Kinsay nangutang today?",
+    "language": "ceb",
+    "verificationType": "exact_number",
+    "context": null,
+    "expected": {
+      "intent": "credit_transactions",
+      "figures": {
+        "total_cents": 5000,
+        "tx_count": 1,
+        "customer_count": 1,
+        "borrower": "Juan Cruz"
+      },
+      "sqlVerification": "SELECT SUM(total_cents), COUNT(id) FROM transactions WHERE payment_type='UTANG' AND status='COMPLETED' AND sale_date='2026-10-24'"
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-10-24\nRecorded credit purchases: ₱50.00 (1 customers, 1 receipts)\n• Juan Cruz: ₱50.00 (1 receipts) · Balance: ₱50.00\nNew credit purchases in this period; not total debt balance.",
+      "request": {
+        "intents": [
+          "credit_transactions"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "language": "en",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 0.07749999999998636,
+        "retrievalMs": 0.24459999999999127,
+        "formatMs": 0.03280000000000882
+      },
+      "latencyMs": 0.49
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "UTANG-29",
+    "category": "Same Day Credit Vs Collections",
+    "query": "Who borrowed today?",
+    "language": "en",
+    "verificationType": "exact_number",
+    "context": null,
+    "expected": {
+      "intent": "credit_transactions",
+      "figures": {
+        "total_cents": 5000,
+        "tx_count": 1,
+        "customer_count": 1,
+        "borrower": "Juan Cruz"
+      },
+      "sqlVerification": "SELECT SUM(total_cents), COUNT(id) FROM transactions WHERE payment_type='UTANG' AND status='COMPLETED' AND sale_date='2026-10-24'"
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-10-24\nRecorded credit purchases: ₱50.00 (1 customers, 1 receipts)\n• Juan Cruz: ₱50.00 (1 receipts) · Balance: ₱50.00\nNew credit purchases in this period; not total debt balance.",
+      "request": {
+        "intents": [
+          "credit_transactions"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "language": "en",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 0.06020000000000891,
+        "retrievalMs": 0.19750000000004775,
+        "formatMs": 0.026600000000030377
+      },
+      "latencyMs": 0.47
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "UTANG-30",
+    "category": "Entity Leak Guard",
+    "query": "Bayad sa utang ni Juan Cruz",
+    "language": "tl",
+    "verificationType": "exact_number",
+    "context": null,
+    "expected": {
+      "intent": "collections",
+      "figures": {
+        "reason": "scope"
+      },
+      "sqlVerification": "Entity leak guard: Per-customer collections aggregation must clarify scope, not dump store-wide totals"
+    },
+    "actual": {
+      "kind": "clarification",
+      "text": "Klaroha ang sukdanan, o gamita ang 'ug' para sa usa ka panahon. Dili makuha ang tinuod nga ginansya, cash flow o sulod sa kaha gikan sa sales lang.",
+      "request": {
+        "intents": [
+          "collections"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "language": "ceb",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 0.09739999999999327,
+        "retrievalMs": 0,
+        "formatMs": 0.0011999999999829924
+      },
+      "latencyMs": 0.21
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "UTANG-31",
+    "category": "Entity Leak Guard",
+    "query": "Collections ni Maria Clara",
+    "language": "tl",
+    "verificationType": "exact_number",
+    "context": null,
+    "expected": {
+      "intent": "collections",
+      "figures": {
+        "reason": "scope"
+      },
+      "sqlVerification": "Entity leak guard: Store-wide collections with entity must clarify scope"
+    },
+    "actual": {
+      "kind": "clarification",
+      "text": "Please specify one supported metric, or join metrics with 'and' for a shared period. Profit, actual cash flow and drawer balance cannot be inferred from sales alone.",
+      "timings": {
+        "parseMs": 0.05190000000004602,
+        "retrievalMs": 0,
+        "formatMs": 0.0003999999999564352
+      },
+      "latencyMs": 0.17
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "UTANG-32",
+    "category": "Repayment History",
+    "query": "Kinsay nagbayad today?",
+    "language": "ceb",
+    "verificationType": "exact_number",
+    "context": null,
+    "expected": {
+      "intent": "collections",
+      "figures": {
+        "repayments_count": 2,
+        "payers": [
+          "Maria Clara (₱10.00 CASHLESS)",
+          "Juan Cruz (₱20.00 CASH)"
+        ]
+      },
+      "sqlVerification": "SELECT p.amount_cents, p.payment_type, c.name FROM utang_payments p JOIN customers c ON c.id=p.customer_id WHERE p.datetime >= '2026-10-23T16:00:00.000Z' AND p.datetime < '2026-10-24T16:00:00.000Z'"
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-10-24\nRecorded collections:\n• CASH sales: ₱65.00\n• CASH utang repayments: ₱20.00\n• CASHLESS sales: ₱40.00\n• CASHLESS utang repayments: ₱10.00\nRepayments:\n• Maria Clara: ₱10.00 (CASHLESS)\n• Juan Cruz: ₱20.00 (CASH)\nStored records only; not actual cash flow or drawer balance. Refund/void history may have rewritten earlier totals or repayments.",
+      "request": {
+        "intents": [
+          "collections"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "language": "en",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 0.05750000000000455,
+        "retrievalMs": 0.23329999999998563,
+        "formatMs": 0.048900000000003274
+      },
+      "latencyMs": 0.49
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "UTANG-33",
+    "category": "Repayment History",
+    "query": "Who paid debt today?",
+    "language": "en",
+    "verificationType": "exact_number",
+    "context": null,
+    "expected": {
+      "intent": "collections",
+      "figures": {
+        "repayments_count": 2
+      },
+      "sqlVerification": "Same as U32"
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-10-24\nRecorded collections:\n• CASH sales: ₱65.00\n• CASH utang repayments: ₱20.00\n• CASHLESS sales: ₱40.00\n• CASHLESS utang repayments: ₱10.00\nRepayments:\n• Maria Clara: ₱10.00 (CASHLESS)\n• Juan Cruz: ₱20.00 (CASH)\nStored records only; not actual cash flow or drawer balance. Refund/void history may have rewritten earlier totals or repayments.",
+      "request": {
+        "intents": [
+          "collections"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "language": "en",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 0.06020000000000891,
+        "retrievalMs": 0.1893000000000029,
+        "formatMs": 0.047600000000045384
+      },
+      "latencyMs": 0.46
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "UTANG-34",
+    "category": "Repayment History",
+    "query": "Collections yesterday",
+    "language": "en",
+    "verificationType": "exact_number",
+    "context": null,
+    "expected": {
+      "intent": "collections",
+      "figures": {
+        "cash_sales_cents": 8000,
+        "cashless_sales_cents": 0,
+        "cash_repayments_cents": 0,
+        "cashless_repayments_cents": 0,
+        "repayments_count": 0
+      },
+      "sqlVerification": "SELECT COUNT(*) FROM utang_payments WHERE datetime >= '2026-10-22T16:00:00.000Z' AND datetime < '2026-10-23T16:00:00.000Z'"
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-10-23\nRecorded collections:\n• CASH sales: ₱0.00\n• CASH utang repayments: ₱0.00\n• CASHLESS sales: ₱0.00\n• CASHLESS utang repayments: ₱0.00\nStored records only; not actual cash flow or drawer balance. Refund/void history may have rewritten earlier totals or repayments.",
+      "request": {
+        "intents": [
+          "collections"
+        ],
+        "range": {
+          "from": "2026-10-23",
+          "to": "2026-10-23"
+        },
+        "language": "en",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 0.0625,
+        "retrievalMs": 0.19700000000000273,
+        "formatMs": 0.03249999999997044
+      },
+      "latencyMs": 0.45
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "UTANG-35",
+    "category": "Last Payment Date",
+    "query": "Kanus-a last nibayad si Juan Cruz?",
+    "language": "ceb",
+    "verificationType": "exact_number",
+    "context": null,
+    "expected": {
+      "intent": "last_payment",
+      "figures": {
+        "customer": "Juan Cruz",
+        "last_payment_date": "2026-10-24",
+        "amount_cents": 2000
+      },
+      "sqlVerification": "SELECT datetime, amount_cents FROM utang_payments WHERE customer_id = 1 ORDER BY datetime DESC LIMIT 1"
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-10-24\nLast recorded payment for Juan Cruz: 2026-10-24 (₱20.00)",
+      "request": {
+        "intents": [
+          "last_payment"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "language": "en",
+        "page": 1,
+        "entity": {
+          "type": "customer",
+          "id": 1
+        }
+      },
+      "timings": {
+        "parseMs": 0.07560000000000855,
+        "retrievalMs": 0.39580000000000837,
+        "formatMs": 0.012800000000027012
+      },
+      "latencyMs": 0.6
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "UTANG-36",
+    "category": "Last Payment Date",
+    "query": "Last payment of Maria Clara",
+    "language": "en",
+    "verificationType": "exact_number",
+    "context": null,
+    "expected": {
+      "intent": "last_payment",
+      "figures": {
+        "customer": "Maria Clara",
+        "last_payment_date": "2026-10-24",
+        "amount_cents": 1000
+      },
+      "sqlVerification": "SELECT datetime, amount_cents FROM utang_payments WHERE customer_id = 4 ORDER BY datetime DESC LIMIT 1"
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-10-24\nLast recorded payment for Maria Clara: 2026-10-24 (₱10.00)",
+      "request": {
+        "intents": [
+          "last_payment"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "language": "en",
+        "page": 1,
+        "entity": {
+          "type": "customer",
+          "id": 4
+        }
+      },
+      "timings": {
+        "parseMs": 0.06869999999997844,
+        "retrievalMs": 0.17500000000001137,
+        "formatMs": 0.011300000000005639
+      },
+      "latencyMs": 0.38
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "UTANG-37",
+    "category": "Last Payment Date",
+    "query": "Kailan huling nagbayad si Crisostomo Ibarra?",
+    "language": "tl",
+    "verificationType": "exact_number",
+    "context": null,
+    "expected": {
+      "intent": "last_payment",
+      "figures": {
+        "customer": "Crisostomo Ibarra",
+        "last_payment_date": "2026-10-15",
+        "amount_cents": 1000
+      },
+      "sqlVerification": "SELECT datetime, amount_cents FROM utang_payments WHERE customer_id = 5 ORDER BY datetime DESC LIMIT 1"
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-10-24\nLast recorded payment for Crisostomo Ibarra: 2026-10-15 (₱10.00)",
+      "request": {
+        "intents": [
+          "last_payment"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "language": "en",
+        "page": 1,
+        "entity": {
+          "type": "customer",
+          "id": 5
+        }
+      },
+      "timings": {
+        "parseMs": 0.06799999999998363,
+        "retrievalMs": 0.1786999999999921,
+        "formatMs": 0.01320000000004029
+      },
+      "latencyMs": 0.37
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "UTANG-38",
+    "category": "Last Payment Date",
+    "query": "Last payment of Juana Cruz",
+    "language": "en",
+    "verificationType": "exact_number",
+    "context": null,
+    "expected": {
+      "intent": "last_payment",
+      "figures": {
+        "customer": "Juana Cruz",
+        "last_payment_date": null,
+        "amount_cents": null
+      },
+      "sqlVerification": "SELECT datetime, amount_cents FROM utang_payments WHERE customer_id = 2"
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-10-24\nNo recorded payment for Juana Cruz. (Absence of record is not proof customer never paid.)",
+      "request": {
+        "intents": [
+          "last_payment"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "language": "en",
+        "page": 1,
+        "entity": {
+          "type": "customer",
+          "id": 2
+        }
+      },
+      "timings": {
+        "parseMs": 0.061099999999953525,
+        "retrievalMs": 0.1653999999999769,
+        "formatMs": 0.001099999999951251
+      },
+      "latencyMs": 0.35
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "UTANG-39",
+    "category": "Last Payment Date",
+    "query": "Kanus-a last nibayad si Pedro Santos?",
+    "language": "ceb",
+    "verificationType": "exact_number",
+    "context": null,
+    "expected": {
+      "intent": "last_payment",
+      "figures": {
+        "customer": "Pedro Santos",
+        "last_payment_date": "2026-10-10",
+        "amount_cents": 3000
+      },
+      "sqlVerification": "SELECT datetime, amount_cents FROM utang_payments WHERE customer_id = 3 ORDER BY datetime DESC LIMIT 1"
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-10-24\nLast recorded payment for Pedro Santos: 2026-10-10 (₱30.00)",
+      "request": {
+        "intents": [
+          "last_payment"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "language": "en",
+        "page": 1,
+        "entity": {
+          "type": "customer",
+          "id": 3
+        }
+      },
+      "timings": {
+        "parseMs": 0.06319999999999482,
+        "retrievalMs": 0.198599999999999,
+        "formatMs": 0.017499999999984084
+      },
+      "latencyMs": 0.39
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "UTANG-40",
+    "category": "Debt Pagination",
+    "query": "debt",
+    "language": "en",
+    "verificationType": "exact_number",
+    "context": null,
+    "expected": {
+      "intent": "debt",
+      "figures": {
+        "page": 1,
+        "totalPages": 2,
+        "total_cents": 56600,
+        "count": 15,
+        "pageSize": 10,
+        "shown": 10
+      },
+      "sqlVerification": "SELECT COUNT(*) as count, SUM(balance_cents) as total FROM customers WHERE balance_cents > 0"
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-10-24\nCurrent outstanding utang: ₱566.00 (15) — Current, not historical\nShowing 1–10 of 15 (Page 1 of 2)\nJuana Cruz: ₱90.00\nKapitan Tiago: ₱80.00\nElias Salome: ₱70.00\nCrisostomo Ibarra: ₱60.00\nDoña Victorina: ₱55.00\nJuan Cruz: ₱50.00\nPaulita Gomez: ₱32.00\nIsagani Florentino: ₱28.00\nPadre Damaso: ₱22.00\nCrispin Gonzaga: ₱18.00\nSay \"next\" or \"sunod\" to see next page.",
+      "request": {
+        "intents": [
+          "debt"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "language": "en",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 0.04429999999996426,
+        "retrievalMs": 1.7117999999999824,
+        "formatMs": 0.0858000000000061
+      },
+      "latencyMs": 1.97
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "UTANG-41",
+    "category": "Debt Pagination",
+    "query": "next",
+    "language": "en",
+    "verificationType": "conversational_context",
+    "context": "debt page 1",
+    "expected": {
+      "intent": "debt",
+      "figures": {
+        "page": 2,
+        "totalPages": 2,
+        "total_cents": 56600,
+        "count": 15,
+        "shown": 5
+      },
+      "sqlVerification": "Page 2 offset 10 limit 10 from customers WHERE balance_cents > 0"
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-10-24\nCurrent outstanding utang: ₱566.00 (15) — Current, not historical\nShowing 11–15 of 15 (Page 2 of 2)\nMaria Clara: ₱15.00\nDon Tiburcio: ₱14.00\nBasilio Gonzaga: ₱12.00\nSisa Basilio: ₱10.00\nTarsilo Alasigan: ₱10.00\n(End of debt list. Say \"previous\" or \"unang pahina\" to go back.)",
+      "request": {
+        "intents": [
+          "debt"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "language": "en",
+        "page": 2
+      },
+      "timings": {
+        "parseMs": 0.04930000000001655,
+        "retrievalMs": 0.12230000000005248,
+        "formatMs": 0.04769999999996344
+      },
+      "latencyMs": 0.29
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "UTANG-42",
+    "category": "Debt Pagination",
+    "query": "previous",
+    "language": "en",
+    "verificationType": "conversational_context",
+    "context": "debt page 2",
+    "expected": {
+      "intent": "debt",
+      "figures": {
+        "page": 1,
+        "totalPages": 2,
+        "total_cents": 56600,
+        "count": 15,
+        "shown": 10
+      },
+      "sqlVerification": "Page 1 offset 0 limit 10"
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-10-24\nCurrent outstanding utang: ₱566.00 (15) — Current, not historical\nShowing 1–10 of 15 (Page 1 of 2)\nJuana Cruz: ₱90.00\nKapitan Tiago: ₱80.00\nElias Salome: ₱70.00\nCrisostomo Ibarra: ₱60.00\nDoña Victorina: ₱55.00\nJuan Cruz: ₱50.00\nPaulita Gomez: ₱32.00\nIsagani Florentino: ₱28.00\nPadre Damaso: ₱22.00\nCrispin Gonzaga: ₱18.00\nSay \"next\" or \"sunod\" to see next page.",
+      "request": {
+        "intents": [
+          "debt"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "language": "en",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 0.02369999999996253,
+        "retrievalMs": 0.15629999999998745,
+        "formatMs": 0.08420000000000982
+      },
+      "latencyMs": 0.33
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "UTANG-43",
+    "category": "Debt Pagination",
+    "query": "next",
+    "language": "en",
+    "verificationType": "conversational_context",
+    "context": "debt page 1 then sales today",
+    "expected": {
+      "intent": "clarification",
+      "figures": {
+        "reason": "context"
+      },
+      "sqlVerification": "Context reset: pagination keywords after non-paginated intent (sales) must clear pagination state"
+    },
+    "actual": {
+      "kind": "clarification",
+      "text": "Which topic? Previous context is missing or expired. Please include the metric and period.",
+      "timings": {
+        "parseMs": 0.02390000000002601,
+        "retrievalMs": 0,
+        "formatMs": 0.0003999999999564352
+      },
+      "latencyMs": 0.12
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "UTANG-44",
+    "category": "Credit Voids And Refunds",
+    "query": "Utang ni Tarsilo Alasigan",
+    "language": "tl",
+    "verificationType": "exact_number",
+    "context": null,
+    "expected": {
+      "intent": "debt",
+      "figures": {
+        "customer": "Tarsilo Alasigan",
+        "balance_cents": 1000
+      },
+      "sqlVerification": "Voided tx R-119 (₱25) excluded. Net balance is ₱10.00 (R-120)."
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-10-24\nCurrent outstanding utang: ₱10.00 (1) — Current, not historical\nTarsilo Alasigan: ₱10.00",
+      "request": {
+        "intents": [
+          "debt"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "language": "en",
+        "page": 1,
+        "entity": {
+          "type": "customer",
+          "id": 16
+        }
+      },
+      "timings": {
+        "parseMs": 0.05129999999996926,
+        "retrievalMs": 0.14409999999998035,
+        "formatMs": 0.017699999999990723
+      },
+      "latencyMs": 0.35
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "UTANG-45",
+    "category": "Credit Voids And Refunds",
+    "query": "Kinsay nangutang gahapon?",
+    "language": "ceb",
+    "verificationType": "exact_number",
+    "context": null,
+    "expected": {
+      "intent": "credit_transactions",
+      "figures": {
+        "total_cents": 1000,
+        "tx_count": 1,
+        "customer_count": 1,
+        "borrower": "Tarsilo Alasigan"
+      },
+      "sqlVerification": "SELECT SUM(total_cents), COUNT(id) FROM transactions WHERE payment_type='UTANG' AND status='COMPLETED' AND sale_date='2026-10-23'"
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Panahon: 2026-10-23\nNarekord nga nangutang sa paninda: ₱10.00 (1 customers, 1 resibo)\n• Tarsilo Alasigan: ₱10.00 (1 resibo) · Balance: ₱10.00\nBag-ong utang niining panahona; dili kinatibuk-ang nahibiling utang.",
+      "request": {
+        "intents": [
+          "credit_transactions"
+        ],
+        "range": {
+          "from": "2026-10-23",
+          "to": "2026-10-23"
+        },
+        "language": "ceb",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 0.06400000000002137,
+        "retrievalMs": 0.20600000000001728,
+        "formatMs": 0.025100000000009004
+      },
+      "latencyMs": 0.55
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "UTANG-46",
+    "category": "Overdue Vs Aged Debt",
+    "query": "Kinsa ang dugay na wala kabayad?",
+    "language": "ceb",
+    "verificationType": "exact_number",
+    "context": null,
+    "expected": {
+      "intent": "stale_debt",
+      "figures": {
+        "count": 12,
+        "total_cents": 44100,
+        "cutoff_date": "2026-10-10"
+      },
+      "sqlVerification": "SELECT COUNT(*), SUM(balance_cents) FROM customers c LEFT JOIN (SELECT customer_id, MAX(datetime) as lp FROM utang_payments GROUP BY customer_id) p ON p.customer_id=c.id WHERE c.balance_cents > 0 AND (p.lp IS NULL OR substr(p.lp,1,10) <= '2026-10-10')"
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Panahon: 2026-10-24\nMga customer nga dugay na wala kabayad: ₱441.00 (12 customers)\nGipakita 1–10 of 12 (Page 1 of 2)\n• Juana Cruz: ₱90.00 · last payment: Wala\n• Kapitan Tiago: ₱80.00 · last payment: Wala\n• Elias Salome: ₱70.00 · last payment: Wala\n• Doña Victorina: ₱55.00 · last payment: Wala\n• Paulita Gomez: ₱32.00 · last payment: Wala\n• Isagani Florentino: ₱28.00 · last payment: Wala\n• Padre Damaso: ₱22.00 · last payment: Wala\n• Crispin Gonzaga: ₱18.00 · last payment: Wala\n• Don Tiburcio: ₱14.00 · last payment: Wala\n• Basilio Gonzaga: ₱12.00 · last payment: Wala\nIsulti ang \"sunod\" o \"next\" aron makita ang sunod nga pahina.",
+      "request": {
+        "intents": [
+          "stale_debt"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "language": "ceb",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 0.07229999999998427,
+        "retrievalMs": 0.34880000000003974,
+        "formatMs": 0.08710000000002083
+      },
+      "latencyMs": 0.65
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "UTANG-47",
+    "category": "Overdue Vs Aged Debt",
+    "query": "Overdue customers",
+    "language": "en",
+    "verificationType": "exact_number",
+    "context": null,
+    "expected": {
+      "intent": "stale_debt",
+      "figures": {
+        "count": 12,
+        "total_cents": 44100,
+        "cutoff_date": "2026-10-10"
+      },
+      "sqlVerification": "Same as U46"
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-10-24\nCustomers with no recent repayments: ₱441.00 (12 customers)\nShowing 1–10 of 12 (Page 1 of 2)\n• Juana Cruz: ₱90.00 · last payment: None\n• Kapitan Tiago: ₱80.00 · last payment: None\n• Elias Salome: ₱70.00 · last payment: None\n• Doña Victorina: ₱55.00 · last payment: None\n• Paulita Gomez: ₱32.00 · last payment: None\n• Isagani Florentino: ₱28.00 · last payment: None\n• Padre Damaso: ₱22.00 · last payment: None\n• Crispin Gonzaga: ₱18.00 · last payment: None\n• Don Tiburcio: ₱14.00 · last payment: None\n• Basilio Gonzaga: ₱12.00 · last payment: None\nSay \"next\" or \"sunod\" to see next page.",
+      "request": {
+        "intents": [
+          "stale_debt"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "language": "en",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 0.05339999999995371,
+        "retrievalMs": 0.28829999999999245,
+        "formatMs": 0.09110000000003993
+      },
+      "latencyMs": 0.57
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "UTANG-48",
+    "category": "Overdue Vs Aged Debt",
+    "query": "Maraming walang bayad",
+    "language": "tl",
+    "verificationType": "exact_number",
+    "context": null,
+    "expected": {
+      "intent": "stale_debt",
+      "figures": {
+        "count": 12,
+        "total_cents": 44100,
+        "cutoff_date": "2026-10-10"
+      },
+      "sqlVerification": "Same as U46"
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-10-24\nCustomers with no recent repayments: ₱441.00 (12 customers)\nShowing 1–10 of 12 (Page 1 of 2)\n• Juana Cruz: ₱90.00 · last payment: None\n• Kapitan Tiago: ₱80.00 · last payment: None\n• Elias Salome: ₱70.00 · last payment: None\n• Doña Victorina: ₱55.00 · last payment: None\n• Paulita Gomez: ₱32.00 · last payment: None\n• Isagani Florentino: ₱28.00 · last payment: None\n• Padre Damaso: ₱22.00 · last payment: None\n• Crispin Gonzaga: ₱18.00 · last payment: None\n• Don Tiburcio: ₱14.00 · last payment: None\n• Basilio Gonzaga: ₱12.00 · last payment: None\nSay \"next\" or \"sunod\" to see next page.",
+      "request": {
+        "intents": [
+          "stale_debt"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "language": "en",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 0.055499999999995,
+        "retrievalMs": 0.28410000000002356,
+        "formatMs": 0.09829999999999472
+      },
+      "latencyMs": 0.58
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "UTANG-49",
+    "category": "Overdue Vs Aged Debt",
+    "query": "Haven't paid recently",
+    "language": "en",
+    "verificationType": "exact_number",
+    "context": null,
+    "expected": {
+      "intent": "stale_debt",
+      "figures": {
+        "count": 12,
+        "total_cents": 44100,
+        "cutoff_date": "2026-10-10"
+      },
+      "sqlVerification": "Same as U46"
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-10-24\nCustomers with no recent repayments: ₱441.00 (12 customers)\nShowing 1–10 of 12 (Page 1 of 2)\n• Juana Cruz: ₱90.00 · last payment: None\n• Kapitan Tiago: ₱80.00 · last payment: None\n• Elias Salome: ₱70.00 · last payment: None\n• Doña Victorina: ₱55.00 · last payment: None\n• Paulita Gomez: ₱32.00 · last payment: None\n• Isagani Florentino: ₱28.00 · last payment: None\n• Padre Damaso: ₱22.00 · last payment: None\n• Crispin Gonzaga: ₱18.00 · last payment: None\n• Don Tiburcio: ₱14.00 · last payment: None\n• Basilio Gonzaga: ₱12.00 · last payment: None\nSay \"next\" or \"sunod\" to see next page.",
+      "request": {
+        "intents": [
+          "stale_debt"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "language": "en",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 0.05639999999999645,
+        "retrievalMs": 0.3010999999999626,
+        "formatMs": 0.09470000000004575
+      },
+      "latencyMs": 0.56
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "UTANG-50",
+    "category": "Conversational Pronoun Chain",
+    "query": "Kanus-a siya last nibayad?",
+    "language": "ceb",
+    "verificationType": "conversational_context",
+    "context": "utang ni Juan Cruz",
+    "expected": {
+      "intent": "last_payment",
+      "figures": {
+        "customer": "Juan Cruz",
+        "last_payment_date": "2026-10-24",
+        "amount_cents": 2000
+      },
+      "sqlVerification": "Context inheritance: Pronoun 'siya' inherits customer Juan Cruz from previous turn"
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-10-24\nLast recorded payment for Juan Cruz: 2026-10-24 (₱20.00)",
+      "request": {
+        "intents": [
+          "last_payment"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "language": "en",
+        "page": 1,
+        "entity": {
+          "type": "customer",
+          "id": 1
+        }
+      },
+      "timings": {
+        "parseMs": 0.05729999999999791,
+        "retrievalMs": 0.08390000000002829,
+        "formatMs": 0.011799999999993815
+      },
+      "latencyMs": 0.27
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "UTANG-51",
+    "category": "Conversational Pronoun Chain",
+    "query": "How much does she owe?",
+    "language": "en",
+    "verificationType": "conversational_context",
+    "context": "who owes the most debt?",
+    "expected": {
+      "intent": "debt",
+      "figures": {
+        "customer": "Juana Cruz",
+        "balance_cents": 9000
+      },
+      "sqlVerification": "Superlative debt caching: Pronoun 'she' inherits top debtor Juana Cruz"
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-10-24\nCurrent outstanding utang: ₱90.00 (1) — Current, not historical\nJuana Cruz: ₱90.00",
+      "request": {
+        "intents": [
+          "debt"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "language": "en",
+        "page": 1,
+        "entity": {
+          "id": 2,
+          "type": "customer"
+        }
+      },
+      "timings": {
+        "parseMs": 0.050900000000012824,
+        "retrievalMs": 0.04679999999996198,
+        "formatMs": 0.018299999999953798
+      },
+      "latencyMs": 0.2
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "UTANG-52",
+    "category": "Conversational Pronoun Chain",
+    "query": "When did she last pay?",
+    "language": "en",
+    "verificationType": "conversational_context",
+    "context": "who owes the most debt? -> How much does she owe?",
+    "expected": {
+      "intent": "last_payment",
+      "figures": {
+        "customer": "Juana Cruz",
+        "last_payment_date": null
+      },
+      "sqlVerification": "Superlative debt caching: Pronoun 'she' inherits Juana Cruz for last payment check"
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-10-24\nNo recorded payment for Juana Cruz. (Absence of record is not proof customer never paid.)",
+      "request": {
+        "intents": [
+          "last_payment"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "language": "en",
+        "page": 1,
+        "entity": {
+          "id": 2,
+          "type": "customer"
+        }
+      },
+      "timings": {
+        "parseMs": 0.0473999999999819,
+        "retrievalMs": 0.04640000000000555,
+        "formatMs": 0.0009000000000014552
+      },
+      "latencyMs": 1.46
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "BOUNDARY-01",
+    "category": "Adversarial & Natural Phrasing Boundary",
+    "query": "What is the oldest outstanding utang?",
+    "language": "mixed",
+    "verificationType": "adversarial_boundary",
+    "context": null,
+    "expected": {
+      "intent": "debt",
+      "behavior": "answer",
+      "diagnosedIssue": "Word 'outstanding' between 'oldest' and 'utang' breaks oldest_debt regex, falling back to generic debt intent."
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-10-24\nCurrent outstanding utang: ₱566.00 (15) — Current, not historical\nShowing 1–10 of 15 (Page 1 of 2)\nJuana Cruz: ₱90.00\nKapitan Tiago: ₱80.00\nElias Salome: ₱70.00\nCrisostomo Ibarra: ₱60.00\nDoña Victorina: ₱55.00\nJuan Cruz: ₱50.00\nPaulita Gomez: ₱32.00\nIsagani Florentino: ₱28.00\nPadre Damaso: ₱22.00\nCrispin Gonzaga: ₱18.00\nSay \"next\" or \"sunod\" to see next page.",
+      "request": {
+        "intents": [
+          "debt"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "language": "en",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 0.12650000000002137,
+        "retrievalMs": 0.10039999999997917,
+        "formatMs": 0.14760000000001128
+      },
+      "latencyMs": 0.38
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "BOUNDARY-02",
+    "category": "Adversarial & Natural Phrasing Boundary",
+    "query": "Naa bay utang si Pedro Santos?",
+    "language": "mixed",
+    "verificationType": "adversarial_boundary",
+    "context": null,
+    "expected": {
+      "intent": "inventory",
+      "behavior": "not_found",
+      "diagnosedIssue": "Prefix 'naa bay' triggers inventory intent hijack. Entity extractor looks up 'Pedro Santos' in products table."
+    },
+    "actual": {
+      "kind": "not_found",
+      "text": "Walay katugmang aktibong produkto o customer. Susiha ang tibuok ngalan/barcode. Wala gipuli ang kinatibuk-an sa tindahan.",
+      "request": {
+        "intents": [
+          "inventory"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "language": "ceb",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 0.09279999999995425,
+        "retrievalMs": 0.14069999999998117,
+        "formatMs": 0.005699999999990268
+      },
+      "latencyMs": 0.25
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "BOUNDARY-03",
+    "category": "Adversarial & Natural Phrasing Boundary",
+    "query": "May utang ba si Pedro Santos?",
+    "language": "mixed",
+    "verificationType": "adversarial_boundary",
+    "context": null,
+    "expected": {
+      "intent": "clarification",
+      "behavior": "clarification",
+      "diagnosedIssue": "Trailing 'ba si Pedro Santos' unstripped due to missing 'ba' in entity preposition group. Residual text triggers clarification: scope."
+    },
+    "actual": {
+      "kind": "clarification",
+      "text": "Linawin ang sukatan, o pagdugtungin gamit ang 'at' para sa iisang panahon. Hindi makukuha ang tunay na tubo, cash flow o laman ng kaha mula sa sales lang.",
+      "timings": {
+        "parseMs": 0.08109999999999218,
+        "retrievalMs": 0,
+        "formatMs": 0.0008000000000265572
+      },
+      "latencyMs": 0.08
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "BOUNDARY-04",
+    "category": "Adversarial & Natural Phrasing Boundary",
+    "query": "Sinong maraming utang receipts?",
+    "language": "mixed",
+    "verificationType": "adversarial_boundary",
+    "context": null,
+    "expected": {
+      "intent": "clarification",
+      "behavior": "clarification",
+      "diagnosedIssue": "Normalizer strips '-ng' from 'maraming' to 'marami', breaking multiple_debts regex which requires 'maraming'."
+    },
+    "actual": {
+      "kind": "clarification",
+      "text": "Please specify one supported metric, or join metrics with 'and' for a shared period. Profit, actual cash flow and drawer balance cannot be inferred from sales alone.",
+      "timings": {
+        "parseMs": 0.06189999999998008,
+        "retrievalMs": 0,
+        "formatMs": 0.0018000000000029104
+      },
+      "latencyMs": 0.07
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "BOUNDARY-05",
+    "category": "Adversarial & Natural Phrasing Boundary",
+    "query": "How much is Maria Clara's balance?",
+    "language": "mixed",
+    "verificationType": "adversarial_boundary",
+    "context": null,
+    "expected": {
+      "intent": "clarification",
+      "behavior": "clarification",
+      "diagnosedIssue": "Possessive apostrophe 's structure ([Customer]'s balance) unsupported by entityHint parser."
+    },
+    "actual": {
+      "kind": "clarification",
+      "text": "Please specify one supported metric, or join metrics with 'and' for a shared period. Profit, actual cash flow and drawer balance cannot be inferred from sales alone.",
+      "timings": {
+        "parseMs": 0.08939999999995507,
+        "retrievalMs": 0,
+        "formatMs": 0.0018000000000029104
+      },
+      "latencyMs": 0.09
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "BOUNDARY-06",
+    "category": "Adversarial & Natural Phrasing Boundary",
+    "query": "When did Maria Clara last pay?",
+    "language": "mixed",
+    "verificationType": "adversarial_boundary",
+    "context": null,
+    "expected": {
+      "intent": "unsupported",
+      "behavior": "unsupported",
+      "diagnosedIssue": "Interleaved customer name between 'did' and 'last pay' breaks last_payment regex, which only whitelists pronouns."
+    },
+    "actual": {
+      "kind": "unsupported",
+      "text": "Unsupported request. Ask about sales, stock, customer utang, expenses, kompra, top sellers or store overview.",
+      "timings": {
+        "parseMs": 0.049999999999954525,
+        "retrievalMs": 0,
+        "formatMs": 0.0012000000000398359
+      },
+      "latencyMs": 0.05
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "BOUNDARY-07",
+    "category": "Adversarial & Natural Phrasing Boundary",
+    "query": "Customers with no recent repayments",
+    "language": "mixed",
+    "verificationType": "adversarial_boundary",
+    "context": null,
+    "expected": {
+      "intent": "clarification",
+      "behavior": "clarification",
+      "diagnosedIssue": "Matches both stale_debt and collections (via 'repayments'). Missing intent purge causes multi-intent collision."
+    },
+    "actual": {
+      "kind": "clarification",
+      "text": "Please specify one supported metric, or join metrics with 'and' for a shared period. Profit, actual cash flow and drawer balance cannot be inferred from sales alone.",
+      "timings": {
+        "parseMs": 0.10250000000002046,
+        "retrievalMs": 0,
+        "formatMs": 0.0009000000000014552
+      },
+      "latencyMs": 0.1
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "BOUNDARY-08",
+    "category": "Adversarial & Natural Phrasing Boundary",
+    "query": "Matagal nang hindi nagbabayad",
+    "language": "mixed",
+    "verificationType": "adversarial_boundary",
+    "context": null,
+    "expected": {
+      "intent": "clarification",
+      "behavior": "clarification",
+      "diagnosedIssue": "Word 'hindi' intercepted by global negation filter line 120, overriding stale_debt intent match."
+    },
+    "actual": {
+      "kind": "clarification",
+      "text": "Linawin ang sukatan, o pagdugtungin gamit ang 'at' para sa iisang panahon. Hindi makukuha ang tunay na tubo, cash flow o laman ng kaha mula sa sales lang.",
+      "timings": {
+        "parseMs": 0.03849999999999909,
+        "retrievalMs": 0,
+        "formatMs": 0.0009000000000014552
+      },
+      "latencyMs": 0.04
+    },
+    "status": "PASS",
+    "discrepancies": []
+  }
+]

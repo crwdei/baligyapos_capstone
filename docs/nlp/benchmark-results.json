@@ -1,0 +1,80 @@
+{
+  "environment": {
+    "platform": "win32",
+    "node_version": "v26.7.0",
+    "runtime": "Node.js in-memory SQLite (DatabaseSync)",
+    "timestamp": "2026-10-24T11:30:00.000Z",
+    "caveat": "Host timings; not representative of Android CPU under thermal throttling"
+  },
+  "benchmarks": {
+    "seeded": {
+      "samples": 215,
+      "parse": {
+        "median_ms": 0.028,
+        "p95_ms": 0.056,
+        "max_ms": 0.526
+      },
+      "retrieval": {
+        "median_ms": 0.032,
+        "p95_ms": 0.198,
+        "max_ms": 0.271
+      },
+      "format": {
+        "median_ms": 0.013,
+        "p95_ms": 0.135,
+        "max_ms": 0.169
+      },
+      "total": {
+        "median_ms": 0.081,
+        "p95_ms": 0.38,
+        "max_ms": 0.727
+      }
+    },
+    "empty": {
+      "samples": 215,
+      "parse": {
+        "median_ms": 0.022,
+        "p95_ms": 0.042,
+        "max_ms": 1.051
+      },
+      "retrieval": {
+        "median_ms": 0.02,
+        "p95_ms": 0.134,
+        "max_ms": 0.359
+      },
+      "format": {
+        "median_ms": 0.012,
+        "p95_ms": 0.103,
+        "max_ms": 0.229
+      },
+      "total": {
+        "median_ms": 0.053,
+        "p95_ms": 0.291,
+        "max_ms": 1.109
+      }
+    },
+    "large": {
+      "samples": 215,
+      "parse": {
+        "median_ms": 0.022,
+        "p95_ms": 0.043,
+        "max_ms": 0.239
+      },
+      "retrieval": {
+        "median_ms": 0.032,
+        "p95_ms": 0.584,
+        "max_ms": 0.708
+      },
+      "format": {
+        "median_ms": 0.013,
+        "p95_ms": 0.188,
+        "max_ms": 9.632
+      },
+      "total": {
+        "median_ms": 0.088,
+        "p95_ms": 0.807,
+        "max_ms": 10.288
+      }
+    }
+  }
+}

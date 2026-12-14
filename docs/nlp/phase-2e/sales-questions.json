@@ -1,0 +1,2133 @@
+[
+  {
+    "id": "SALES-01",
+    "category": "Daily Sales",
+    "query": "Sales today",
+    "language": "en",
+    "verificationType": "exact_number",
+    "expected": {
+      "intent": "sales",
+      "range": {
+        "from": "2026-10-24",
+        "to": "2026-10-24"
+      },
+      "total_cents": 18000,
+      "total_formatted": "₱180.00",
+      "count": 4,
+      "breakdown": {
+        "cash_cents": 9000,
+        "cashless_cents": 4000,
+        "credit_cents": 5000
+      },
+      "void_excluded_cents": 10000,
+      "notes": "Tx 4 (₱100.00 VOIDED) strictly excluded."
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-10-24\nCompleted sales: ₱180.00 (4 receipts)\nCASH ₱90.00 · CASHLESS ₱40.00 · UTANG ₱50.00\nSales are not profit. UTANG sales are not cash received; repayments are not new sales.",
+      "request": {
+        "intents": [
+          "sales"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "language": "en",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 23.62790000000001,
+        "retrievalMs": 0.43650000000002365,
+        "formatMs": 10.674699999999973
+      },
+      "latencyMs": 35.3
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "SALES-02",
+    "category": "Daily Sales",
+    "query": "Completed sales today",
+    "language": "en",
+    "verificationType": "exact_number",
+    "expected": {
+      "intent": "sales",
+      "range": {
+        "from": "2026-10-24",
+        "to": "2026-10-24"
+      },
+      "total_cents": 18000,
+      "total_formatted": "₱180.00",
+      "count": 4,
+      "breakdown": {
+        "cash_cents": 9000,
+        "cashless_cents": 4000,
+        "credit_cents": 5000
+      }
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-10-24\nCompleted sales: ₱180.00 (4 receipts)\nCASH ₱90.00 · CASHLESS ₱40.00 · UTANG ₱50.00\nSales are not profit. UTANG sales are not cash received; repayments are not new sales.",
+      "request": {
+        "intents": [
+          "sales"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "language": "en",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 1.7052999999999656,
+        "retrievalMs": 0.09039999999998827,
+        "formatMs": 0.07459999999997535
+      },
+      "latencyMs": 1.88
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "SALES-03",
+    "category": "Daily Sales",
+    "query": "Completed sales kahapon",
+    "language": "tl",
+    "verificationType": "exact_number",
+    "expected": {
+      "intent": "sales",
+      "range": {
+        "from": "2026-10-23",
+        "to": "2026-10-23"
+      },
+      "total_cents": 12000,
+      "total_formatted": "₱120.00",
+      "count": 2,
+      "breakdown": {
+        "cash_cents": 8000,
+        "cashless_cents": 4000,
+        "credit_cents": 0
+      },
+      "void_excluded_cents": 15000,
+      "notes": "Tx 8 (₱150.00 VOIDED) strictly excluded."
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Panahon: 2026-10-23\nCompleted sales (natapos na benta): ₱120.00 (2 resibo)\nCASH ₱80.00 · CASHLESS ₱40.00 · UTANG ₱0.00\nHindi tubo ang sales. Hindi natanggap na cash ang UTANG sales; hindi bagong sales ang bayad sa utang.",
+      "request": {
+        "intents": [
+          "sales"
+        ],
+        "range": {
+          "from": "2026-10-23",
+          "to": "2026-10-23"
+        },
+        "language": "tl",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 0.21409999999997353,
+        "retrievalMs": 0.05570000000000164,
+        "formatMs": 0.06340000000000146
+      },
+      "latencyMs": 0.34
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "SALES-04",
+    "category": "Daily Sales",
+    "query": "Pila ang nahalin nga sales karon?",
+    "language": "ceb",
+    "verificationType": "exact_number",
+    "expected": {
+      "intent": "sales",
+      "range": {
+        "from": "2026-10-24",
+        "to": "2026-10-24"
+      },
+      "total_cents": 18000,
+      "total_formatted": "₱180.00",
+      "count": 4,
+      "breakdown": {
+        "cash_cents": 9000,
+        "cashless_cents": 4000,
+        "credit_cents": 5000
+      }
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Panahon: 2026-10-24\nCompleted sales (nahuman nga sales): ₱180.00 (4 resibo)\nCASH ₱90.00 · CASHLESS ₱40.00 · UTANG ₱50.00\nDili ginansya ang sales. Dili nadawat nga cash ang UTANG sales; dili bag-ong sales ang bayad sa utang.",
+      "request": {
+        "intents": [
+          "sales"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "language": "ceb",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 0.2948000000000093,
+        "retrievalMs": 0.06189999999998008,
+        "formatMs": 0.066599999999994
+      },
+      "latencyMs": 0.43
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "SALES-05",
+    "category": "Daily Sales",
+    "query": "Sales on 2026-10-20",
+    "language": "en",
+    "verificationType": "exact_number",
+    "expected": {
+      "intent": "sales",
+      "range": {
+        "from": "2026-10-20",
+        "to": "2026-10-20"
+      },
+      "total_cents": 15000,
+      "total_formatted": "₱150.00",
+      "count": 2,
+      "breakdown": {
+        "cash_cents": 10000,
+        "cashless_cents": 0,
+        "credit_cents": 5000
+      }
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-10-20\nCompleted sales: ₱150.00 (2 receipts)\nCASH ₱100.00 · CASHLESS ₱0.00 · UTANG ₱50.00\nSales are not profit. UTANG sales are not cash received; repayments are not new sales.",
+      "request": {
+        "intents": [
+          "sales"
+        ],
+        "range": {
+          "from": "2026-10-20",
+          "to": "2026-10-20"
+        },
+        "language": "en",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 0.21609999999998308,
+        "retrievalMs": 0.061399999999991905,
+        "formatMs": 0.06520000000000437
+      },
+      "latencyMs": 0.35
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "SALES-06",
+    "category": "Transaction Counts",
+    "query": "How many transactions today?",
+    "language": "en",
+    "verificationType": "exact_number",
+    "expected": {
+      "intent": "sales",
+      "count": 4,
+      "total_formatted": "₱180.00",
+      "notes": "4 completed transactions (1 voided excluded)"
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-10-24\nCompleted sales: ₱180.00 (4 receipts)\nCASH ₱90.00 · CASHLESS ₱40.00 · UTANG ₱50.00\nSales are not profit. UTANG sales are not cash received; repayments are not new sales.",
+      "request": {
+        "intents": [
+          "sales"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "language": "en",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 0.4549000000000092,
+        "retrievalMs": 0.060300000000040654,
+        "formatMs": 0.08049999999997226
+      },
+      "latencyMs": 0.6
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "SALES-07",
+    "category": "Transaction Counts",
+    "query": "Pila ka transaksyon gahapon?",
+    "language": "ceb",
+    "verificationType": "exact_number",
+    "expected": {
+      "intent": "sales",
+      "count": 2,
+      "total_formatted": "₱120.00",
+      "notes": "2 completed transactions (1 voided excluded)"
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Panahon: 2026-10-23\nCompleted sales (nahuman nga sales): ₱120.00 (2 resibo)\nCASH ₱80.00 · CASHLESS ₱40.00 · UTANG ₱0.00\nDili ginansya ang sales. Dili nadawat nga cash ang UTANG sales; dili bag-ong sales ang bayad sa utang.",
+      "request": {
+        "intents": [
+          "sales"
+        ],
+        "range": {
+          "from": "2026-10-23",
+          "to": "2026-10-23"
+        },
+        "language": "ceb",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 0.19429999999999836,
+        "retrievalMs": 0.05729999999999791,
+        "formatMs": 0.0804000000000542
+      },
+      "latencyMs": 0.35
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "SALES-08",
+    "category": "Weekly Sales",
+    "query": "Sales this week",
+    "language": "en",
+    "verificationType": "exact_number",
+    "expected": {
+      "intent": "sales",
+      "range": {
+        "from": "2026-10-19",
+        "to": "2026-10-24"
+      },
+      "total_cents": 70000,
+      "total_formatted": "₱700.00",
+      "count": 10,
+      "breakdown": {
+        "cash_cents": 42000,
+        "cashless_cents": 18000,
+        "credit_cents": 10000
+      }
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-10-19 – 2026-10-24\nCompleted sales: ₱700.00 (10 receipts)\nCASH ₱420.00 · CASHLESS ₱180.00 · UTANG ₱100.00\nSales are not profit. UTANG sales are not cash received; repayments are not new sales.",
+      "request": {
+        "intents": [
+          "sales"
+        ],
+        "range": {
+          "from": "2026-10-19",
+          "to": "2026-10-24"
+        },
+        "language": "en",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 0.179300000000012,
+        "retrievalMs": 0.07070000000004484,
+        "formatMs": 0.0776000000000181
+      },
+      "latencyMs": 0.34
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "SALES-09",
+    "category": "Weekly Sales",
+    "query": "Completed sales karong semanaha",
+    "language": "ceb",
+    "verificationType": "exact_number",
+    "expected": {
+      "intent": "sales",
+      "range": {
+        "from": "2026-10-19",
+        "to": "2026-10-24"
+      },
+      "total_cents": 70000,
+      "total_formatted": "₱700.00",
+      "count": 10,
+      "breakdown": {
+        "cash_cents": 42000,
+        "cashless_cents": 18000,
+        "credit_cents": 10000
+      }
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Panahon: 2026-10-19 – 2026-10-24\nCompleted sales (nahuman nga sales): ₱700.00 (10 resibo)\nCASH ₱420.00 · CASHLESS ₱180.00 · UTANG ₱100.00\nDili ginansya ang sales. Dili nadawat nga cash ang UTANG sales; dili bag-ong sales ang bayad sa utang.",
+      "request": {
+        "intents": [
+          "sales"
+        ],
+        "range": {
+          "from": "2026-10-19",
+          "to": "2026-10-24"
+        },
+        "language": "ceb",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 0.15919999999999845,
+        "retrievalMs": 0.069500000000005,
+        "formatMs": 0.05560000000002674
+      },
+      "latencyMs": 0.31
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "SALES-10",
+    "category": "Weekly Sales",
+    "query": "Magkano ang completed sales ngayong linggo?",
+    "language": "tl",
+    "verificationType": "exact_number",
+    "expected": {
+      "intent": "sales",
+      "range": {
+        "from": "2026-10-19",
+        "to": "2026-10-24"
+      },
+      "total_cents": 70000,
+      "total_formatted": "₱700.00",
+      "count": 10,
+      "breakdown": {
+        "cash_cents": 42000,
+        "cashless_cents": 18000,
+        "credit_cents": 10000
+      }
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Panahon: 2026-10-19 – 2026-10-24\nCompleted sales (natapos na benta): ₱700.00 (10 resibo)\nCASH ₱420.00 · CASHLESS ₱180.00 · UTANG ₱100.00\nHindi tubo ang sales. Hindi natanggap na cash ang UTANG sales; hindi bagong sales ang bayad sa utang.",
+      "request": {
+        "intents": [
+          "sales"
+        ],
+        "range": {
+          "from": "2026-10-19",
+          "to": "2026-10-24"
+        },
+        "language": "tl",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 0.17280000000005202,
+        "retrievalMs": 0.06790000000000873,
+        "formatMs": 0.06799999999998363
+      },
+      "latencyMs": 0.33
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "SALES-11",
+    "category": "Weekly Sales",
+    "query": "Sales last week",
+    "language": "en",
+    "verificationType": "exact_number",
+    "expected": {
+      "intent": "sales",
+      "range": {
+        "from": "2026-10-12",
+        "to": "2026-10-18"
+      },
+      "total_cents": 50000,
+      "total_formatted": "₱500.00",
+      "count": 3,
+      "breakdown": {
+        "cash_cents": 35000,
+        "cashless_cents": 15000,
+        "credit_cents": 0
+      }
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-10-12 – 2026-10-18\nCompleted sales: ₱500.00 (3 receipts)\nCASH ₱350.00 · CASHLESS ₱150.00 · UTANG ₱0.00\nSales are not profit. UTANG sales are not cash received; repayments are not new sales.",
+      "request": {
+        "intents": [
+          "sales"
+        ],
+        "range": {
+          "from": "2026-10-12",
+          "to": "2026-10-18"
+        },
+        "language": "en",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 0.15149999999999864,
+        "retrievalMs": 0.05609999999995807,
+        "formatMs": 0.05600000000004002
+      },
+      "latencyMs": 0.27
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "SALES-12",
+    "category": "Weekly Sales",
+    "query": "Completed sales sa miaging semana",
+    "language": "ceb",
+    "verificationType": "exact_number",
+    "expected": {
+      "intent": "sales",
+      "range": {
+        "from": "2026-10-12",
+        "to": "2026-10-18"
+      },
+      "total_cents": 50000,
+      "total_formatted": "₱500.00",
+      "count": 3,
+      "breakdown": {
+        "cash_cents": 35000,
+        "cashless_cents": 15000,
+        "credit_cents": 0
+      }
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Panahon: 2026-10-12 – 2026-10-18\nCompleted sales (nahuman nga sales): ₱500.00 (3 resibo)\nCASH ₱350.00 · CASHLESS ₱150.00 · UTANG ₱0.00\nDili ginansya ang sales. Dili nadawat nga cash ang UTANG sales; dili bag-ong sales ang bayad sa utang.",
+      "request": {
+        "intents": [
+          "sales"
+        ],
+        "range": {
+          "from": "2026-10-12",
+          "to": "2026-10-18"
+        },
+        "language": "ceb",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 0.14789999999999281,
+        "retrievalMs": 0.05870000000004438,
+        "formatMs": 0.06850000000002865
+      },
+      "latencyMs": 0.28
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "SALES-13",
+    "category": "Weekly Sales",
+    "query": "Sales from 2026-10-12 to 2026-10-18",
+    "language": "en",
+    "verificationType": "exact_number",
+    "expected": {
+      "intent": "sales",
+      "range": {
+        "from": "2026-10-12",
+        "to": "2026-10-18"
+      },
+      "total_cents": 50000,
+      "total_formatted": "₱500.00",
+      "count": 3
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-10-12 – 2026-10-18\nCompleted sales: ₱500.00 (3 receipts)\nCASH ₱350.00 · CASHLESS ₱150.00 · UTANG ₱0.00\nSales are not profit. UTANG sales are not cash received; repayments are not new sales.",
+      "request": {
+        "intents": [
+          "sales"
+        ],
+        "range": {
+          "from": "2026-10-12",
+          "to": "2026-10-18"
+        },
+        "language": "en",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 0.2189999999999941,
+        "retrievalMs": 0.05800000000004957,
+        "formatMs": 0.060500000000047294
+      },
+      "latencyMs": 0.34
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "SALES-14",
+    "category": "Transaction Counts",
+    "query": "Transactions this week",
+    "language": "en",
+    "verificationType": "exact_number",
+    "expected": {
+      "intent": "sales",
+      "count": 10,
+      "total_formatted": "₱700.00"
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-10-19 – 2026-10-24\nCompleted sales: ₱700.00 (10 receipts)\nCASH ₱420.00 · CASHLESS ₱180.00 · UTANG ₱100.00\nSales are not profit. UTANG sales are not cash received; repayments are not new sales.",
+      "request": {
+        "intents": [
+          "sales"
+        ],
+        "range": {
+          "from": "2026-10-19",
+          "to": "2026-10-24"
+        },
+        "language": "en",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 0.10910000000001219,
+        "retrievalMs": 0.054700000000025284,
+        "formatMs": 0.05660000000000309
+      },
+      "latencyMs": 0.22
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "SALES-15",
+    "category": "Monthly Sales",
+    "query": "Sales this month",
+    "language": "en",
+    "verificationType": "exact_number",
+    "expected": {
+      "intent": "sales",
+      "range": {
+        "from": "2026-10-01",
+        "to": "2026-10-24"
+      },
+      "total_cents": 150000,
+      "total_formatted": "₱1,500.00",
+      "count": 14,
+      "breakdown": {
+        "cash_cents": 107000,
+        "cashless_cents": 33000,
+        "credit_cents": 10000
+      }
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-10-01 – 2026-10-24\nCompleted sales: ₱1,500.00 (14 receipts)\nCASH ₱1,070.00 · CASHLESS ₱330.00 · UTANG ₱100.00\nSales are not profit. UTANG sales are not cash received; repayments are not new sales.",
+      "request": {
+        "intents": [
+          "sales"
+        ],
+        "range": {
+          "from": "2026-10-01",
+          "to": "2026-10-24"
+        },
+        "language": "en",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 0.1479999999999677,
+        "retrievalMs": 0.05459999999999354,
+        "formatMs": 0.055499999999995
+      },
+      "latencyMs": 0.26
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "SALES-16",
+    "category": "Monthly Sales",
+    "query": "Kabuuang completed sales ngayong buwan",
+    "language": "tl",
+    "verificationType": "exact_number",
+    "expected": {
+      "intent": "sales",
+      "range": {
+        "from": "2026-10-01",
+        "to": "2026-10-24"
+      },
+      "total_cents": 150000,
+      "total_formatted": "₱1,500.00",
+      "count": 14,
+      "breakdown": {
+        "cash_cents": 107000,
+        "cashless_cents": 33000,
+        "credit_cents": 10000
+      }
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Panahon: 2026-10-01 – 2026-10-24\nCompleted sales (natapos na benta): ₱1,500.00 (14 resibo)\nCASH ₱1,070.00 · CASHLESS ₱330.00 · UTANG ₱100.00\nHindi tubo ang sales. Hindi natanggap na cash ang UTANG sales; hindi bagong sales ang bayad sa utang.",
+      "request": {
+        "intents": [
+          "sales"
+        ],
+        "range": {
+          "from": "2026-10-01",
+          "to": "2026-10-24"
+        },
+        "language": "tl",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 0.14249999999998408,
+        "retrievalMs": 0.05059999999997444,
+        "formatMs": 0.0513000000000261
+      },
+      "latencyMs": 0.25
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "SALES-17",
+    "category": "Monthly Sales",
+    "query": "Sales last month",
+    "language": "en",
+    "verificationType": "exact_number",
+    "expected": {
+      "intent": "sales",
+      "range": {
+        "from": "2026-09-01",
+        "to": "2026-09-30"
+      },
+      "total_cents": 100000,
+      "total_formatted": "₱1,000.00",
+      "count": 2,
+      "breakdown": {
+        "cash_cents": 50000,
+        "cashless_cents": 50000,
+        "credit_cents": 0
+      }
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-09-01 – 2026-09-30\nCompleted sales: ₱1,000.00 (2 receipts)\nCASH ₱500.00 · CASHLESS ₱500.00 · UTANG ₱0.00\nSales are not profit. UTANG sales are not cash received; repayments are not new sales.",
+      "request": {
+        "intents": [
+          "sales"
+        ],
+        "range": {
+          "from": "2026-09-01",
+          "to": "2026-09-30"
+        },
+        "language": "en",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 0.13679999999999382,
+        "retrievalMs": 0.051400000000001,
+        "formatMs": 0.0625
+      },
+      "latencyMs": 0.25
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "SALES-18",
+    "category": "Monthly Sales",
+    "query": "Sales for September 2026",
+    "language": "en",
+    "verificationType": "exact_number",
+    "expected": {
+      "intent": "sales",
+      "range": {
+        "from": "2026-09-01",
+        "to": "2026-09-30"
+      },
+      "total_cents": 100000,
+      "total_formatted": "₱1,000.00",
+      "count": 2
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-09-01 – 2026-09-30\nCompleted sales: ₱1,000.00 (2 receipts)\nCASH ₱500.00 · CASHLESS ₱500.00 · UTANG ₱0.00\nSales are not profit. UTANG sales are not cash received; repayments are not new sales.",
+      "request": {
+        "intents": [
+          "sales"
+        ],
+        "range": {
+          "from": "2026-09-01",
+          "to": "2026-09-30"
+        },
+        "language": "en",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 0.14080000000001291,
+        "retrievalMs": 0.048800000000028376,
+        "formatMs": 0.05340000000001055
+      },
+      "latencyMs": 0.25
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "SALES-19",
+    "category": "Monthly Sales",
+    "query": "Completed sales sa miaging buwan",
+    "language": "ceb",
+    "verificationType": "exact_number",
+    "expected": {
+      "intent": "sales",
+      "range": {
+        "from": "2026-09-01",
+        "to": "2026-09-30"
+      },
+      "total_cents": 100000,
+      "total_formatted": "₱1,000.00",
+      "count": 2
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Panahon: 2026-09-01 – 2026-09-30\nCompleted sales (nahuman nga sales): ₱1,000.00 (2 resibo)\nCASH ₱500.00 · CASHLESS ₱500.00 · UTANG ₱0.00\nDili ginansya ang sales. Dili nadawat nga cash ang UTANG sales; dili bag-ong sales ang bayad sa utang.",
+      "request": {
+        "intents": [
+          "sales"
+        ],
+        "range": {
+          "from": "2026-09-01",
+          "to": "2026-09-30"
+        },
+        "language": "ceb",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 0.1379999999999768,
+        "retrievalMs": 0.04919999999998481,
+        "formatMs": 0.052900000000022374
+      },
+      "latencyMs": 0.24
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "SALES-20",
+    "category": "All-Time Architectural Safety",
+    "query": "All time sales",
+    "language": "en",
+    "verificationType": "clarification_safety",
+    "expected": {
+      "kind": "clarification",
+      "reason": "date",
+      "explanation": "Engine intentionally disallows unbounded full-table scans for sales; prompts merchant for defined period."
+    },
+    "actual": {
+      "kind": "clarification",
+      "text": "Which reporting period? Use today, yesterday, this/last week, this/last month, or YYYY-MM-DD to YYYY-MM-DD. One shared period per question; no future dates.",
+      "request": {
+        "intents": [
+          "sales"
+        ],
+        "range": {
+          "from": "1970-01-01",
+          "to": "2026-10-24"
+        },
+        "language": "en",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 0.17259999999998854,
+        "retrievalMs": 0,
+        "formatMs": 0.010400000000004184
+      },
+      "latencyMs": 0.19
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "SALES-21",
+    "category": "Period Comparison",
+    "query": "Compare sales today vs yesterday",
+    "language": "en",
+    "verificationType": "exact_comparison",
+    "expected": {
+      "first": {
+        "range": "2026-10-24",
+        "total_formatted": "₱180.00",
+        "count": 4
+      },
+      "second": {
+        "range": "2026-10-23",
+        "total_formatted": "₱120.00",
+        "count": 2
+      },
+      "diff_formatted": "+₱60.00",
+      "percent": 50,
+      "higher": "2026-10-24"
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-10-24\nSales comparison: 2026-10-24 vs 2026-10-23\n• 2026-10-24: ₱180.00 (4 receipts)\n• 2026-10-23: ₱120.00 (2 receipts)\nDifference: +₱60.00 (+50%)\nHigher sales in: 2026-10-24 (+₱60.00)\nSales are not profit. UTANG sales are not cash received; repayments are not new sales.",
+      "request": {
+        "intents": [
+          "sales"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "compareWith": {
+          "from": "2026-10-23",
+          "to": "2026-10-23"
+        },
+        "comparisonMode": "full",
+        "language": "en",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 0.21000000000003638,
+        "retrievalMs": 0.10640000000000782,
+        "formatMs": 0.08000000000004093
+      },
+      "latencyMs": 0.41
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "SALES-22",
+    "category": "Period Comparison",
+    "query": "Compare sales yesterday vs today",
+    "language": "en",
+    "verificationType": "exact_comparison",
+    "expected": {
+      "first": {
+        "range": "2026-10-23",
+        "total_formatted": "₱120.00",
+        "count": 2
+      },
+      "second": {
+        "range": "2026-10-24",
+        "total_formatted": "₱180.00",
+        "count": 4
+      },
+      "diff_formatted": "-₱60.00",
+      "percent": -33.3,
+      "higher": "2026-10-24"
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-10-23\nSales comparison: 2026-10-23 vs 2026-10-24\n• 2026-10-23: ₱120.00 (2 receipts)\n• 2026-10-24: ₱180.00 (4 receipts)\nDifference: -₱60.00 (-33.3%)\nHigher sales in: 2026-10-24 (+₱60.00)\nSales are not profit. UTANG sales are not cash received; repayments are not new sales.",
+      "request": {
+        "intents": [
+          "sales"
+        ],
+        "range": {
+          "from": "2026-10-23",
+          "to": "2026-10-23"
+        },
+        "compareWith": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "comparisonMode": "full",
+        "language": "en",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 0.1519999999999868,
+        "retrievalMs": 0.08490000000000464,
+        "formatMs": 0.08139999999997372
+      },
+      "latencyMs": 0.32
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "SALES-23",
+    "category": "Period Comparison",
+    "query": "Kumpara benta kahapon vs ngayon",
+    "language": "tl",
+    "verificationType": "exact_comparison",
+    "expected": {
+      "first": {
+        "range": "2026-10-23",
+        "total_formatted": "₱120.00",
+        "count": 2
+      },
+      "second": {
+        "range": "2026-10-24",
+        "total_formatted": "₱180.00",
+        "count": 4
+      },
+      "diff_formatted": "-₱60.00",
+      "percent": -33.3,
+      "higher": "2026-10-24"
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Panahon: 2026-10-23\nPaghahambing ng benta: 2026-10-23 vs 2026-10-24\n• 2026-10-23: ₱120.00 (2 resibo)\n• 2026-10-24: ₱180.00 (4 resibo)\nDiperensya: -₱60.00 (-33.3%)\nMas malaking benta noong: 2026-10-24 (+₱60.00)\nHindi tubo ang sales. Hindi natanggap na cash ang UTANG sales; hindi bagong sales ang bayad sa utang.",
+      "request": {
+        "intents": [
+          "sales"
+        ],
+        "range": {
+          "from": "2026-10-23",
+          "to": "2026-10-23"
+        },
+        "compareWith": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "comparisonMode": "full",
+        "language": "tl",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 0.22509999999999764,
+        "retrievalMs": 0.0777999999999679,
+        "formatMs": 0.05770000000001119
+      },
+      "latencyMs": 0.36
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "SALES-24",
+    "category": "Period Comparison",
+    "query": "Itandi ang halin karong semanaha sa miaging semana",
+    "language": "ceb",
+    "verificationType": "exact_comparison",
+    "expected": {
+      "first": {
+        "total_formatted": "₱700.00",
+        "count": 10
+      },
+      "second": {
+        "total_formatted": "₱500.00",
+        "count": 3
+      },
+      "diff_formatted": "+₱200.00",
+      "percent": 40,
+      "higher": "karong semanaha"
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Panahon: 2026-10-19 – 2026-10-24\nPagtandi sa halin: 2026-10-19 – 2026-10-24 vs 2026-10-12 – 2026-10-18\n• 2026-10-19 – 2026-10-24: ₱700.00 (10 resibo)\n• 2026-10-12 – 2026-10-18: ₱500.00 (3 resibo)\nDiperensya: +₱200.00 (+40%)\nMas dako nga halin sa: 2026-10-19 – 2026-10-24 (+₱200.00)\nDili ginansya ang sales. Dili nadawat nga cash ang UTANG sales; dili bag-ong sales ang bayad sa utang.",
+      "request": {
+        "intents": [
+          "sales"
+        ],
+        "range": {
+          "from": "2026-10-19",
+          "to": "2026-10-24"
+        },
+        "compareWith": {
+          "from": "2026-10-12",
+          "to": "2026-10-18"
+        },
+        "comparisonMode": "full",
+        "language": "ceb",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 0.17320000000000846,
+        "retrievalMs": 0.08339999999998327,
+        "formatMs": 0.06130000000001701
+      },
+      "latencyMs": 0.32
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "SALES-25",
+    "category": "Period Comparison (Diff Mode)",
+    "query": "Sales difference this month vs last month",
+    "language": "en",
+    "verificationType": "exact_comparison",
+    "expected": {
+      "mode": "diff",
+      "diff_formatted": "+₱500.00",
+      "first_formatted": "₱1,500.00",
+      "second_formatted": "₱1,000.00"
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-10-01 – 2026-10-24\nDifference: +₱500.00 (2026-10-01 – 2026-10-24: ₱1,500.00 vs 2026-09-01 – 2026-09-30: ₱1,000.00).",
+      "request": {
+        "intents": [
+          "sales"
+        ],
+        "range": {
+          "from": "2026-10-01",
+          "to": "2026-10-24"
+        },
+        "compareWith": {
+          "from": "2026-09-01",
+          "to": "2026-09-30"
+        },
+        "comparisonMode": "diff",
+        "language": "en",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 0.1373999999999569,
+        "retrievalMs": 0.07330000000001746,
+        "formatMs": 0.04480000000000928
+      },
+      "latencyMs": 0.26
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "SALES-26",
+    "category": "Percentage Change (Percent Mode)",
+    "query": "Percentage growth sales this week vs last week",
+    "language": "en",
+    "verificationType": "exact_comparison",
+    "expected": {
+      "mode": "percent",
+      "percent_formatted": "+40%",
+      "direction": "increase",
+      "first_formatted": "₱700.00",
+      "second_formatted": "₱500.00"
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-10-19 – 2026-10-24\n+40% increase (2026-10-12 – 2026-10-18: ₱500.00 → 2026-10-19 – 2026-10-24: ₱700.00).",
+      "request": {
+        "intents": [
+          "sales"
+        ],
+        "range": {
+          "from": "2026-10-19",
+          "to": "2026-10-24"
+        },
+        "compareWith": {
+          "from": "2026-10-12",
+          "to": "2026-10-18"
+        },
+        "comparisonMode": "percent",
+        "language": "en",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 0.18009999999998172,
+        "retrievalMs": 0.08410000000003492,
+        "formatMs": 0.04759999999998854
+      },
+      "latencyMs": 0.32
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "SALES-27",
+    "category": "Period Comparison (Which Higher)",
+    "query": "Which is higher: sales today vs yesterday?",
+    "language": "en",
+    "verificationType": "exact_comparison",
+    "expected": {
+      "mode": "which_higher",
+      "higher_period": "2026-10-24",
+      "higher_formatted": "₱180.00",
+      "lower_formatted": "₱120.00",
+      "diff_formatted": "+₱60.00"
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-10-24\nHigher sales in 2026-10-24 (₱180.00, 4 receipts) kaysa 2026-10-23 (₱120.00, 2 receipts). Difference: +₱60.00 (+50%).",
+      "request": {
+        "intents": [
+          "sales"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "compareWith": {
+          "from": "2026-10-23",
+          "to": "2026-10-23"
+        },
+        "comparisonMode": "which_higher",
+        "language": "en",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 0.14840000000003783,
+        "retrievalMs": 0.07679999999999154,
+        "formatMs": 0.050199999999961165
+      },
+      "latencyMs": 0.28
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "SALES-28",
+    "category": "Period Comparison (Equal Sales)",
+    "query": "Compare sales 2026-10-15 vs 2026-10-13",
+    "language": "en",
+    "verificationType": "exact_comparison",
+    "expected": {
+      "first_formatted": "₱150.00",
+      "second_formatted": "₱150.00",
+      "diff_formatted": "+₱0.00",
+      "status_label": "Equal sales in both periods"
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-10-15\nSales comparison: 2026-10-15 vs 2026-10-13\n• 2026-10-15: ₱150.00 (1 receipts)\n• 2026-10-13: ₱150.00 (1 receipts)\nDifference: +₱0.00 (+0%)\nHigher sales in: Equal sales in both periods\nSales are not profit. UTANG sales are not cash received; repayments are not new sales.",
+      "request": {
+        "intents": [
+          "sales"
+        ],
+        "range": {
+          "from": "2026-10-15",
+          "to": "2026-10-15"
+        },
+        "compareWith": {
+          "from": "2026-10-13",
+          "to": "2026-10-13"
+        },
+        "comparisonMode": "full",
+        "language": "en",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 0.13569999999998572,
+        "retrievalMs": 0.07120000000003301,
+        "formatMs": 0.05509999999998172
+      },
+      "latencyMs": 0.27
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "SALES-29",
+    "category": "Period Comparison (Zero Base Period)",
+    "query": "Compare sales 2026-10-24 vs 2026-10-21",
+    "language": "en",
+    "verificationType": "exact_comparison",
+    "expected": {
+      "first_formatted": "₱180.00",
+      "second_formatted": "No recorded sales",
+      "diff_formatted": "+₱180.00",
+      "zero_base_warning": "Cannot calculate percentage: base period has no recorded sales (₱0.00)"
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-10-24\nSales comparison: 2026-10-24 vs 2026-10-21\n• 2026-10-24: ₱180.00 (4 receipts)\n• 2026-10-21: No recorded sales\nDifference: +₱180.00 (Cannot calculate percentage: base period has no recorded sales (₱0.00))\nHigher sales in: 2026-10-24 (+₱180.00)\nSales are not profit. UTANG sales are not cash received; repayments are not new sales.",
+      "request": {
+        "intents": [
+          "sales"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "compareWith": {
+          "from": "2026-10-21",
+          "to": "2026-10-21"
+        },
+        "comparisonMode": "full",
+        "language": "en",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 0.11509999999998399,
+        "retrievalMs": 0.0746000000000322,
+        "formatMs": 0.048699999999996635
+      },
+      "latencyMs": 0.24
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "SALES-30",
+    "category": "Percentage Change (Zero Base Period)",
+    "query": "Percentage growth sales 2026-10-24 vs 2026-10-21",
+    "language": "en",
+    "verificationType": "exact_comparison",
+    "expected": {
+      "zero_base_warning": "Cannot calculate percentage: base period has no recorded sales (₱0.00)",
+      "diff_formatted": "+₱180.00"
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-10-24\nCannot calculate percentage: base period has no recorded sales (₱0.00). Difference: +₱180.00.",
+      "request": {
+        "intents": [
+          "sales"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "compareWith": {
+          "from": "2026-10-21",
+          "to": "2026-10-21"
+        },
+        "comparisonMode": "percent",
+        "language": "en",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 0.1280999999999608,
+        "retrievalMs": 0.061700000000030286,
+        "formatMs": 0.02400000000000091
+      },
+      "latencyMs": 0.22
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "SALES-31",
+    "category": "Payment Breakdown",
+    "query": "Cash sales today",
+    "language": "en",
+    "verificationType": "exact_number",
+    "expected": {
+      "payment_type": "CASH",
+      "total_cents": 9000,
+      "total_formatted": "₱90.00",
+      "count": 2
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-10-24\nCompleted sales [CASH]: ₱90.00 (2 receipts)\nCASH ₱90.00 · CASHLESS ₱0.00 · UTANG ₱0.00\nSales are not profit. UTANG sales are not cash received; repayments are not new sales.",
+      "request": {
+        "intents": [
+          "sales"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "language": "en",
+        "page": 1,
+        "payment": "CASH"
+      },
+      "timings": {
+        "parseMs": 0.11410000000000764,
+        "retrievalMs": 0.05009999999998627,
+        "formatMs": 0.06380000000001473
+      },
+      "latencyMs": 0.23
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "SALES-32",
+    "category": "Payment Breakdown",
+    "query": "Cashless sales today",
+    "language": "en",
+    "verificationType": "exact_number",
+    "expected": {
+      "payment_type": "CASHLESS",
+      "total_cents": 4000,
+      "total_formatted": "₱40.00",
+      "count": 1
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-10-24\nCompleted sales [CASHLESS]: ₱40.00 (1 receipts)\nCASH ₱0.00 · CASHLESS ₱40.00 · UTANG ₱0.00\nSales are not profit. UTANG sales are not cash received; repayments are not new sales.",
+      "request": {
+        "intents": [
+          "sales"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "language": "en",
+        "page": 1,
+        "payment": "CASHLESS"
+      },
+      "timings": {
+        "parseMs": 0.10789999999997235,
+        "retrievalMs": 0.045000000000015916,
+        "formatMs": 0.052300000000002456
+      },
+      "latencyMs": 0.21
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "SALES-33",
+    "category": "Payment Breakdown",
+    "query": "Utang sales today",
+    "language": "en",
+    "verificationType": "exact_number",
+    "expected": {
+      "payment_type": "UTANG",
+      "total_cents": 5000,
+      "total_formatted": "₱50.00",
+      "count": 1
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-10-24\nCompleted sales [UTANG]: ₱50.00 (1 receipts)\nCASH ₱0.00 · CASHLESS ₱0.00 · UTANG ₱50.00\nSales are not profit. UTANG sales are not cash received; repayments are not new sales.",
+      "request": {
+        "intents": [
+          "sales"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "language": "en",
+        "page": 1,
+        "payment": "UTANG"
+      },
+      "timings": {
+        "parseMs": 0.14969999999999573,
+        "retrievalMs": 0.04899999999997817,
+        "formatMs": 0.054300000000012005
+      },
+      "latencyMs": 0.26
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "SALES-34",
+    "category": "Payment Breakdown",
+    "query": "Benta sa cash kahapon",
+    "language": "tl",
+    "verificationType": "exact_number",
+    "expected": {
+      "payment_type": "CASH",
+      "total_cents": 8000,
+      "total_formatted": "₱80.00",
+      "count": 1
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Panahon: 2026-10-23\nCompleted sales (natapos na benta) [CASH]: ₱80.00 (1 resibo)\nCASH ₱80.00 · CASHLESS ₱0.00 · UTANG ₱0.00\nHindi tubo ang sales. Hindi natanggap na cash ang UTANG sales; hindi bagong sales ang bayad sa utang.",
+      "request": {
+        "intents": [
+          "sales"
+        ],
+        "range": {
+          "from": "2026-10-23",
+          "to": "2026-10-23"
+        },
+        "language": "tl",
+        "page": 1,
+        "payment": "CASH"
+      },
+      "timings": {
+        "parseMs": 0.12040000000001783,
+        "retrievalMs": 0.04949999999996635,
+        "formatMs": 0.0636000000000081
+      },
+      "latencyMs": 0.24
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "SALES-35",
+    "category": "Payment Breakdown",
+    "query": "Halin sa cashless karong semanaha",
+    "language": "ceb",
+    "verificationType": "exact_number",
+    "expected": {
+      "payment_type": "CASHLESS",
+      "total_cents": 18000,
+      "total_formatted": "₱180.00",
+      "count": 3
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Panahon: 2026-10-19 – 2026-10-24\nCompleted sales (nahuman nga sales) [CASHLESS]: ₱180.00 (3 resibo)\nCASH ₱0.00 · CASHLESS ₱180.00 · UTANG ₱0.00\nDili ginansya ang sales. Dili nadawat nga cash ang UTANG sales; dili bag-ong sales ang bayad sa utang.",
+      "request": {
+        "intents": [
+          "sales"
+        ],
+        "range": {
+          "from": "2026-10-19",
+          "to": "2026-10-24"
+        },
+        "language": "ceb",
+        "page": 1,
+        "payment": "CASHLESS"
+      },
+      "timings": {
+        "parseMs": 0.11970000000002301,
+        "retrievalMs": 0.04800000000000182,
+        "formatMs": 0.06999999999999318
+      },
+      "latencyMs": 0.24
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "SALES-36",
+    "category": "Payment Breakdown",
+    "query": "Utang sales this week",
+    "language": "en",
+    "verificationType": "exact_number",
+    "expected": {
+      "payment_type": "UTANG",
+      "total_cents": 10000,
+      "total_formatted": "₱100.00",
+      "count": 2
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-10-19 – 2026-10-24\nCompleted sales [UTANG]: ₱100.00 (2 receipts)\nCASH ₱0.00 · CASHLESS ₱0.00 · UTANG ₱100.00\nSales are not profit. UTANG sales are not cash received; repayments are not new sales.",
+      "request": {
+        "intents": [
+          "sales"
+        ],
+        "range": {
+          "from": "2026-10-19",
+          "to": "2026-10-24"
+        },
+        "language": "en",
+        "page": 1,
+        "payment": "UTANG"
+      },
+      "timings": {
+        "parseMs": 0.1098999999999819,
+        "retrievalMs": 0.06619999999998072,
+        "formatMs": 0.05369999999999209
+      },
+      "latencyMs": 0.24
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "SALES-37",
+    "category": "Daily Averages",
+    "query": "Average daily sales this week",
+    "language": "en",
+    "verificationType": "exact_number",
+    "expected": {
+      "intent": "average_sales",
+      "total_cents": 70000,
+      "calendar_days": 6,
+      "active_days": 5,
+      "per_calendar_day_formatted": "₱116.67",
+      "per_active_day_formatted": "₱140.00"
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-10-19 – 2026-10-24\nAverage daily sales: ₱116.67 per calendar day\n• Completed sales: ₱700.00 (10 receipts) · 6 calendar days\n• Active trading days: ₱140.00 per active trading day (5 days with sales)\nSales are not profit. UTANG sales are not cash received; repayments are not new sales.",
+      "request": {
+        "intents": [
+          "average_sales"
+        ],
+        "range": {
+          "from": "2026-10-19",
+          "to": "2026-10-24"
+        },
+        "language": "en",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 0.1291999999999689,
+        "retrievalMs": 0.14879999999999427,
+        "formatMs": 0.0625
+      },
+      "latencyMs": 0.34
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "SALES-38",
+    "category": "Daily Averages",
+    "query": "Kasagaran nga halin matag adlaw karong semanaha",
+    "language": "ceb",
+    "verificationType": "exact_number",
+    "expected": {
+      "intent": "average_sales",
+      "total_cents": 70000,
+      "calendar_days": 6,
+      "active_days": 5,
+      "per_calendar_day_formatted": "₱116.67",
+      "per_active_day_formatted": "₱140.00"
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Panahon: 2026-10-19 – 2026-10-24\nKasagaran nga halin matag adlaw: ₱116.67 kada adlaw sa kalendaryo\n• Completed sales (nahuman nga sales): ₱700.00 (10 resibo) · 6 mga adlaw sa kalendaryo\n• Mga adlaw nga naay transaksyon sa benta: ₱140.00 kada adlaw nga naay halin (5 mga adlaw nga naay halin)\nDili ginansya ang sales. Dili nadawat nga cash ang UTANG sales; dili bag-ong sales ang bayad sa utang.",
+      "request": {
+        "intents": [
+          "average_sales"
+        ],
+        "range": {
+          "from": "2026-10-19",
+          "to": "2026-10-24"
+        },
+        "language": "ceb",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 0.14409999999998035,
+        "retrievalMs": 0.05900000000002592,
+        "formatMs": 0.047100000000000364
+      },
+      "latencyMs": 0.25
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "SALES-39",
+    "category": "Peak Trading Day",
+    "query": "Highest sales day this week",
+    "language": "en",
+    "verificationType": "exact_number",
+    "expected": {
+      "intent": "best_day",
+      "day": "2026-10-24",
+      "total_formatted": "₱180.00",
+      "count": 4
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-10-19 – 2026-10-24\nHighest recorded sales day: 2026-10-24\n• Completed sales: ₱180.00 (4 receipts)\nSales are not profit. UTANG sales are not cash received; repayments are not new sales.",
+      "request": {
+        "intents": [
+          "best_day"
+        ],
+        "range": {
+          "from": "2026-10-19",
+          "to": "2026-10-24"
+        },
+        "language": "en",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 0.12139999999999418,
+        "retrievalMs": 0.09730000000001837,
+        "formatMs": 0.03769999999997253
+      },
+      "latencyMs": 0.26
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "SALES-40",
+    "category": "Peak Trading Day",
+    "query": "Pinakamalaking benta na araw ngayong buwan",
+    "language": "tl",
+    "verificationType": "exact_number",
+    "expected": {
+      "intent": "best_day",
+      "day": "2026-10-05",
+      "total_formatted": "₱300.00",
+      "count": 1
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Panahon: 2026-10-01 – 2026-10-24\nAraw na may pinakamalaking benta: 2026-10-05\n• Completed sales (natapos na benta): ₱300.00 (1 resibo)\nHindi tubo ang sales. Hindi natanggap na cash ang UTANG sales; hindi bagong sales ang bayad sa utang.",
+      "request": {
+        "intents": [
+          "best_day"
+        ],
+        "range": {
+          "from": "2026-10-01",
+          "to": "2026-10-24"
+        },
+        "language": "tl",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 0.15149999999999864,
+        "retrievalMs": 0.06189999999998008,
+        "formatMs": 0.03509999999999991
+      },
+      "latencyMs": 0.25
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "SALES-41",
+    "category": "Refund Adjustments",
+    "query": "Top selling products today",
+    "language": "en",
+    "verificationType": "exact_inventory_adjustment",
+    "expected": {
+      "intent": "top_sellers",
+      "notes": "Coke 1.5L had 5 units sold, 2 refunded, 10 on voided tx. Net sold quantity must be exactly 3 pc.",
+      "items": [
+        {
+          "name": "Lucky Me Pancit Canton",
+          "qty": 5
+        },
+        {
+          "name": "Coke Mismo",
+          "qty": 4
+        },
+        {
+          "name": "Coke 1.5L",
+          "qty": 3
+        },
+        {
+          "name": "Sardinas 555",
+          "qty": 2.5
+        }
+      ]
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-10-24\nTop sellers by remaining sold quantity (refund-adjusted; units differ)\nLucky Me Pancit Canton: 5 pc\nCoke Mismo: 4 pc\nCoke 1.5L: 3 pc\nSardinas 555: 2.5 pc",
+      "request": {
+        "intents": [
+          "top_sellers"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "language": "en",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 0.13740000000001373,
+        "retrievalMs": 0.1313000000000102,
+        "formatMs": 0.015199999999992997
+      },
+      "latencyMs": 0.3
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "SALES-42",
+    "category": "Refund Adjustments",
+    "query": "Top sellers all time",
+    "language": "en",
+    "verificationType": "exact_inventory_adjustment",
+    "expected": {
+      "intent": "top_sellers",
+      "allTime": true,
+      "items": [
+        {
+          "name": "Coke 1.5L",
+          "qty": 91
+        },
+        {
+          "name": "Coke Mismo",
+          "qty": 78
+        },
+        {
+          "name": "Sardinas 555",
+          "qty": 42.5
+        },
+        {
+          "name": "Lucky Me Pancit Canton",
+          "qty": 35
+        }
+      ]
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: All time (since opening)\nTop sellers by remaining sold quantity (refund-adjusted; units differ)\nCoke 1.5L: 91 pc\nCoke Mismo: 78 pc\nSardinas 555: 42.5 pc\nLucky Me Pancit Canton: 35 pc",
+      "request": {
+        "intents": [
+          "top_sellers"
+        ],
+        "range": {
+          "from": "1970-01-01",
+          "to": "2026-10-24"
+        },
+        "language": "en",
+        "page": 1,
+        "allTime": true
+      },
+      "timings": {
+        "parseMs": 0.113900000000001,
+        "retrievalMs": 0.16070000000001983,
+        "formatMs": 0.009199999999964348
+      },
+      "latencyMs": 0.29
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "SALES-43",
+    "category": "Non-Conflation (Collections vs Sales)",
+    "query": "Cash received today",
+    "language": "en",
+    "verificationType": "financial_distinction",
+    "expected": {
+      "intent": "collections",
+      "cash_sales_formatted": "₱90.00",
+      "cash_repay_formatted": "₱20.00",
+      "cashless_sales_formatted": "₱40.00",
+      "cashless_repay_formatted": "₱30.00",
+      "repayments": [
+        {
+          "name": "Juana Cruz",
+          "amount": "₱30.00",
+          "type": "CASHLESS"
+        },
+        {
+          "name": "Juan Cruz",
+          "amount": "₱20.00",
+          "type": "CASH"
+        }
+      ],
+      "caveat": "Sales are not profit. UTANG sales are not cash received; repayments are not new sales."
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-10-24\nRecorded collections:\n• CASH sales: ₱90.00\n• CASH utang repayments: ₱20.00\n• CASHLESS sales: ₱40.00\n• CASHLESS utang repayments: ₱30.00\nRepayments:\n• Juana Cruz: ₱30.00 (CASHLESS)\n• Juan Cruz: ₱20.00 (CASH)\nStored records only; not actual cash flow or drawer balance. Refund/void history may have rewritten earlier totals or repayments.",
+      "request": {
+        "intents": [
+          "collections"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "language": "en",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 0.11719999999996844,
+        "retrievalMs": 0.315400000000011,
+        "formatMs": 0.09359999999998081
+      },
+      "latencyMs": 0.54
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "SALES-44",
+    "category": "Non-Conflation (Collections vs Sales)",
+    "query": "Nadawat nga kwarta karong adlawa",
+    "language": "ceb",
+    "verificationType": "financial_distinction",
+    "expected": {
+      "intent": "collections",
+      "cash_sales_formatted": "₱90.00",
+      "cash_repay_formatted": "₱20.00",
+      "cashless_sales_formatted": "₱40.00",
+      "cashless_repay_formatted": "₱30.00"
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Panahon: 2026-10-24\nNarekord nga koleksyon:\n• CASH sales: ₱90.00\n• CASH nga bayad sa utang: ₱20.00\n• CASHLESS sales: ₱40.00\n• CASHLESS nga bayad sa utang: ₱30.00\nRepayments:\n• Juana Cruz: ₱30.00 (CASHLESS)\n• Juan Cruz: ₱20.00 (CASH)\nNarekord nga datos lang; dili aktuwal nga cash flow o sulod sa kaha. Mahimong nabag-o sa refund/void ang karaang totals o bayad sa utang.",
+      "request": {
+        "intents": [
+          "collections"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "language": "ceb",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 0.13670000000001892,
+        "retrievalMs": 0.12950000000000728,
+        "formatMs": 0.08199999999999363
+      },
+      "latencyMs": 0.35
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "SALES-45",
+    "category": "Non-Conflation (Credit Sales vs Total Debt)",
+    "query": "Who took credit today?",
+    "language": "en",
+    "verificationType": "financial_distinction",
+    "expected": {
+      "intent": "credit_transactions",
+      "total_borrowed_formatted": "₱50.00",
+      "customer_count": 1,
+      "tx_count": 1,
+      "borrower": "Juan Cruz",
+      "customer_balance_formatted": "₱20.00",
+      "distinction_note": "New credit purchases in this period; not total debt balance."
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-10-24\nRecorded credit purchases: ₱50.00 (1 customers, 1 receipts)\n• Juan Cruz: ₱50.00 (1 receipts) · Balance: ₱20.00\nNew credit purchases in this period; not total debt balance.",
+      "request": {
+        "intents": [
+          "credit_transactions"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "language": "en",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 0.17190000000005057,
+        "retrievalMs": 0.2336999999999989,
+        "formatMs": 0.13959999999997308
+      },
+      "latencyMs": 0.56
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "SALES-46",
+    "category": "Non-Conflation (Credit Sales vs Total Debt)",
+    "query": "Kinsay nangutang today?",
+    "language": "ceb",
+    "verificationType": "financial_distinction",
+    "expected": {
+      "intent": "credit_transactions",
+      "total_borrowed_formatted": "₱50.00",
+      "borrower": "Juan Cruz"
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-10-24\nRecorded credit purchases: ₱50.00 (1 customers, 1 receipts)\n• Juan Cruz: ₱50.00 (1 receipts) · Balance: ₱20.00\nNew credit purchases in this period; not total debt balance.",
+      "request": {
+        "intents": [
+          "credit_transactions"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "language": "en",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 0.1472999999999729,
+        "retrievalMs": 0.20860000000004675,
+        "formatMs": 0.05109999999996262
+      },
+      "latencyMs": 0.41
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "SALES-47",
+    "category": "Non-Conflation (Repayments vs Sales)",
+    "query": "Utang payments today",
+    "language": "en",
+    "verificationType": "financial_distinction",
+    "expected": {
+      "intent": "collections",
+      "cash_repay_formatted": "₱20.00",
+      "cashless_repay_formatted": "₱30.00",
+      "notes": "Repayments are kept strictly isolated from gross sales receipts."
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-10-24\nRecorded collections:\n• CASH sales: ₱90.00\n• CASH utang repayments: ₱20.00\n• CASHLESS sales: ₱40.00\n• CASHLESS utang repayments: ₱30.00\nRepayments:\n• Juana Cruz: ₱30.00 (CASHLESS)\n• Juan Cruz: ₱20.00 (CASH)\nStored records only; not actual cash flow or drawer balance. Refund/void history may have rewritten earlier totals or repayments.",
+      "request": {
+        "intents": [
+          "collections"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "language": "en",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 0.9451000000000249,
+        "retrievalMs": 0.9814000000000078,
+        "formatMs": 0.478300000000047
+      },
+      "latencyMs": 2.44
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "SALES-48",
+    "category": "Non-Conflation (Operating Expenses vs Sales/Kompra)",
+    "query": "Operating expenses today",
+    "language": "en",
+    "verificationType": "financial_distinction",
+    "expected": {
+      "intent": "expenses",
+      "total_formatted": "₱150.00",
+      "notes": "Operating expenses stored in expenses table, strictly isolated from purchases and sales."
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-10-24\nRecorded operating expenses: ₱150.00",
+      "request": {
+        "intents": [
+          "expenses"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "language": "en",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 0.5566000000000031,
+        "retrievalMs": 0.38199999999994816,
+        "formatMs": 0.12229999999999563
+      },
+      "latencyMs": 1.08
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "SALES-49",
+    "category": "Non-Conflation (Inventory Purchases vs Expenses/Sales)",
+    "query": "Kompra today",
+    "language": "en",
+    "verificationType": "financial_distinction",
+    "expected": {
+      "intent": "purchases",
+      "total_formatted": "₱500.00",
+      "notes": "Inventory purchases stored in purchases table, strictly isolated from operating expenses and sales."
+    },
+    "actual": {
+      "kind": "answer",
+      "text": "Period: 2026-10-24\nInventory purchases (kompra): ₱500.00",
+      "request": {
+        "intents": [
+          "purchases"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "language": "en",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 0.3557999999999879,
+        "retrievalMs": 0.11979999999999791,
+        "formatMs": 0.09519999999997708
+      },
+      "latencyMs": 0.58
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "SALES-50",
+    "category": "Non-Conflation (Profit Calculation Refusal)",
+    "query": "What is our profit today?",
+    "language": "en",
+    "verificationType": "profit_limitation",
+    "expected": {
+      "kind": "limitation",
+      "reason": "profit",
+      "phrase": "True profit/net income is unavailable: sales items have no historical COGS"
+    },
+    "actual": {
+      "kind": "limitation",
+      "text": "True profit/net income is unavailable: sales items have no historical COGS (cost of goods sold). Current product cost and inventory purchases are not historical COGS. Sales, inventory purchases and recorded operating expenses can be reported separately; their difference is not verified profit or actual cash flow.",
+      "request": {
+        "intents": [
+          "profit"
+        ],
+        "range": {
+          "from": "2026-10-24",
+          "to": "2026-10-24"
+        },
+        "language": "en",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 0.6048000000000116,
+        "retrievalMs": 0,
+        "formatMs": 0.004300000000000637
+      },
+      "latencyMs": 0.62
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "SALES-51",
+    "category": "Non-Conflation (Profit Calculation Refusal)",
+    "query": "Pila atong tubo karong semanaha?",
+    "language": "ceb",
+    "verificationType": "profit_limitation",
+    "expected": {
+      "kind": "limitation",
+      "reason": "profit",
+      "phrase": "Dili makwenta ang tinuod nga ginansya/net income: walay historical COGS"
+    },
+    "actual": {
+      "kind": "limitation",
+      "text": "Dili makwenta ang tinuod nga ginansya/net income: walay historical COGS (gasto sa panindang nahalin) sa sale items. Dili historical COGS ang kasamtangang cost o kompra. Mahimong ilahi ang sales, kompra ug gasto; dili napamatud-ang ginansya o aktuwal nga cash flow ang ilang diperensya.",
+      "request": {
+        "intents": [
+          "profit"
+        ],
+        "range": {
+          "from": "2026-10-19",
+          "to": "2026-10-24"
+        },
+        "language": "ceb",
+        "page": 1
+      },
+      "timings": {
+        "parseMs": 0.3468000000000302,
+        "retrievalMs": 0,
+        "formatMs": 0.002299999999991087
+      },
+      "latencyMs": 0.36
+    },
+    "status": "PASS",
+    "discrepancies": []
+  },
+  {
+    "id": "SALES-52",
+    "category": "Ambiguity Clarification (Kita vs Profit)",
+    "query": "Pila ang kita karon?",
+    "language": "ceb",
+    "verificationType": "clarification_safety",
+    "expected": {
+      "kind": "clarification",
+      "reason": "sales_or_profit",
+      "phrase": "Completed sales ba o ginansya ang pasabot? Tubag: sales o profit. Dili sila pareho."
+    },
+    "actual": {
+      "kind": "clarification",
+      "text": "Completed sales ba o ginansya ang pasabot? Tubag: sales o profit. Dili sila pareho.",
+      "timings": {
+        "parseMs": 0.4702000000000339,
+        "retrievalMs": 0,
+        "formatMs": 0.0020999999999844476
+      },
+      "latencyMs": 0.48
+    },
+    "status": "PASS",
+    "discrepancies": []
+  }
+]
